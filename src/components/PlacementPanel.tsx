@@ -70,7 +70,7 @@ export function PlacementPanel({ plan, approve }: { plan: Plan; approve: (hid: s
           {live.step === 'onway' && <p className="mt-4 text-row">Acknowledged: {hhName(cur)} confirmed where they are going and that they can get there.</p>}
           <div className="mt-4 text-row"><b>Briefing video</b>{' '}
             {!b ? <span className="text-ink-muted">Not queued</span> : b.state === 'failed' ? 'The video did not render. The written briefing was sent instead.' : b.state === 'ready' ? `Ready. Sent to ${hhName(cur)}'s phone` : `Rendering, 0:${String(b.elapsed).padStart(2, '0')}`}
-            {b?.state === 'rendering' && <progress className="block w-full mt-1" max={10} value={b.elapsed} />}
+            {b?.state === 'rendering' && <progress className="block w-full h-2 mt-1 appearance-none rounded-[2px] overflow-hidden [&::-webkit-progress-bar]:bg-wash [&::-webkit-progress-value]:bg-ink [&::-moz-progress-bar]:bg-ink" max={10} value={b.elapsed} />}
           </div>
         </> : <p className="text-row text-trapped mt-1">! Needs a new place. Finding rooms.</p>}
       </div>
