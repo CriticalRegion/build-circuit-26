@@ -10,5 +10,5 @@
 | t4-haven | @sanjiv | done | t0-contracts | supabase/functions/_shared/allocate.ts:1 |
 | t5-briefings | - | todo | t0-contracts | files: supabase/functions/tts, supabase/functions/veed; do: template script -> ElevenLabs TTS in warden voice + household language -> VEED Fabric 480p async poll -> Storage -> Briefing row; pre-render backups, one live render on approval; done: video plays in UI (owner @sanjiv) |
 | t6-console | @ntizzy | done | t1-design | src/App.tsx:1 |
-| t7-placements | - | todo | t6-console | files: src/pages, src/components; do: exceptions queue, placement detail (5-step track, reasons, approve, withdraw) wired to allocate/approve/withdraw_room functions; done: withdraw re-plans in UI (owner @ntizzy) |
+| t7-placements | @ntizzy | doing | t6-console | files: src/pages, src/components; do: exceptions queue, placement detail (5-step track, reasons, approve, withdraw) wired to allocate/approve/withdraw_room functions; done: withdraw re-plans in UI (owner @ntizzy) |
 | t8-briefing-page | - | todo | t6-console | files: src/pages/h; do: household page /h/:id: instructions beside video, plan version + updated time, I'm on my way; done: page reads latest plan (owner @ntizzy) |
