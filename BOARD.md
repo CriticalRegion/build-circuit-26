@@ -29,7 +29,7 @@
 | t10-ui-restyle | @ntizzy | done | - | src/index.css:1 |
 | t14-audit-mock | @ntizzy | done | t10-ui-restyle | src/pages/audit/AuditPage.tsx:1 |
 | t12-reunion-video | @sanjiv | done | - | supabase/functions/confirm_reunion/index.ts:1 |
-| t16-demo-safety | - | todo | - | (owner @sanjiv, CRITICAL) record backup video of the full 2-minute demo by 15:35 and run /hackathon:demo-check; Lovable import/publish already started by @ntizzy (t16-ship-checks), finish it only if @ntizzy hands over |
+| t16-demo-safety | @ntizzy | done | - | /Users/namantiwari/Downloads/aftershock-backup-demo.gif |
 | t15-captions | - | todo | t12-reunion-video | (owner @sanjiv, only if ahead) captions on briefing video |
 | t19-dashboard | @sanjiv | done | - | src/components/Rail.tsx:1 |
 | t20-finish | @ntizzy | done | - | PITCH.md:1 |
