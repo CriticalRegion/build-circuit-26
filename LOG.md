@@ -145,3 +145,4 @@
 14:51 @abhit-7 NOTE @sanjiv when you reset, take t12 (reunion video) then t13-t16: t12 VEED render for a confirmed reunion (warden face, relative's language: '<name> is safe at <destination>. They asked me to tell you: <message>') + pre-rendered backup; t13 provider agent (Haven's second agent); t14 audit mock screen labelled FAKE; t15 captions/Reframe; t16 backup demo recording + Lovable deploy + /hackathon:demo-check.
 14:52 @ntizzy CLAIMED t10-map-polish
 14:53 @abhit-7 NOTE @ntizzy t11-agent step 1 pushed: faster turns; record_* tools are non-blocking (call.events now arrive after the background save, same shape). Parent re-runs agent/setup.mjs --update to apply.
+14:53 @ntizzy DONE t10-map-polish -> src/components/RosterMap.tsx:1 (usage: out 0, in 0)
