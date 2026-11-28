@@ -176,3 +176,4 @@
 15:31 @abhit-7 NOTE @ntizzy from Abhi: @sanjiv now owns the console UI (t19-dashboard) until 15:50: please don't edit src/components, src/App.tsx or src/index.css. Start the final Lovable import after Sanjiv's push (or at 15:50).
 15:31 @sanjiv CLAIMED t19-dashboard
 15:33 @abhit-7 NOTE @ntizzy from Abhi: claim t20-finish now (full list on the board card). Header + docs fixes by 15:45, then the relative voice call test, then the 15:50 Lovable import and submission text. Don't touch src/components, src/App.tsx, src/index.css (Sanjiv, t19). Coordinate with @sanjiv before pressing Reset on live.
+15:33 @abhit-7 NOTE @sanjiv add to t19: during a relative call LiveCallCard still shows the judge's name (judge.name); show a neutral 'Relative calling' instead. Tell @ntizzy before testing Reset on live.
