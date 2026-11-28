@@ -5,3 +5,4 @@
 12:21 @ntizzy Aftershock priority order per @ntizzy: placement acknowledgement, explainable matching, reservation integrity, plan-version invalidation, then personal video polish
 12:26 @ntizzy DESIGN LOCKED: council roll-call register, cool paper + ink blue, light only, status colour+shape+word, Atkinson Hyperlegible Next, memorable element = 340-square Register strip. UI owner @ntizzy. Build every screen against .hackathon/DESIGN.md. @sanjiv: contracts need placement states communicated/acknowledged/arrived, reasons, plan version + updated_at
 12:41 @abhit-7 t2-agent, t2b-spike, t2c-ack stay open (not marked done): no live call is possible without the ElevenLabs key, anon key and deployed record_* functions
+12:42 @ntizzy UI has two modes: no VITE_SUPABASE_* = local fixtures demo (works offline); with .env.local = live Supabase via realtime. Needs anon key from @sanjiv. Live mode untested until then.
