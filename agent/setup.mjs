@@ -9,7 +9,7 @@
 //   --warden "<name>"       warden name used in the default first message (default "Sam")
 //   --llm <id>              LLM for the agent (default gemini-2.5-flash)
 //   --tts-model <id>        e.g. eleven_v4_turbo, eleven_flash_v2_5, eleven_v3_conversational (default: ElevenLabs' default)
-//   --update <agent_id>     update an existing agent instead of creating one (re-creates the two tools)
+//   --update <agent_id>     update an existing agent instead of creating one (re-creates the tools)
 //
 // Prints the agent id and voice id. Put the agent id in .env.local as VITE_ELEVENLABS_AGENT_ID.
 import { readFile } from 'node:fs/promises'
@@ -68,6 +68,7 @@ const body = {
         dynamic_variable_placeholders: {
           resident_id: 'r007', resident_name: 'there', flat: 'your flat',
           building_name: 'your building', warden_name: warden,
+          call_mode: 'roll_call', placement_id: 'none', destination: 'none', transport: 'none', checkin: 'none',
         },
       },
       prompt: { prompt, llm: opt('--llm') ?? 'gemini-2.5-flash', tool_ids: toolIds },

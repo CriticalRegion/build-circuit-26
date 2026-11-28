@@ -16,7 +16,7 @@ export function AgentDevPanel() {
   const live = call.status === 'connected' || call.status === 'connecting'
 
   return (
-    <div className="fixed bottom-4 right-4 w-96 max-h-[70vh] overflow-auto rounded-lg border bg-background p-3 text-sm shadow-lg space-y-2">
+    <div className="fixed bottom-4 right-4 z-[1000] w-96 max-h-[70vh] overflow-auto rounded-lg border bg-background p-3 text-sm shadow-lg space-y-2">
       <div className="font-semibold">Roll-call agent (dev)</div>
       {!call.configured && <div className="text-red-600">Set VITE_ELEVENLABS_AGENT_ID in .env.local</div>}
       <div className="flex gap-2 items-center">

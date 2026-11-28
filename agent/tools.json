@@ -44,5 +44,22 @@
         }
       }
     }
+  },
+  {
+    "type": "client",
+    "name": "record_ack",
+    "description": "Acknowledgement calls only. Save whether the household understood where they are going and can get there. Call it once, after they answer.",
+    "expects_response": true,
+    "response_timeout_secs": 10,
+    "parameters": {
+      "type": "object",
+      "required": ["understood", "canGetThere"],
+      "properties": {
+        "placementId": { "type": "string", "description": "The placement id. Use {{placement_id}}." },
+        "understood": { "type": "boolean", "description": "True only if they named the right destination in their own words." },
+        "canGetThere": { "type": "boolean", "description": "True only if they clearly said they can get there." },
+        "note": { "type": "string", "description": "Short English note: what they said, or what is stopping them." }
+      }
+    }
   }
 ]

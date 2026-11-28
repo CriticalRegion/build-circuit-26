@@ -93,6 +93,8 @@ export interface Placement {
   transport: 'none' | 'provider_pickup' | 'volunteer_lift'
   approvedBy: string | null
   at: string
+  acknowledgedAt?: string | null // set when the household confirms they understood and can get there
+  ackNote?: string | null
 }
 
 export interface Briefing {
@@ -122,10 +124,17 @@ export interface RecordNeedsArgs {
   residentId: string
   needs: { kind: Need['kind']; detail: string; urgency: Need['urgency'] }[]
 }
+export interface RecordAckArgs {
+  placementId: string
+  understood: boolean
+  canGetThere: boolean
+  note?: string
+}
 
 // ---- Edge Functions (POST JSON, return JSON) ----
 // record_status: RecordStatusArgs -> { ok: true, status: Status }
 // record_needs:  RecordNeedsArgs  -> { ok: true, needs: Need[] }
+// record_ack:    RecordAckArgs  -> { ok: true, placement: Placement }  (approved placements only)
 // allocate:      { householdIds?: string[] } -> { placements: Placement[], unplaced: string[] }  (plans only these when given)
 // approve:       { placementId: string, approvedBy: string } -> { placement: Placement, briefing: Briefing }
 // withdraw_room: { roomId: string } -> { invalidated: Placement[], proposed: Placement[], unplaced: string[] }
