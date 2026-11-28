@@ -17,3 +17,4 @@
 | t10-projector-polish | @ntizzy | done | - | src/components/PlacementPanel.tsx:1 |
 | t11-demo-backup | @ntizzy | done | - | DEMO.md:1 |
 | t12-script-langs | @sanjiv | done | - | supabase/functions/_shared/script.ts:1 |
+| t13-sfx | - | todo | - | files: supabase/functions/sfx; do: ElevenLabs sound effects for the quake rumble (and a soft counter tick), generated once, stored in the briefings bucket; done: public mp3 URLs posted to @ntizzy (owner @sanjiv) |
