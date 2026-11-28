@@ -72,7 +72,7 @@ export function RollCallProvider({ children }: { children: ReactNode }) {
   )
 }
 
-async function invoke(fn: 'record_status' | 'record_needs', body: unknown): Promise<{ ok: boolean; error?: string }> {
+async function invoke(fn: 'record_status' | 'record_needs', body: RecordStatusArgs | RecordNeedsArgs):Promise<{ ok: boolean; error?: string }> {
   if (!supabase) return { ok: true } // dry run without a backend
   const { data, error } = await supabase.functions.invoke(fn, { body })
   if (error) return { ok: false, error: error.message }
