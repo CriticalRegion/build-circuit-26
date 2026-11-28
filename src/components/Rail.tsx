@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { buildings, residents, type FeedRow, type QueueItem } from '@/lib/rollcall'
 import { LiveCallCard } from '@/components/LiveCallCard'
+import { ReunionCard } from '@/components/ReunionCard'
 import { STATE } from '@/lib/states'
 import { Heading } from '@/components/Heading'
 
@@ -37,6 +38,7 @@ export function Rail({ quakeAt, queue, feed, act, placements }: {
           ))}
         </ul>}
       </section>
+      <ReunionCard />
       {placements}
       <section className="p-6">
         <Heading title="Calls" />

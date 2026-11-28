@@ -48,3 +48,30 @@ export function useTables(): Tables {
   }, [load])
   return t
 }
+
+export interface ReunionRow { id: string; resident_id: string; relative_name: string; relative_language: string; candidates: unknown; status: 'pending' | 'confirmed' | 'declined'; at: string }
+export interface FamilyMessageRow { id: string; resident_id: string; contact_name: string; relationship: string; message: string; language: string; at: string }
+
+// Reunion tables, live. If the migration is not applied yet the selects fail and both lists stay empty.
+export function useReunions() {
+  const [data, setData] = useState<{ reunions: ReunionRow[]; messages: FamilyMessageRow[] }>({ reunions: [], messages: [] })
+  const timer = useRef<number>(0)
+  const load = useCallback(async () => {
+    if (!supabase) return
+    const [r, m] = await Promise.all([
+      supabase.from('reunions').select('*').order('at', { ascending: false }),
+      supabase.from('family_messages').select('*').order('at', { ascending: false }),
+    ])
+    setData({ reunions: (r.data ?? []) as ReunionRow[], messages: (m.data ?? []) as FamilyMessageRow[] })
+  }, [])
+  useEffect(() => {
+    if (!supabase) return
+    load()
+    const ch = supabase.channel(`aftershock-reunion-${Math.random().toString(36).slice(2)}`)
+    for (const table of ['reunions', 'family_messages'])
+      ch.on('postgres_changes', { event: '*', schema: 'public', table }, () => { clearTimeout(timer.current); timer.current = window.setTimeout(load, 150) })
+    ch.subscribe()
+    return () => { clearTimeout(timer.current); supabase!.removeChannel(ch) }
+  }, [load])
+  return { ...data, reload: load }
+}
