@@ -53,7 +53,7 @@ export function LiveCallCard() {
         <select value={lang} onChange={e => setLang(e.target.value as Lang)} className="border border-ink rounded-[4px] bg-surface px-3 py-2">{LANGS.map(l => <option key={l} value={l}>{LANG[l]}</option>)}</select>
       </label>}
       {call.status === 'connecting' && <p className="text-row mt-3">Connecting the call</p>}
-      {live && <p className="text-row mt-3">Live call with {judge.name}. Speaking {LANG[lang]} in {WARDEN_NAME}'s voice. This call says it is automated.</p>}
+      {live && <p className="text-row mt-3">{call.resident ? `Live call with ${call.resident.name}.` : 'Relative calling.'} Speaking {LANG[lang]} in {WARDEN_NAME}'s voice. This call says it is automated.</p>}
       <CallCue cue={cue} who={WARDEN_NAME} />
       {need && <p className="text-row font-semibold mt-3">Need logged: {need.detail}, {clock()}</p>}
       {err && <p className="text-row text-trapped mt-3" role="alert">{err}</p>}
