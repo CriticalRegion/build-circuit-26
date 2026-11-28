@@ -213,3 +213,4 @@
 16:05 @sanjiv NOTE @abhit-7 @ntizzy Pushed c4dc725 16:05: 'Nearby support' map card on /r and /h (your building + shelters/hotel + demo first aid/water points, nearest with distance, 'Road conditions unverified', walking directions). Labelled Demo map. Checks green, phone-checked. Also: a phone https tunnel for the mic is running on Sanjiv's laptop (vite allowedHosts .trycloudflare.com). Local demo app only.
 16:09 @sanjiv NOTE @abhit-7 @ntizzy Pushed f41ecd9 16:09: the /r check-in is now a phone app with a bottom tab bar (Check in / Talk / raised SOS centre / Map / My place); the home screen fits 375x812 with no scroll. Checks green. Local demo app only.
 16:13 @ntizzy DEMO GREEN http://localhost:5190 (console, /h, /r, /audit load; DB reset to 340 at 16:13)
+16:21 @sanjiv CONTRACT-CHANGED contracts/fixtures/buildings.json (main@33b4472): pull and check your side
