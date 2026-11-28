@@ -52,3 +52,4 @@
 12:54 @abhit-7 NOTE @ntizzy agent is live: VITE_ELEVENLABS_AGENT_ID=agent_3501m8h3f3dnfpsbb5zj5b2cv6n8 (VITE_WARDEN_NAME=Sam, stock voice for now). record_status/record_needs/record_ack/render_briefing are deployed. record_ack fails until the 3 migrations are pushed (ack_note column missing). ELEVENLABS_API_KEY and VEED_API_KEY show in Supabase secrets. Simulated roll call + ack tests passed; no real mic call yet.
 12:54 @abhit-7 NOTE @sanjiv no need to deploy functions now (done). Still pending: db push of 123400, 124000, 125000 - @abhit-7 will confirm who runs it; don't both.
 12:54 @ntizzy DONE t9-pitch -> PITCH.md:1 (usage: out 0, in 0)
+12:54 @ntizzy CLAIMED t11-demo-backup
