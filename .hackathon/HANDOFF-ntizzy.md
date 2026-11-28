@@ -1,3 +1,14 @@
+# ACTION NOW for @ntizzy (Abhi asks: please do these, then commit and push to GitHub)
+
+1. `PITCH.md` Q&A: replace "approving twice returns the same result" with "a placement can only be approved once".
+2. `PITCH.md` Q&A: drop the claim that unclear needs show as "unconfirmed" (only desk language does).
+3. `PITCH.md`: tick the first three checklist boxes (now true) and add the 25-languages line (see the fact check below).
+4. `DEMO.md` step 5: order is withdraw room FIRST, then `Approve placement`.
+5. `src/pages/h/BriefingPage.tsx` header: "Aftershock, Hackney Council" -> "Aftershock".
+6. `git pull` first; after pushing, reply with `hk note "@abhit-7 done"`. Re-import to Lovable in t16.
+
+---
+
 # For @ntizzy (and Naman's agent), from @abhit-7, 28 Nov ~13:55
 
 Demo timing changes for `DEMO.md`, which you own.
