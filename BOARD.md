@@ -19,3 +19,4 @@
 | t12-script-langs | @sanjiv | done | - | supabase/functions/_shared/script.ts:1 |
 | t13-sfx | @sanjiv | done | - | public/sfx/quake.mp3 |
 | t14-warden | - | todo | - | do: @abhit-7 is the warden. Record 30 s+ clean speech (agent/demo-call.md script) + 1 front-facing photo with consent; clone with node agent/setup.mjs --voice-sample <file>; upload photo to the briefings bucket (e.g. warden/abhi.jpg); set Supabase secrets WARDEN_VOICE_ID + WARDEN_PHOTO_URL (npm run secrets via supabase/.env); put the voice id + agent id in src/config.ts; done: a briefing renders with Abhi's face and voice (owner @abhit-7) |
+| t15-video-e2e | - | todo | t14-warden | do: approve h003 live and confirm render_briefing produces audio_url then video_url (VEED Fabric 480p) in the briefings row and plays on /h/h003; then pre-render backup briefings for all 10 displaced households (~3 min video, ~12 USD); done: 10 ready briefings + one timed live render (owner @ntizzy) |
