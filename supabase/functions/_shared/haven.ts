@@ -89,11 +89,5 @@ export async function plan(sb: SupabaseClient, householdIds?: string[]) {
   return { placements: made, unplaced: [...unplaced, ...pending.map((h) => h.id)] }
 }
 
-// The arrival script for a placement. Slots only: no new medical or safety advice.
-// t5-briefings translates it into the household's language and renders it.
-export function arrivalScript(o: { name: string; destination: string; transport: string; checkin: string }) {
-  const how = o.transport === 'provider_pickup' ? 'A car from the hotel will collect you from outside your building.'
-    : o.transport === 'volunteer_lift' ? 'A volunteer driver will collect you from outside your building.'
-    : 'You can walk there, or go with someone you trust.'
-  return `Hello ${o.name}. This is an automated message on behalf of your building warden. You have a safe place to stay tonight at ${o.destination}. ${how} When you arrive: ${o.checkin}. Take your medicines and documents if you can do so safely.`
-}
+// The arrival script lives in ./script.ts (pure, so node tests can load it).
+export { arrivalScript, scriptLang } from './script.ts'

@@ -71,3 +71,13 @@ test('demo fixtures: all 10 displaced households placed, no double booking', () 
   assert.notEqual(replan.assignments[0].roomId, judgeRoom.id)
   assert.equal(rs.find((r) => r.id === replan.assignments[0].roomId)!.accessible, true)
 })
+
+test('arrival script: every language fills the slots; unknown language falls back to English', async () => {
+  const { arrivalScript, SCRIPT_LANGS } = await import('../supabase/functions/_shared/script.ts')
+  for (const language of SCRIPT_LANGS) {
+    const s = arrivalScript({ name: 'Emma', destination: 'Curtain Road Hotel', transport: 'provider_pickup', checkin: 'Front desk, ask for Aftershock', language })
+    assert.ok(s.includes('Emma') && s.includes('Curtain Road Hotel'), language)
+    if (language !== 'en') assert.ok(!s.includes('Front desk'), `${language} translates the check-in`)
+  }
+  assert.ok(arrivalScript({ name: 'A', destination: 'B', transport: 'none', checkin: 'C', language: 'xx' }).startsWith('Hello A.'))
+})
