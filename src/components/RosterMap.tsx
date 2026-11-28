@@ -44,6 +44,27 @@ function NoTabStops() {
   return null
 }
 
+// A stable point inside a (non-rectangular) building outline: sample the bounding box with a
+// fixed sequence and keep the first point that falls inside the polygon.
+function inside([y, x]: [number, number], poly: [number, number][]) {
+  let c = false
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [yi, xi] = poly[i], [yj, xj] = poly[j]
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c
+  }
+  return c
+}
+function dotIn(poly: [number, number][], i: number): [number, number] {
+  const ys = poly.map(p => p[0]), xs = poly.map(p => p[1])
+  const [y0, y1, x0, x1] = [Math.min(...ys), Math.max(...ys), Math.min(...xs), Math.max(...xs)]
+  for (let k = 0; k < 40; k++) {
+    const f = (((i + k * 7) * 37) % 100) / 100, g = (((i + k * 11) * 53) % 100) / 100
+    const p: [number, number] = [y0 + (y1 - y0) * (0.08 + 0.84 * f), x0 + (x1 - x0) * (0.08 + 0.84 * g)]
+    if (inside(p, poly)) return p
+  }
+  return [ys.reduce((a, b) => a + b) / ys.length, xs.reduce((a, b) => a + b) / xs.length]
+}
+
 export function RosterMap({ status, damaged }: { status: Record<string, Shown>; damaged: Set<string> }) {
   return (
     <MapContainer center={[51.5262, -0.0735]} zoom={17} scrollWheelZoom={false} className="h-full w-full">
@@ -65,12 +86,10 @@ export function RosterMap({ status, damaged }: { status: Record<string, Shown>; 
       ))}
       {flats.map((r, i) => {
         const b = buildings.find(x => x.id === r.buildingId)!
-        const [[a1, o1], , [a2, o2]] = b.polygon
-        const f = ((i * 37) % 100) / 100
-        const g = ((i * 53) % 100) / 100
+        const center = dotIn(b.polygon, i)
         const s = status[r.id] ?? 'unknown'
         return (
-          <CircleMarker key={r.id} center={[a1 + (a2 - a1) * (0.1 + 0.8 * f), o1 + (o2 - o1) * (0.1 + 0.8 * g)]}
+          <CircleMarker key={r.id} center={center}
             radius={s === 'trapped' ? 7 : 4}
             pathOptions={{ color: s === 'trapped' ? '#0D141C' : STATE[s].hex, weight: s === 'trapped' ? 2 : 1, fillColor: STATE[s].hex, fillOpacity: 1 }}>
             <Tooltip>{r.flat}, {b.name}: {STATE[s].word}</Tooltip>
