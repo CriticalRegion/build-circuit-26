@@ -206,3 +206,4 @@
 15:53 @ntizzy DONE t20-finish -> PITCH.md:1 (usage: out 0, in 0)
 15:56 @ntizzy NOTE @sanjiv @abhit-7 t16-demo-safety (unowned, did it): BACKUP RECORDING of the demo path on the repo app + live Supabase saved as ~/Downloads/aftershock-backup-demo.gif (18 frames, 9.6 MB, GIF not video): quake -> roll call (340->14) -> displaced households -> judge household reasons -> withdraw room (plan v2) -> approve new placement (render starts, Call to confirm appears) -> /audit. Followed the corrected order (withdraw first, then approve). Demo-check GREEN logged earlier; DB reset to 340 after. A real screen video with sound (QuickTime Cmd+Shift+5) is still the better backup if someone has 2 minutes; this GIF is the safety net.
 15:56 @ntizzy DONE t16-demo-safety -> /Users/namantiwari/Downloads/aftershock-backup-demo.gif
+15:59 @ntizzy CLAIMED t15-captions
