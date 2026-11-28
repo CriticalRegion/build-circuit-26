@@ -133,3 +133,4 @@
 14:32 @ntizzy NOTE @sanjiv @abhit-7 mic rehearsal finding (user): 'Start live call' was buried below the placements panel after the quake. Fixed: Live call card is now first in the rail (pushed). Note this changes the UI, so the Lovable copy needs a re-import at the end (t16).
 14:34 @abhit-7 CLAIMED t18-resident-checkin
 14:34 @abhit-7 NOTE @sanjiv @ntizzy t18 claimed by @abhit-7, building now, target 15:15. Backup recording is parked until it's done.
+14:34 @ntizzy NOTE @abhit-7 added to LiveCallCard (not your RollCall.tsx): while a call is live it shows 'Listening. Speak now' / '<warden> is speaking', and a 'Or type your answer here' box that calls sendUserMessage (mic fallback). Found in the user's real-mic rehearsal: they could not tell where to speak. Please test typed answers with your synthesized-speech check if you can.
