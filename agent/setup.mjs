@@ -5,7 +5,8 @@
 //
 // Options:
 //   --voice-sample <file>   clone the warden's voice from a consented recording (repeatable; 30 s+ of clean speech)
-//   --voice-id <id>         use an existing voice instead of cloning
+//   --voice-id <id>         use an existing voice instead of cloning (on --update without
+//                           --voice-sample it defaults to the cloned warden voice below)
 //   --warden "<name>"       warden name used in the default first message (default "Sam")
 //   --llm <id>              LLM for the agent (default gemini-2.5-flash)
 //   --tts-model <id>        default eleven_v4_turbo (covers every language here; flash v2.5 has no Bengali or Somali)
@@ -40,6 +41,8 @@ const warden = opt('--warden') ?? 'Sam'
 let voiceId = opt('--voice-id')
 
 const samples = all('--voice-sample')
+// An update must never drop the cloned warden voice back to a stock one.
+if (!voiceId && !samples.length && args.includes('--update')) voiceId = 'rg7AGJMSeN4dAOYJixrZ'
 if (!voiceId && samples.length) {
   const form = new FormData()
   form.append('name', `Aftershock warden: ${warden}`)
@@ -83,6 +86,8 @@ const body = {
     turn: { turn_eagerness: 'eager', turn_timeout: 5, speculative_turn: true }, // turn_timeout: 1-30 s
     tts: {
       expressive_mode: false, // plain delivery: no [happy]-style tags on a disaster call
+      similarity_boost: 0.9, // stay close to the warden's own voice
+      stability: 0.5,
       ...(voiceId ? { voice_id: voiceId } : {}),
       model_id: opt('--tts-model') ?? 'eleven_v4_turbo',
     },
