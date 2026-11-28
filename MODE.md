@@ -4,3 +4,17 @@
 | auto_until | 0 |
 | solo | - |
 | solo_until | 0 |
+| profile | crunch |
+| lean | on |
+| demo_first | on |
+| collision | warn |
+| reviewer | off |
+| wake_cap | 12 |
+| prepush | off |
+| autoapprove | on |
+| auto_budget | 6h |
+| stale_min | 30 |
+| polish_at | 360 |
+| freeze_at | 60 |
+| guard | off |
+| stop_check | off |
