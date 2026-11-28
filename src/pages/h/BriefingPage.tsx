@@ -60,7 +60,7 @@ export function BriefingPage({ householdId }: { householdId: string }) {
   const changed = live && first && first !== live.roomId
 
   return (
-    <main lang={lang} dir={RTL.includes(lang) ? 'rtl' : 'ltr'} className="min-h-screen bg-paper text-ink wrap-break-word">
+    <main lang={lang} dir={RTL.includes(lang) ? 'rtl' : 'ltr'} className="client min-h-screen text-ink wrap-break-word">
       <header className="border-b border-rule bg-surface"><div className="max-w-5xl mx-auto min-h-14 py-2 flex flex-wrap items-center justify-between gap-2 px-6">
           <span className="text-row font-semibold" dir="ltr">Aftershock, Hackney Council</span>
           <label className="flex items-center gap-2 text-meta text-ink-muted">{t.language}
@@ -71,9 +71,9 @@ export function BriefingPage({ householdId }: { householdId: string }) {
         </div></header>
       {changed && <div className="bg-ink text-paper" role="alert"><p className="max-w-5xl mx-auto px-6 py-4 text-body font-semibold">
         {fill(t.changed, { old: '\u0000' }).split('\u0000')[0]}<s className="font-normal">{roomLabel(roomById(first))}</s>{fill(t.changed, { old: '\u0000' }).split('\u0000')[1]}</p></div>}
-      <div className="max-w-5xl mx-auto px-6 py-8 md:py-12 grid gap-8 md:gap-12 md:grid-cols-[1fr_320px]">
+      <div className="max-w-5xl mx-auto px-4 md:px-6 py-5 md:py-8 grid gap-4 md:gap-5 md:grid-cols-[1fr_300px] items-start">
         {!live ? (
-          <p className="text-body max-w-prose">{t.finding}</p>
+          <p className="card md:col-span-2 text-body">{t.finding}</p>
         ) : (() => {
           const room = roomById(live.roomId)
           const transport = { none: t.walk, provider_pickup: t.pickup, volunteer_lift: t.lift }[live.transport as 'none'] ?? t.walk
@@ -82,13 +82,13 @@ export function BriefingPage({ householdId }: { householdId: string }) {
             [t.room, fill(room.accessible ? t.roomStep : t.roomPlain, { n: room.capacity })],
           ]
           return <>
-            <div>
+            <div className="card">
               <h1 className="text-rail md:text-title font-semibold text-ink-muted leading-tight">{t.yourPlace}</h1>
               <p className="text-title md:text-display font-semibold mt-2 leading-tight">{roomLabel(room).split(', room')[0]}</p>
-              <dl className="mt-8 border-t border-rule text-body">
+              <dl className="mt-5 border-t border-rule text-body">
                 {rows.map(([k, v]) => <div key={k} className="grid grid-cols-[7rem_1fr] md:grid-cols-[9rem_1fr] gap-x-4 py-3 border-b border-rule"><dt className="text-ink-muted">{k}</dt><dd>{v}</dd></div>)}
               </dl>
-              <div className="mt-8">
+              <div className="mt-5">
                 {live.step === 'arrived'
                   ? <p className="text-body font-semibold">{fill(t.arrivedMsg, { time: plan.updatedAt })}</p>
                   : live.step === 'onway'
@@ -98,7 +98,7 @@ export function BriefingPage({ householdId }: { householdId: string }) {
               {media && media.language !== 'en' && <p dir="auto" lang={media.language} className="text-body mt-6 pt-6 border-t border-rule max-w-prose">{media.script}</p>}
               <p className="text-meta text-ink-muted mt-6 max-w-prose">{fill(t.version, { v: plan.version, time: plan.updatedAt })}</p>
             </div>
-            <figure className="max-w-[240px] md:max-w-none">
+            <figure className="card p-3! max-w-[260px] md:max-w-none mx-auto md:mx-0 w-full">
               {media?.video
                 ? <video key={media.video} src={media.video} controls playsInline preload="metadata"
                     className="aspect-[9/16] w-full bg-wash border border-rule rounded-[6px] object-cover" />

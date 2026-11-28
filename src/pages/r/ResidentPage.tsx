@@ -83,9 +83,9 @@ export function ResidentPage({ residentId }: { residentId: string }) {
   const rtl = ['ar', 'ur', 'fa', 'ps'].includes(lang)
 
   return (
-    <main lang={lang} dir={rtl ? 'rtl' : 'ltr'} className="min-h-screen bg-paper text-ink wrap-break-word">
+    <main lang={lang} dir={rtl ? 'rtl' : 'ltr'} className="client min-h-screen text-ink wrap-break-word">
       <header className="border-b border-rule bg-surface">
-        <div className="max-w-md mx-auto min-h-16 flex flex-wrap items-center justify-between gap-2 px-4 py-2">
+        <div className="max-w-6xl mx-auto min-h-16 flex flex-wrap items-center justify-between gap-2 px-4 py-2">
           <span className="text-rail font-semibold" dir="ltr">Aftershock</span>
           <label className="flex items-center gap-2 text-meta text-ink-muted">
             {t.language}
@@ -96,7 +96,7 @@ export function ResidentPage({ residentId }: { residentId: string }) {
           </label>
         </div>
       </header>
-      <div className="max-w-md mx-auto px-4 py-6">
+      <div className="max-w-6xl mx-auto px-4 py-5 md:py-8">
         {resident
           ? <CheckIn key={resident.id} resident={resident} lang={lang} t={t} />
           : <div role="alert" className="text-body">
@@ -139,12 +139,13 @@ function CheckIn({ resident, lang, t }: { resident: Resident; lang: Lang; t: Cop
   const choice = status && CHOICES.find(c => c.state === status.state)!
 
   return (
-    <>
-      {approved && <div className="mb-6 border border-ink rounded-[6px] bg-surface p-4" role="status">
+    <div className="grid gap-4 md:gap-5 md:grid-cols-2 lg:grid-cols-3 items-start">
+      {approved && <div className="card card-accent md:col-span-2 lg:col-span-3" role="status">
         <p className="text-body font-semibold">{t.placeReady}</p>
         <a href={`/h/${resident.householdId}`} className={`${BIG} btn-primary mt-3 w-full`}>{t.seePlace}</a>
       </div>}
 
+      <section className="card">
       <p className="text-row text-ink-muted"><bdi>{resident.name}</bdi>, <bdi>{t.flat.replace('{n}', resident.flat.replace(/^Flat\s+/, ''))}</bdi></p>
       <h1 className="text-title font-semibold leading-tight mt-1">{t.question}</h1>
       <div className="mt-4 grid gap-3">
@@ -152,14 +153,14 @@ function CheckIn({ resident, lang, t }: { resident: Resident; lang: Lang; t: Cop
           const on = status?.state === c.state
           return <button key={c.state} disabled={busy} aria-pressed={on}
             onClick={() => c.state === 'trapped' ? setStatus({ state: 'trapped', count, phase: 'counting' }) : sendStatus(c.state, 0)}
-            className={`${BIG} btn-outline min-h-20! justify-start! gap-4 text-start ${on ? 'border-4!' : ''}`}>
+            className={`${BIG} btn-outline min-h-16! justify-start! gap-4 text-start rounded-[12px]! ${on ? 'border-2!' : ''}`}>
             <span aria-hidden className={`text-title ${c.text}`}>{STATE[c.state].shape}</span>
             <span>{t[c.label]}</span>
           </button>
         })}
       </div>
 
-      {status?.state === 'trapped' && status.phase !== 'saved' && <div className="mt-4 border border-rule rounded-[6px] bg-surface p-4">
+      {status?.state === 'trapped' && status.phase !== 'saved' && <div className="mt-4 rounded-[12px] bg-wash p-4">
         <p id="how-many" className="text-body font-semibold">{t.howMany}</p>
         <div className="mt-3 flex items-center justify-center gap-6" role="group" aria-labelledby="how-many">
           <button className={`${BIG} btn-outline w-16 text-title!`} aria-label={t.fewer} disabled={busy || count <= 1} onClick={() => { setCount(count - 1); setStatus({ state: 'trapped', count: count - 1, phase: 'counting' }) }}>−</button>
@@ -181,8 +182,9 @@ function CheckIn({ resident, lang, t }: { resident: Resident; lang: Lang; t: Cop
           {status.phase === 'failed' && <Failed t={t} disabled={busy} retry={() => sendStatus(status.state, status.count)} />}
         </div>
       </div>}
+      </section>
 
-      <section className="mt-8 border-t border-rule pt-6">
+      <section className="card">
         <h2 className="text-rail font-semibold leading-tight">{t.needs}</h2>
         <p className="text-row text-ink-muted mt-1">{t.chooseAll}</p>
         <div className="mt-4 flex flex-wrap gap-3">
@@ -205,7 +207,7 @@ function CheckIn({ resident, lang, t }: { resident: Resident; lang: Lang; t: Cop
         </div>
       </section>
       <TalkToWarden resident={resident} lang={lang} t={t} />
-    </>
+    </div>
   )
 }
 
@@ -226,7 +228,7 @@ function TalkToWarden({ resident, lang, t }: { resident: Resident; lang: Lang; t
     try { call.start({ ...resident, language: lang }) } catch (e) { setErr(e instanceof Error ? e.message : String(e)) }
   }
   return (
-    <section className="mt-8 border-t border-rule pt-6" aria-label={who(t.talkTitle)}>
+    <section className="card" aria-label={who(t.talkTitle)}>
       <h2 className="text-rail font-semibold leading-tight">{who(t.talkTitle)}</h2>
       <p className="text-row text-ink-muted mt-1">{t.talkIntro}</p>
       <CallCue cue={cue} who={WARDEN_NAME} labels={{ connecting: t.cueConnecting, speaking: who(t.cueSpeaking), listening: t.cueListening }} />
