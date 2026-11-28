@@ -19,7 +19,7 @@ const isLang = (x: string | null | undefined): x is Lang => !!x && x in LANG_NAM
 const fill = (t: string, v: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''))
 // Latest rendered briefing for this household (live mode). Polls every 5 s until a video or
 // audio file exists; offline mode has no rows, so the placeholder stays.
-function useBriefingMedia(householdId: string) {
+export function useBriefingMedia(householdId: string) {
   const [media, setMedia] = useState<{ video: string | null; audio: string | null; script: string; language: string } | null>(null)
   useEffect(() => {
     if (!supabase) return
@@ -27,7 +27,7 @@ function useBriefingMedia(householdId: string) {
     let stop = false
     const load = async () => {
       const { data } = await sb.from('briefings').select('video_url, audio_url, status, script, language')
-        .eq('household_id', householdId).order('at', { ascending: false }).limit(1)
+        .eq('household_id', householdId).is('reunion_id', null).order('at', { ascending: false }).limit(1)
       const b = data?.[0]
       if (!stop) setMedia(b ? { video: b.video_url, audio: b.audio_url, script: b.script, language: b.language } : null)
     }
@@ -39,7 +39,7 @@ function useBriefingMedia(householdId: string) {
 }
 
 // The video with a captions track built from the script (shown by the player's own CC control, on by default).
-function CaptionedVideo({ src, script, lang, className }: { src: string; script: string; lang: string; className: string }) {
+export function CaptionedVideo({ src, script, lang, className }: { src: string; script: string; lang: string; className: string }) {
   const [vtt, setVtt] = useState<string | null>(null)
   useEffect(() => () => { if (vtt) URL.revokeObjectURL(vtt) }, [vtt])
   return (

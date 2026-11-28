@@ -1,7 +1,9 @@
 // Resident check-in (/r/:residentId): for people who cannot take the voice call.
 import { SOS } from '@/components/SOS'
 import { NearbySupport } from '@/components/NearbySupport'
-import { Activity, Construction, HeartPulse, ShieldCheck, Headset, Map as MapIcon, House, ClipboardCheck, type LucideIcon } from 'lucide-react'
+import { SUPABASE_URL } from '@/config'
+import { useBriefingMedia, CaptionedVideo } from '@/pages/h/BriefingPage'
+import { Activity, Construction, HeartPulse, ShieldCheck, Headset, Map as MapIcon, House, ClipboardCheck, Users, Play, type LucideIcon } from 'lucide-react'
 import { QuakeAlert } from '@/components/QuakeAlert'
 import { useEffect, useState } from 'react'
 import type { Lang, RecordNeedsArgs, RecordStatusArgs, Resident } from '@contracts/types'
@@ -143,31 +145,47 @@ function CheckIn({ resident, lang, t }: { resident: Resident; lang: Lang; t: Cop
   }
   const choice = status && CHOICES.find(c => c.state === status.state)!
 
-  const [tab, setTab] = useState<'home' | 'talk' | 'map' | 'place'>('home')
+  const [tab, setTab] = useState<'home' | 'talk' | 'map' | 'place' | 'family'>('home')
+  const media = useBriefingMedia(resident.householdId)
   const navBtn = (id: typeof tab, label: string, Icon: LucideIcon) => (
     <button type="button" onClick={() => setTab(id)} aria-current={tab === id ? 'page' : undefined}
-      className={`flex-1 h-full flex flex-col items-center justify-center gap-0.5 text-meta font-semibold ${tab === id ? 'text-[#0F766E]' : 'text-ink-muted'}`}>
+      className={`flex-1 min-w-0 h-full flex flex-col items-center justify-center gap-0.5 text-[11px] leading-tight font-semibold whitespace-nowrap ${tab === id ? 'text-[#0F766E]' : 'text-ink-muted'}`}>
       <Icon size={22} strokeWidth={tab === id ? 2.4 : 1.9} aria-hidden />{label}
     </button>
   )
   return (
     <>
     <nav className="fixed inset-x-0 bottom-0 z-[1500] bg-white/95 backdrop-blur border-t border-rule pb-[env(safe-area-inset-bottom)]" aria-label="Sections">
-      <div className="max-w-md mx-auto h-16 flex items-center px-2">
-        {navBtn('home', 'Check in', ClipboardCheck)}
-        {navBtn('talk', 'Talk', Headset)}
-        <div className="flex-1 flex justify-center"><SOS lang={lang} variant="nav" /></div>
-        {navBtn('map', 'Map', MapIcon)}
-        {navBtn('place', 'My place', House)}
+      <div className="max-w-md mx-auto h-16 flex items-center px-1">
+        <div className="h-full flex w-[calc(50%-38px)]">
+          {navBtn('home', 'Check in', ClipboardCheck)}
+          {navBtn('talk', 'Talk', Headset)}
+          {navBtn('place', 'My place', House)}
+        </div>
+        <div className="w-[76px] flex justify-center"><SOS lang={lang} variant="nav" /></div>
+        <div className="h-full flex w-[calc(50%-38px)]">
+          {navBtn('map', 'Map', MapIcon)}
+          {navBtn('family', 'Family', Users)}
+        </div>
       </div>
     </nav>
     {tab === 'talk' && <TalkToWarden resident={resident} lang={lang} t={t} />}
     {tab === 'map' && <NearbySupport buildingId={resident.buildingId} />}
-    {tab === 'place' && (approved
-      ? <div className="card card-accent" role="status"><p className="text-body font-semibold">{t.placeReady}</p>
-          <a href={`/h/${resident.householdId}`} className={`${BIG} btn-primary mt-3 w-full`}>{t.seePlace}</a></div>
+    {tab === 'place' && (approved || media?.video || media?.audio
+      ? <div className="grid gap-3">
+          <div className="card card-accent py-3!" role="status"><p className="text-body font-semibold">{t.placeReady}</p>
+            <a href={`/h/${resident.householdId}`} className={`${BIG} btn-primary mt-2 w-full`}>{t.seePlace}</a></div>
+          <section className="card p-3!" aria-label="Message from your building warden">
+            <p className="text-row font-semibold px-1 pb-2 flex items-center gap-2"><Play size={16} aria-hidden />Message from your building warden</p>
+            {media?.video
+              ? <CaptionedVideo src={media.video} script={media.script} lang={media.language} className="w-full max-h-[52vh] aspect-[9/16] object-cover bg-wash rounded-[12px]" />
+              : media?.audio ? <audio src={media.audio} controls className="w-full" />
+              : <p className="text-row text-ink-muted px-1">Your warden is recording your message. It appears here in about a minute.</p>}
+          </section>
+        </div>
       : <div className="card card-accent" role="status"><p className="text-rail font-semibold">Your place tonight</p>
           <p className="text-body mt-1">We are finding you a room. Stay where you are safe. This updates by itself.</p></div>)}
+    {tab === 'family' && <FamilyMessage resident={resident} lang={lang} />}
     {tab === 'home' && <div className="grid gap-3">
       {approved && <div className="card card-accent py-3!" role="status">
         <button type="button" onClick={() => setTab('place')} className="text-body font-semibold underline underline-offset-4">{t.placeReady}</button>
@@ -282,5 +300,38 @@ function Failed({ t, retry, disabled }: { t: Copy; retry: () => void; disabled: 
       <p className="text-body mt-1">{t.emergency}</p>
       <button className={`${BIG} btn-primary mt-3 w-full`} disabled={disabled} onClick={retry}>{t.retry}</button>
     </div>
+  )
+}
+
+// Family tab: leave a message for a relative. If they search for you (Reunion in the console)
+// and the coordinator confirms, the warden's video tells them you are safe, in their language,
+// with this message. Saved by the record_family_message Edge Function.
+function FamilyMessage({ resident, lang }: { resident: Resident; lang: Lang }) {
+  const [form, setForm] = useState({ contactName: '', relationship: '', message: '' })
+  const [phase, setPhase] = useState<'idle' | 'sending' | 'saved' | 'failed'>('idle')
+  const submit = async () => {
+    setPhase('sending')
+    try {
+      const r = await fetch(`${SUPABASE_URL}/functions/v1/record_family_message`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ residentId: resident.id, ...form, language: lang }),
+      })
+      setPhase(r.ok ? 'saved' : 'failed')
+    } catch { setPhase('failed') }
+  }
+  const field = 'h-12 w-full rounded-[10px] border border-rule bg-surface px-3 text-body'
+  return (
+    <section className="card grid gap-3" aria-label="Message your family">
+      <div className="flex items-center gap-3"><Users size={28} className="text-[#0F766E]" aria-hidden />
+        <div><h2 className="text-rail font-semibold leading-tight">Message your family</h2>
+          <p className="text-meta text-ink-muted">If they look for you, we tell them you are safe, in their language.</p></div></div>
+      <input className={field} placeholder="Their name" value={form.contactName} onChange={e => setForm({ ...form, contactName: e.target.value })} />
+      <input className={field} placeholder="Who are they? (e.g. sister)" value={form.relationship} onChange={e => setForm({ ...form, relationship: e.target.value })} />
+      <textarea className={`${field} h-24 py-2`} placeholder="Your message" value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} />
+      <button className={`${BIG} btn-primary w-full`} disabled={phase === 'sending' || !form.contactName.trim() || !form.message.trim()} onClick={submit}>
+        {phase === 'sending' ? 'Sending…' : 'Save message'}</button>
+      {phase === 'saved' && <p className="text-body font-semibold text-safe" role="status">Saved. Your family will hear this if they look for you.</p>}
+      {phase === 'failed' && <p className="text-body text-trapped" role="alert">Not saved. Try again, or call 999 if you are in danger.</p>}
+    </section>
   )
 }
