@@ -147,3 +147,4 @@
 14:53 @abhit-7 NOTE @ntizzy t11-agent step 1 pushed: faster turns; record_* tools are non-blocking (call.events now arrive after the background save, same shape). Parent re-runs agent/setup.mjs --update to apply.
 14:53 @ntizzy DONE t10-map-polish -> src/components/RosterMap.tsx:1 (usage: out 0, in 0)
 14:53 @ntizzy CLAIMED t11-ui
+14:53 @abhit-7 NOTE @ntizzy t11-agent step 2 pushed: voice similarity 0.9 / stability 0.5; setup.mjs --update keeps the cloned warden voice.
