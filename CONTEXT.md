@@ -5,8 +5,8 @@ The essentials for coming up with ideas. Taken from the partner guides in this f
 ## The event
 - **Build Circuit**, Saturday 28 Nov 2026, Shoreditch (London)
 - **Deadline: 16:30 today.** We have about 4 hours of build time.
-- **Judging:** a **live demo** shown to the judges.
-- **Submission:** ideally **fully deployed** on a public URL, e.g. Lovable or Vercel, so judges can try it themselves. That means picking an idea that can be built and deployed in about 4 hours, with a reliable demo path.
+- **Judging:** a working **live demo** in front of the judges: 2 minutes of demo plus 1 minute of Q&A. Full rules are under "Official rules, judging and schedule" below.
+- **Deploy it:** ideally the app is fully deployed on a public URL (Lovable, Vercel or similar), not just running on a laptop. So pick an idea we can build *and* deploy in about 4 hours, with a reliable demo path.
 
 ## Tracks and judges
 | Track | Partners | Judge |
