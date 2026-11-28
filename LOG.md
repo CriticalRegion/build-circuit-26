@@ -25,3 +25,4 @@
 12:30 @ntizzy DONE t6-console -> src/App.tsx:1 (usage: out 0, in 0)
 12:31 @ntizzy CLAIMED t7-placements
 12:33 @ntizzy DONE t7-placements -> src/lib/placements.ts:1 (usage: out 0, in 0)
+12:33 @ntizzy CLAIMED t8-briefing-page
