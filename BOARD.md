@@ -19,6 +19,6 @@
 | t12-script-langs | @sanjiv | done | - | supabase/functions/_shared/script.ts:1 |
 | t13-sfx | @sanjiv | done | - | public/sfx/quake.mp3 |
 | t14-warden | @abhit-7 | done | - | supabase/functions/render_briefing/index.ts:1 |
-| t15-video-e2e | @sanjiv | doing | t14-warden | do: approve h003 live and confirm render_briefing produces audio_url then video_url (VEED Fabric 480p) in the briefings row and plays on /h/h003; then pre-render backup briefings for all 10 displaced households (~3 min video, ~12 USD); done: 10 ready briefings + one timed live render (owner @ntizzy) |
+| t15-video-e2e | - | todo | t14-warden | do: approve h003 live and confirm render_briefing produces audio_url then video_url (VEED Fabric 480p) in the briefings row and plays on /h/h003; then pre-render backup briefings for all 10 displaced households (~3 min video, ~12 USD); done: 10 ready briefings + one timed live render (owner @ntizzy) |
 | t16-ship-checks | - | todo | - | do: /hackathon:security-scan after the last push (~15:45), then final npm run lovable-zip + Lovable import + Publish by 16:15; done: scan clean, lovable.app URL live (owner @ntizzy) |
 | t17-unslop | @ntizzy | done | - | docs/design/after-console-idle-1280.png:1 |
