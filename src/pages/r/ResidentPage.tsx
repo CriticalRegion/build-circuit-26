@@ -1,5 +1,6 @@
 // Resident check-in (/r/:residentId): for people who cannot take the voice call.
 import { SOS } from '@/components/SOS'
+import { Activity, Construction, HeartPulse, ShieldCheck, Headset, type LucideIcon } from 'lucide-react'
 import { QuakeAlert } from '@/components/QuakeAlert'
 import { useEffect, useState } from 'react'
 import type { Lang, RecordNeedsArgs, RecordStatusArgs, Resident } from '@contracts/types'
@@ -16,10 +17,10 @@ type Choice = 'safe' | 'injured' | 'trapped'
 type NeedKey = 'wheelchair' | 'medicine' | 'pets' | 'transport' | 'water'
 type Phase = 'sending' | 'saved' | 'failed'
 
-const CHOICES: { state: Choice; label: 'safe' | 'hurt' | 'trapped'; text: string }[] = [
-  { state: 'safe', label: 'safe', text: 'text-safe' },
-  { state: 'injured', label: 'hurt', text: 'text-injured' },
-  { state: 'trapped', label: 'trapped', text: 'text-trapped' },
+const CHOICES: { state: Choice; label: 'safe' | 'hurt' | 'trapped'; text: string; icon: LucideIcon }[] = [
+  { state: 'trapped', label: 'trapped', text: 'text-trapped', icon: Construction },
+  { state: 'injured', label: 'hurt', text: 'text-injured', icon: HeartPulse },
+  { state: 'safe', label: 'safe', text: 'text-safe', icon: ShieldCheck },
 ]
 
 // Details stay in English: record_needs matches the word "pet".
@@ -88,7 +89,7 @@ export function ResidentPage({ residentId }: { residentId: string }) {
     <main lang={lang} dir={rtl ? 'rtl' : 'ltr'} className="client min-h-screen text-ink wrap-break-word">
       <header className="border-b border-rule bg-surface">
         <div className="max-w-6xl mx-auto min-h-16 flex flex-wrap items-center justify-between gap-2 px-4 py-2">
-          <span className="text-rail font-semibold" dir="ltr">Aftershock</span>
+          <span className="text-rail font-bold tracking-wide flex items-center gap-2 text-[#0F766E]" dir="ltr"><Activity size={24} strokeWidth={2.25} aria-hidden /><span className="text-ink">AFTERSHOCK</span></span>
           <label className="flex items-center gap-2 text-meta text-ink-muted">
             {t.language}
             <select value={lang} onChange={e => setLang(e.target.value as Lang)}
@@ -152,16 +153,19 @@ function CheckIn({ resident, lang, t }: { resident: Resident; lang: Lang; t: Cop
       <section className="card">
       <p className="text-row text-ink-muted"><bdi>{resident.name}</bdi>, <bdi>{t.flat.replace('{n}', resident.flat.replace(/^Flat\s+/, ''))}</bdi></p>
       <h1 className="text-title font-semibold leading-tight mt-1">{t.question}</h1>
-      <div className="mt-3 grid grid-cols-3 md:grid-cols-1 gap-2 md:gap-3">
+      <div className="mt-3 grid grid-cols-2 gap-3">
         {CHOICES.map(c => {
           const on = status?.state === c.state
           return <button key={c.state} disabled={busy} aria-pressed={on}
             onClick={() => c.state === 'trapped' ? setStatus({ state: 'trapped', count, phase: 'counting' }) : sendStatus(c.state, 0)}
-            className={`${BIG} btn-outline min-h-24! md:min-h-16! flex-col! md:flex-row! justify-center! md:justify-start! gap-1 md:gap-4 text-center md:text-start text-row! md:text-body! px-2! rounded-[12px]! ${on ? 'border-2!' : ''}`}>
-            <span aria-hidden className={`text-title ${c.text}`}>{STATE[c.state].shape}</span>
+            className={`${BIG} btn-outline min-h-28! flex-col! justify-center! gap-2 text-center text-body! font-semibold! px-2! rounded-[16px]! border-2! border-[#A9DCD6]! ${on ? 'bg-[#D5EFEC]! border-[#0F766E]!' : ''}`}>
+            <c.icon aria-hidden size={36} strokeWidth={1.75} className={c.text} /><span className="sr-only">{STATE[c.state].shape}</span>
             <span>{t[c.label]}</span>
           </button>
         })}
+        <a href="#talk" className={`${BIG} btn-outline min-h-28! flex-col! justify-center! gap-2 text-center text-body! font-semibold! px-2! rounded-[16px]! border-2! border-[#A9DCD6]!`}>
+          <Headset aria-hidden size={36} strokeWidth={1.75} className="text-[#0F766E]" /><span>{t.talkTitle.replace('{who}', WARDEN_NAME)}</span>
+        </a>
       </div>
 
       {status?.state === 'trapped' && status.phase !== 'saved' && <div className="mt-4 rounded-[12px] bg-wash p-4">
@@ -232,7 +236,7 @@ function TalkToWarden({ resident, lang, t }: { resident: Resident; lang: Lang; t
     try { call.start({ ...resident, language: lang }) } catch (e) { setErr(e instanceof Error ? e.message : String(e)) }
   }
   return (
-    <section className="card" aria-label={who(t.talkTitle)}>
+    <section id="talk" className="card scroll-mt-4" aria-label={who(t.talkTitle)}>
       <h2 className="text-rail font-semibold leading-tight">{who(t.talkTitle)}</h2>
       <p className="text-row text-ink-muted mt-1">{t.talkIntro}</p>
       <CallCue cue={cue} who={WARDEN_NAME} labels={{ connecting: t.cueConnecting, speaking: who(t.cueSpeaking), listening: t.cueListening }} />

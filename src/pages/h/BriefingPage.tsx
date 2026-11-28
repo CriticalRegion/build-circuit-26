@@ -1,11 +1,12 @@
 import { SOS } from '@/components/SOS'
 import { QuakeAlert } from '@/components/QuakeAlert'
 import { useEffect, useState } from 'react'
-import { Play } from 'lucide-react'
+import { Play, Activity, Hourglass, ClipboardCheck } from 'lucide-react'
 import { loadPlan, roomById, roomLabel, usePlanRead, type Step } from '@/lib/placements'
 import { supabase } from '@/lib/supabase'
 import type { Household, Lang } from '@contracts/types'
 import householdsJson from '@contracts/fixtures/households.json'
+import residents from '@contracts/fixtures/residents.json'
 import { LANG_NAME } from '@/lib/agent/languages'
 import { NATIVE_NAME } from '@/pages/r/copy'
 import { HCOPY } from './copy'
@@ -64,7 +65,7 @@ export function BriefingPage({ householdId }: { householdId: string }) {
   return (
     <main lang={lang} dir={RTL.includes(lang) ? 'rtl' : 'ltr'} className="client min-h-screen text-ink wrap-break-word">
       <header className="border-b border-rule bg-surface"><div className="max-w-5xl mx-auto min-h-14 py-2 flex flex-wrap items-center justify-between gap-2 px-6">
-          <span className="text-row font-semibold" dir="ltr">Aftershock, Hackney Council</span>
+          <span className="text-rail font-bold tracking-wide flex items-center gap-2 text-[#0F766E]" dir="ltr"><Activity size={24} strokeWidth={2.25} aria-hidden /><span className="text-ink">AFTERSHOCK</span></span>
           <label className="flex items-center gap-2 text-meta text-ink-muted">{t.language}
             <select value={lang} onChange={e => setPicked(e.target.value as Lang)} className="h-11 max-w-44 rounded-[4px] border border-ink bg-surface px-2 text-row text-ink">
               {(Object.keys(LANG_NAME) as Lang[]).map(l => <option key={l} value={l} lang={l}>{NATIVE_NAME[l]}</option>)}
@@ -75,7 +76,17 @@ export function BriefingPage({ householdId }: { householdId: string }) {
         {fill(t.changed, { old: '\u0000' }).split('\u0000')[0]}<s className="font-normal">{roomLabel(roomById(first))}</s>{fill(t.changed, { old: '\u0000' }).split('\u0000')[1]}</p></div>}
       <div className="max-w-5xl mx-auto px-4 md:px-6 pt-4 pb-24 md:py-8 grid gap-4 md:gap-5 md:grid-cols-[1fr_300px] items-start">
         {!live ? (
-          <p className="card md:col-span-2 text-body">{t.finding}</p>
+          <>
+            <section className="card card-accent md:col-span-2 flex items-start gap-4" role="status">
+              <Hourglass aria-hidden size={36} strokeWidth={1.75} className="text-[#0F766E] shrink-0 animate-pulse" />
+              <div><h1 className="text-rail font-semibold leading-tight">{t.yourPlace}</h1><p className="text-body mt-1">{t.finding}</p></div>
+            </section>
+            {(() => { const rid = (residents as { id: string; householdId: string }[]).find(x => x.householdId === householdId)?.id; return rid ? (
+              <a href={`/r/${rid}?lang=${lang}`} className="card flex items-center gap-4 hover:border-[#0F766E]">
+                <ClipboardCheck aria-hidden size={32} strokeWidth={1.75} className="text-[#0F766E] shrink-0" />
+                <span className="text-body font-semibold">Check in: are you safe?</span>
+              </a>) : null })()}
+          </>
         ) : (() => {
           const room = roomById(live.roomId)
           const transport = { none: t.walk, provider_pickup: t.pickup, volunteer_lift: t.lift }[live.transport as 'none'] ?? t.walk
