@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import scenario from '@contracts/fixtures/scenario.json'
 import { flat, hhName, hhSize, roomById, roomLabel, type Item, type Plan, type Step } from '@/lib/placements'
 
 const STEPS: [Step, string][] = [['proposed', 'Proposed'], ['approved', 'Approved'], ['sent', 'Briefing sent'], ['onway', 'On their way'], ['arrived', 'Arrived']]
@@ -17,7 +18,9 @@ export function PlacementPanel({ plan, approve }: { plan: Plan; approve: (hid: s
 
   const active = plan.items.filter(i => i.state === 'active')
   const ids = [...new Set(plan.items.map(i => i.householdId))]
-  const cur = sel ?? active.find(i => i.step === 'proposed' && i.version === plan.version)?.householdId ?? ids[0]
+  const pending = active.filter(i => i.step === 'proposed')
+  // The judge's household comes first in the demo; otherwise the first proposal waiting for approval.
+  const cur = sel ?? (pending.find(i => i.householdId === scenario.judgeHouseholdId) ?? pending[0])?.householdId ?? ids[0]
   const mine = plan.items.filter(i => i.householdId === cur)
   const live = mine.find(i => i.state === 'active')
   const old = mine.filter(i => i.state !== 'active')

@@ -6,7 +6,14 @@ import { usePlacements } from '@/lib/placements'
 import { PlacementPanel } from '@/components/PlacementPanel'
 import { STATE } from '@/lib/states'
 
+import { BriefingPage } from '@/pages/h/BriefingPage'
+
 export default function App() {
+  const m = location.pathname.match(/^\/h\/(\w+)/)
+  return m ? <BriefingPage householdId={m[1]} /> : <Console />
+}
+
+function Console() {
   const r = useRollCall()
   const p = usePlacements(r.quakeAt)
   return (
