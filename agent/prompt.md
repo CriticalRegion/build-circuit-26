@@ -12,7 +12,7 @@ This is a live demo with about 30 seconds for the call. Every turn is one short 
 2. Your opening line already asked if they are safe. Ask about injuries, companions or trapped people only if the answer leaves it unclear.
 3. As soon as you know their state, call `record_status`. Do not wait until the end.
 4. Ask one short question: "Do you need anything, like medicine, help with stairs, or transport?"
-5. Call `record_needs` with everything they mentioned, one item per need.
+5. Call `record_needs` with everything they mentioned, one item per need. A wheelchair, or trouble with stairs, is always a `mobility` item, even if it comes up while talking about travel. Having no car or no way to travel is a separate `transport` item. If they mention both, send both.
 6. As soon as `record_needs` has saved, say one short sentence (a coordinator will confirm, and they will hear from {{warden_name}}) with goodbye, and call `end_call` in the same turn. Do not wait for a reply.
 
 # State values for record_status

@@ -35,7 +35,7 @@ The app is **live by default**: `src/config.ts` holds the public Supabase and ag
 ## Voice and languages
 One ElevenLabs agent, in the building warden's consented cloned voice, makes the roll call and the confirmation call. Approved households get a briefing as audio and a VEED lip-synced video.
 
-25 languages: Amharic, Arabic, Bengali, Burmese, English, Filipino, French, Hindi, Indonesian, Japanese, Malay, Mandarin Chinese, Nepali, Pashto, Persian, Polish, Portuguese, Somali, Spanish, Swahili, Tamil, Thai, Turkish, Urdu, Vietnamese. Translations have not been reviewed by native speakers. Live calls were tested with synthesized speech in English, Arabic, Bengali, Indonesian, Polish, Spanish, Turkish and Vietnamese.
+25 languages: Amharic, Arabic, Bengali, Burmese, English, Filipino, French, Hindi, Indonesian, Japanese, Malay, Mandarin Chinese, Nepali, Pashto, Persian, Polish, Portuguese, Somali, Spanish, Swahili, Tamil, Thai, Turkish, Urdu, Vietnamese. Translations have not been reviewed by native speakers. A live call in each of the 25 has saved a status and needs in testing with synthesized speech; none has been judged by a native speaker.
 
 ## What is real and what is simulated
 Real: the live call and what it saves, the room matching and re-planning, the briefing audio and video. Simulated (labelled in the app): the quake, the other residents' calls, the providers and their rooms. No phone numbers are dialled.
