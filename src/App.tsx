@@ -10,10 +10,12 @@ import { STATE } from '@/lib/states'
 
 import { BriefingPage } from '@/pages/h/BriefingPage'
 import { ResidentPage } from '@/pages/r/ResidentPage'
+import { AuditPage } from '@/pages/audit/AuditPage'
 
 export default function App() {
   const r = location.pathname.match(/^\/r\/(\w+)/)
   if (r) return <ResidentPage residentId={r[1]} />
+  if (location.pathname === '/audit') return <AuditPage />
   const m = location.pathname.match(/^\/h\/(\w+)/)
   return m ? <BriefingPage householdId={m[1]} /> : <Console />
 }

@@ -9,7 +9,7 @@ Setup: open the console on the projector at 1280x720, the household page on a ph
 5. **Withdrawal** (1:30). After the withdrawal the new placement is only proposed: press `Approve placement` again (queues another render, about 47 s). Press `Provider withdraws room`. Plan version goes up, the household gets a new room, the page shows "Your place has changed". The confirmation call adds about 45 s, so keep `Call to confirm they can get there` for Q&A, not the 2-minute run.
 - **No call possible?** Open `/r/r007` on the phone: the resident picks a language, taps safe, hurt or trapped and any needs, and the console updates live. Use it instead of beat 3, or show it in Q&A.
 
-6. Close (1:50): "Next, we audit whether the aid arrived."
+6. Close (1:50): "Next, we audit whether the aid arrived." Open `/audit` (labelled Preview: arrivals are simulated): it lists every household, how far its placement got, and who has not confirmed.
 
 ## If something fails
 | Fails | Do this |
