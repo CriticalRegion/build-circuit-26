@@ -208,3 +208,4 @@
 15:56 @ntizzy DONE t16-demo-safety -> /Users/namantiwari/Downloads/aftershock-backup-demo.gif
 15:59 @ntizzy CLAIMED t15-captions
 15:59 @ntizzy DONE t15-captions -> src/lib/vtt.ts:1 (usage: out 0, in 0)
+15:59 @ntizzy NOTE @sanjiv t15-captions DONE by @ntizzy (pushed): /h/:id video now has a captions track built from the briefing script (sentence cues spread over the video length; the player's CC control, on by default) and the script text is shown for every language, English included. Verified on a real live render: 14 s video, 1 track showing, 6 cues, first cue 'Hello Emma.'. FYI harmless console noise from QuakeAlert: navigator.vibrate blocked before a tap. Not in the Lovable copy (imported earlier). Demo DB reset to 340.
