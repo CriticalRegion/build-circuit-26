@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { Moon, Sun } from 'lucide-react'
 import { useRollCall } from '@/lib/rollcall'
 import { Register } from '@/components/Register'
 import { RosterMap } from '@/components/RosterMap'
@@ -24,9 +25,11 @@ export default function App() {
 function Console() {
   const r = useRollCall()
   const p = usePlacements(r.quakeAt)
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => (localStorage.getItem('aftershock:theme') === 'light' ? 'light' : 'dark'))
+  const flip = () => { const t = theme === 'dark' ? 'light' : 'dark'; setTheme(t); localStorage.setItem('aftershock:theme', t) }
   useEffect(() => { if (r.quakeAt && r.counts.unknown < 340) play('tick') }, [r.counts.unknown, r.quakeAt]) // throttled in sfx.ts
   return (
-    <div className="ops-dark h-screen grid grid-rows-[auto_auto_1fr] bg-paper text-ink">
+    <div className={`${theme === 'dark' ? 'ops-dark' : 'ops-light'} h-screen grid grid-rows-[auto_auto_1fr] bg-paper text-ink`}>
       <header className="h-16 flex items-center justify-between gap-6 px-6 border-b border-rule">
         <div className="flex items-baseline gap-4 min-w-0">
           <span className="text-rail font-semibold">Aftershock</span>
@@ -35,6 +38,10 @@ function Console() {
         </div>
         <div className="flex items-center gap-6 shrink-0">
           <span className="flex items-center gap-2">
+            <button type="button" onClick={flip} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="h-9 px-3 flex items-center gap-1.5 rounded-full border border-rule text-meta text-ink-muted hover:text-ink">
+              {theme === 'dark' ? <Sun size={16} aria-hidden /> : <Moon size={16} aria-hidden />}{theme === 'dark' ? 'Light' : 'Dark'}
+            </button>
             <button className="text-meta text-ink-muted underline underline-offset-4 hover:text-ink" onClick={async () => { await p.reset(); location.reload() }}>Reset demo</button>
             <span className="tag">Demo</span>
           </span>

@@ -282,3 +282,15 @@
 .client video { border-radius: 16px; }
 /* Resident map: full colour so streets, parks and water are easy to follow. */
 .client .leaflet-tile-pane { filter: none; }
+
+/* Console light mode (.ops-light): the resident pages' palette (tinted ground, white panels).
+   Both console modes use the resident pages' teal accent for primary buttons. Toggle in the console header. */
+.ops-light {
+  --paper: #EAF2F5; --surface: #FFFFFF; --wash: #E1ECF1; --rule: #CCDCE4;
+  --ink: #0F2230; --ink-muted: #4A6070; --trapped-tint: #FDECEC;
+  background: var(--paper); color: var(--ink); color-scheme: light;
+}
+.ops-light .leaflet-container { background: #E1ECF1; }
+:is(.ops-light, .ops-dark) .btn-primary { background: #0F766E; border-color: #0F766E; color: #FFFFFF; }
+:is(.ops-light, .ops-dark) .btn-primary:hover:not(:disabled) { background: #0B5F58; border-color: #0B5F58; }
+.ops-dark .btn-primary { background: #14968B; border-color: #14968B; }
