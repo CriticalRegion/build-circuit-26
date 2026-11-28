@@ -13,6 +13,7 @@ export function Rail({ quakeAt, queue, feed, act, placements }: {
   const open = queue.filter(q => !q.dismissed)
   return (
     <aside className="bg-white border-l border-rule overflow-y-auto">
+      <LiveCallCard />
       <section className="p-6 border-b border-rule">
         <Heading title="Needs you" count={open.filter(q => !q.sent).length} />
         {open.length === 0 && (
@@ -37,7 +38,6 @@ export function Rail({ quakeAt, queue, feed, act, placements }: {
         </ul>}
       </section>
       {placements}
-      <LiveCallCard />
       <section className="p-6">
         <Heading title="Calls" />
         {feed.length === 0 && <p className="text-row text-ink-muted mt-3">No calls yet. Each answered call appears here, newest first.</p>}
