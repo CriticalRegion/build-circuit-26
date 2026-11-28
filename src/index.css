@@ -224,3 +224,13 @@
   .as-quake-flash { animation: none; }
   * { transition-duration: 0ms !important; }
 }
+
+/* Map count chip: unaccounted residents per building (RosterMap). Ink on white, same chip style as tags. */
+.bldg-chip { background: none; border: 0; }
+.bldg-chip-in {
+  position: absolute; transform: translate(-50%, -50%); min-width: 24px; height: 24px; padding: 0 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ink); color: #fff; border-radius: 12px; border: 2px solid #fff;
+  font: 600 0.875rem/1 var(--font-sans); font-variant-numeric: tabular-nums;
+}
+.bldg-chip-in.done { background: var(--safe); }

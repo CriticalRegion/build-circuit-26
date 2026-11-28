@@ -1,4 +1,5 @@
-import { MapContainer, TileLayer, Polygon, CircleMarker, Tooltip } from 'react-leaflet'
+import L from 'leaflet'
+import { MapContainer, TileLayer, Polygon, CircleMarker, Marker, Tooltip } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import { buildings, residents, type Shown } from '@/lib/rollcall'
 import { STATE } from '@/lib/states'
@@ -9,16 +10,41 @@ const flats = (() => {
   return residents.filter(r => { const k = r.buildingId + r.flat; if (seen.has(k)) return false; seen.set(k, 1); return true })
 })()
 
+const byBuilding = new Map<string, typeof residents>()
+residents.forEach(r => byBuilding.set(r.buildingId, [...(byBuilding.get(r.buildingId) ?? []), r]))
+
+// Per-building summary: the fill follows the worst known state, so a red building is a building to look at.
+function summary(id: string, status: Record<string, Shown>) {
+  const rs = byBuilding.get(id) ?? []
+  const c = { safe: 0, injured: 0, trapped: 0, unreachable: 0, unknown: 0 }
+  rs.forEach(r => { c[status[r.id] ?? 'unknown']++ })
+  const fill = c.trapped ? '#B3141B' : c.injured ? '#A35200' : c.unknown ? '#9AA3AB' : '#17703F'
+  return { fill, unaccounted: c.unknown, opacity: c.unknown && !c.trapped && !c.injured ? 0.1 : 0.2 }
+}
+
+// Count chip at the building's north-west corner: unaccounted residents, or a tick when everyone is accounted for.
+const chip = (n: number) => L.divIcon({
+  className: 'bldg-chip', iconSize: [0, 0],
+  html: `<span class="bldg-chip-in${n === 0 ? ' done' : ''}">${n === 0 ? '✓' : n}</span>`,
+})
+
 export function RosterMap({ status, damaged }: { status: Record<string, Shown>; damaged: Set<string> }) {
   return (
     <MapContainer center={[51.5262, -0.0735]} zoom={17} scrollWheelZoom={false} className="h-full w-full">
       <TileLayer attribution="&copy; OpenStreetMap" url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
+      {buildings.map(b => {
+        const sm = summary(b.id, status)
+        const hit = damaged.has(b.id)
+        return (
+          <Polygon key={b.id + (hit ? 'd' : '')} positions={b.polygon}
+            className={hit ? 'as-quake-flash' : ''}
+            pathOptions={{ color: hit ? '#B3141B' : '#4A5866', weight: hit ? 2 : 1, dashArray: hit ? '4 3' : undefined, fillColor: sm.fill, fillOpacity: sm.opacity }}>
+            <Tooltip sticky>{b.name}{hit ? ', damaged' : ''}: {sm.unaccounted} unaccounted</Tooltip>
+          </Polygon>
+        )
+      })}
       {buildings.map(b => (
-        <Polygon key={b.id + (damaged.has(b.id) ? 'd' : '')} positions={b.polygon}
-          className={damaged.has(b.id) ? 'as-quake-flash' : ''}
-          pathOptions={{ color: damaged.has(b.id) ? '#B3141B' : '#14212E', weight: damaged.has(b.id) ? 3 : 1.5, dashArray: damaged.has(b.id) ? '4 3' : undefined, fillOpacity: 0.12 }}>
-          <Tooltip sticky>{b.name}{damaged.has(b.id) ? ', damaged' : ''}</Tooltip>
-        </Polygon>
+        <Marker key={`chip-${b.id}`} position={b.polygon[1] ?? b.polygon[0]} icon={chip(summary(b.id, status).unaccounted)} interactive={false} keyboard={false} />
       ))}
       {flats.map((r, i) => {
         const b = buildings.find(x => x.id === r.buildingId)!
@@ -28,7 +54,7 @@ export function RosterMap({ status, damaged }: { status: Record<string, Shown>; 
         const s = status[r.id] ?? 'unknown'
         return (
           <CircleMarker key={r.id} center={[a1 + (a2 - a1) * (0.1 + 0.8 * f), o1 + (o2 - o1) * (0.1 + 0.8 * g)]}
-            radius={s === 'trapped' ? 8 : 5}
+            radius={s === 'trapped' ? 7 : 4}
             pathOptions={{ color: s === 'trapped' ? '#fff' : STATE[s].hex, weight: s === 'trapped' ? 2 : 1, fillColor: STATE[s].hex, fillOpacity: 1 }}>
             <Tooltip>{r.flat}, {b.name}: {STATE[s].word}</Tooltip>
           </CircleMarker>
