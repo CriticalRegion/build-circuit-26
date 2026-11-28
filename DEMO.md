@@ -17,5 +17,5 @@ Setup: open the console on the projector at 1280x720, the household page on a ph
 | Supabase unreachable | Add `VITE_OFFLINE=1` to `.env.local` and restart `npm run dev`: the offline mode runs the whole path from fixtures. (The live URL and key now have defaults in `src/config.ts`, so removing env vars no longer switches it off.) |
 | Page stuck mid-demo | Press `Reset demo` and start over from beat 1. |
 
-## Before any Reset demo
-Reset deletes the briefing rows. Save the pre-rendered video URLs first (Supabase Storage bucket `briefings`), or the backup videos are gone.
+## Backups
+10 pre-rendered briefings are listed in `docs/backup-briefings.md` (files stay in Storage after Reset demo; Reset only deletes the rows). If a live render fails, play the household's file from that list.
