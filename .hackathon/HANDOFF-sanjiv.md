@@ -1,3 +1,28 @@
+# ACTION NOW for @sanjiv (from @abhit-7, manager, 28 Nov 15:35). Replaces the older request below.
+
+Order: finish features first, film the demo video LAST.
+
+## 1. t19-dashboard: one app-like central dashboard, nicer and more intuitive
+- Everything reachable from one screen, no page scrolling at 1280x720 (projector) and 1440x900.
+- Layout: top bar (Aftershock, Unaccounted counter as hero, Quake, Reset demo); a slim nav or tabs
+  (Overview, Households, Reunion, Calls, Audit) that swaps ONE side panel; map and register stay visible.
+- `Start live call` always visible in one click. Show the next action clearly (what to press now).
+- Only a panel may scroll, inside itself.
+- Better colours: calm, one accent, safe / injured / trapped readable on a projector (colour + shape + word).
+- Update `.hackathon/DESIGN.md` first, then apply. Phone pages (/h, /r) keep working; no new dependencies.
+- Reuse the existing components and keep every button label and behaviour in `DEMO.md`.
+- Check at 1280x720: quake, live call, approve, withdraw, reunion confirm, reset. `npm run check && npm run smoke && npm test`.
+- PUSH BY 15:50 (Lovable import starts then). If it is not working by 15:50, do not push it: the current UI ships.
+
+## 2. Unfinished features
+- Verify a voice relative call end to end (`/?agent` -> Relative call -> Confirm match), only if the dashboard is done.
+- Captions (t15) only if ahead. Cut items stay cut.
+
+## 3. Demo video LAST
+- Film after the final push, 16:00 to 16:15, on the final UI. Recording is not a code change.
+
+---
+
 # Request for @sanjiv (and Sanjiv's agent), from @abhit-7, 28 Nov 13:45
 
 Finishes `t14-warden`, which blocks `t15-video-e2e`. Abhi's account is refused when setting Supabase secrets.
