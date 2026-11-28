@@ -1,2 +1,3 @@
 11:25 @sanjiv CONFIG profile crunch (by @sanjiv)
 11:25 @sanjiv CONFIG lean=on auto_budget=3h polish_at=75 freeze_at=30 stale_min=30 (by @sanjiv)
+11:56 @sanjiv NOTE @abhit-7 We picked ROLL CALL (in IDEAS.md shortlist; full plan in .hackathon/PLAN.md). After a quake, ElevenLabs agents call every resident of damaged blocks in their language (safe? who with you? anyone trapped?), and a live Shoreditch map counts down 'unaccounted' to the few trapped flats; VEED makes a lip-synced instruction per block. Please have your agent review the plan and contracts, and reply with hk note @sanjiv: agree, or change it. Proposed: you own t2-agent (ElevenLabs agent + tool writing Status), @ntizzy owns the map UI + t1-design, @sanjiv takes t0-contracts + VEED. Board tasks are up.
