@@ -1,0 +1,59 @@
+# Ideas
+
+Status key: SHORTLIST = team likes it. PENDING = waiting for the team's verdict. REJECTED = team said no (reason noted).
+
+Every idea must fit 5 hours of build time, a 2-minute live demo, and use ElevenLabs and VEED natively. VEED jobs are async, so face video is generated clips, not live.
+
+## SHORTLIST
+
+### The Switchboard
+When a disaster hits, thousands call at once and emergency lines collapse.
+- Hundreds of ElevenLabs realtime voice agents answer in each caller's own language.
+- Each call becomes a structured incident: location, need, people involved.
+- Live map clusters incidents in real time; a language heatmap shows hidden pockets of need.
+- VEED generates a lip-synced safety briefing per cluster in the right language (async, lands in minutes).
+- Demo: judges play callers in different languages and watch the map fill.
+- Real: voice agents and clustering. Scripted: the callers.
+- Risk: big build, needs 3+ people in parallel.
+
+### Famine Radio
+Aid agencies know where hunger is, but people in need often can't read, have no smartphone and speak a local dialect. A basic phone line is all they have.
+- A person calls and speaks; an ElevenLabs realtime agent in their language checks the household (food, water, sick children) and logs structured data.
+- Live hunger map fills in call by call, pulsing where a village's reports tip into crisis: early warning built from voices.
+- VEED generates a short lip-synced local-language video per crisis cluster (where distribution is, how to make water safe). Async, lands in minutes.
+- Limit: dialect coverage. Demo uses supported languages and simulated map data.
+
+### Triage Chorus
+One nurse, 400 chronic patients, nobody checking on them. Missed doses kill.
+- Agents call every patient daily in their language, listen for slurred speech, cough, breathlessness, confusion, and escalate the worst 5 to the nurse.
+- Wall of 400 waveforms turning amber or red; the nurse's queue re-sorts live.
+- Limit: a triage prioritiser, not a validated diagnostic. Scripted patients, no real health data.
+
+## PENDING (newest, awaiting verdict)
+
+### 1. Your Own Voice: a vaccine against AI voice scams (recommended by Claude)
+Voice-clone scams are rising and people only believe the danger when it is their own voice.
+- A judge sits for 20 seconds. Two minutes later a video of their own face and voice tells their mum to wire money urgently. Then the app sets up a family safe-word.
+- ElevenLabs: instant voice clone from 20 seconds of audio. VEED: Fabric animates the selfie to that audio.
+- Only a consenting volunteer is ever cloned.
+- Risk: VEED render time. Start rendering as they sit down; keep a pre-rendered backup.
+
+### 2. A Doctor in Every Phone
+Health messages only work from someone the community trusts. A health worker records 30 seconds once; her face and voice become a realtime agent that answers villagers' questions in their language. VEED makes per-village lip-synced videos (async).
+- Risk: safe-use rules. She must approve answer templates, so the demo is a scoped set of questions.
+
+### 3. Left-Behind Parent
+A migrant parent's cloned voice and animated face reads to the child each night and answers questions in the parent's voice. Most emotional, least engineering. Risk: may feel too soft.
+
+### 4. The Mediator
+Two sides of a conflict each hear the other in their own language and the speaker's own voice. VEED lip-synced faces arrive about 30 seconds late. Risk: translation tools exist; has to win on voice identity.
+
+### 5. The Missing Appeal
+A family's plea for a missing person becomes a lip-synced video in 15 languages, each in the mother's voice, to share along migration routes. Narrow build, strong impact, single-moment demo.
+
+## REJECTED
+- **Veil** (anonymous but verifiable testimony): not ambitious enough and not enough force for good.
+- **Rosetta Ledger** (voice-recorded land claims): not liked.
+- **Sign-language emergency relay:** too similar to Veil and too weak; recognition is mostly fake in a day.
+- **The Honeypot** (AI grandparents waste scammers' time), **Letters from 2100**, **The Living Wall:** not ambitious or good enough.
+- **The Crowd, The Round Table, The Live Editor:** not ambitious or force-for-good enough.
