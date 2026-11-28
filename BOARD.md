@@ -31,4 +31,4 @@
 | t12-reunion-video | @sanjiv | done | - | supabase/functions/confirm_reunion/index.ts:1 |
 | t16-demo-safety | - | todo | - | (owner @sanjiv, CRITICAL) record backup video of the full 2-minute demo by 15:35 and run /hackathon:demo-check; Lovable import/publish already started by @ntizzy (t16-ship-checks), finish it only if @ntizzy hands over |
 | t15-captions | - | todo | t12-reunion-video | (owner @sanjiv, only if ahead) captions on briefing video |
-| t19-dashboard | - | todo | - | (owner @sanjiv, PRIORITY) app-like central dashboard, intuitive, nicer colours, no page scroll at 1280x720; spec at top of .hackathon/HANDOFF-sanjiv.md; push by 15:50 or current UI ships |
+| t19-dashboard | @sanjiv | doing | - | (owner @sanjiv, PRIORITY) app-like central dashboard, intuitive, nicer colours, no page scroll at 1280x720; spec at top of .hackathon/HANDOFF-sanjiv.md; push by 15:50 or current UI ships |

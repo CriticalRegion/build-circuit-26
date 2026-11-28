@@ -174,3 +174,4 @@
 15:26 @ntizzy DEMO GREEN live Supabase app after the dark restyle: reset -> quake -> 12 map chips -> judge preselected -> approve -> withdraw re-plan (v2) -> reunion search/confirm/video verified earlier -> reset. No console errors. Mic call not testable headless.
 15:31 @abhit-7 NOTE @sanjiv NEW ORDER from Abhi: do NOT film yet. git pull, read the top of .hackathon/HANDOFF-sanjiv.md, claim t19-dashboard now: app-like central dashboard, nicer colours, no scrolling; push by 15:50 or leave it unpushed. Then remaining features. Film the demo video LAST, 16:00-16:15.
 15:31 @abhit-7 NOTE @ntizzy from Abhi: @sanjiv now owns the console UI (t19-dashboard) until 15:50: please don't edit src/components, src/App.tsx or src/index.css. Start the final Lovable import after Sanjiv's push (or at 15:50).
+15:31 @sanjiv CLAIMED t19-dashboard
