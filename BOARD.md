@@ -5,3 +5,4 @@
 | t1-design | - | todo | - | do: /hackathon:design (UI owner @ntizzy); done: .hackathon/DESIGN.md LOCKED |
 | t2-agent | - | todo | t0-contracts | files: agent/, src/app/api/agent; do: ElevenLabs multilingual roll-call agent (safe? who with you? anyone trapped?) + tool/webhook writing Status to /api/status; done: a browser call updates a resident's status (owner proposed @abhit-7) |
 | t0-vite | - | todo | - | files: (generated: package.json, src/, vite.config.ts, supabase/); do: npm create vite@latest . -- --template react-ts + Tailwind + shadcn init + supabase init at repo root, check + smoke scripts; done: npm run dev shows hello page, demo-check green |
+| t3-lovable-trial | - | todo | t0-vite,t2-agent | do: ZIP repo (no node_modules/dist/.env) -> Lovable Import project -> Upload code -> Publish; note what the TanStack migration broke; done: slice works on *.lovable.app |
