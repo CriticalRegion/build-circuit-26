@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { buildings, residents, type FeedRow, type QueueItem } from '@/lib/rollcall'
+import { LiveCallCard } from '@/components/LiveCallCard'
 import { STATE } from '@/lib/states'
 
 const who = (id: string) => residents.find(r => r.id === id)!
@@ -36,12 +37,7 @@ export function Rail({ quakeAt, queue, feed, act, placements }: {
         </ul>
       </section>
       {placements}
-      <section className="p-6 border-b border-rule">
-        <h2 className="text-rail font-semibold">Live call</h2>
-        <p className="text-row text-ink-muted mt-2">Judge call in the warden's cloned voice. This call says it is automated.</p>
-        {/* FAKE: no agent wired yet. t2b-spike hooks this event and reports statuses via 'aftershock:status'. */}
-        <button className="mt-3 border border-ink rounded-[4px] px-4 py-2 text-row font-semibold" onClick={() => window.dispatchEvent(new CustomEvent('aftershock:start-call'))}>Start live call</button>
-      </section>
+      <LiveCallCard />
       <section className="p-6">
         <h2 className="text-rail font-semibold">Calls</h2>
         {feed.length === 0 && <p className="text-row text-ink-muted mt-2">No calls yet.</p>}
