@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useConversationControls } from '@elevenlabs/react'
 import scenario from '@contracts/fixtures/scenario.json'
 import { LANG_NAME as LANG } from '@/lib/agent/languages'
 import { useRollCall as useCall, WARDEN_NAME } from '@/lib/agent/RollCall'
@@ -12,6 +13,8 @@ const clock = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', mi
 
 export function LiveCallCard() {
   const call = useCall()
+  const { sendUserMessage } = useConversationControls()
+  const [typed, setTyped] = useState('')
   const [err, setErr] = useState<string | null>(null)
   const q = new URLSearchParams(location.search).get('lang') as Lang | null
   const [lang, setLang] = useState<Lang>(q && LANGS.includes(q) ? q : 'en')
@@ -49,9 +52,21 @@ export function LiveCallCard() {
       </label>}
       {call.status === 'connecting' && <p className="text-row mt-3">Connecting the call</p>}
       {live && <p className="text-row mt-3">Live call with {judge.name}. Speaking {LANG[lang]} in {WARDEN_NAME}'s voice. This call says it is automated.</p>}
+      {live && (
+        <p className="text-row font-semibold mt-3" role="status">
+          {call.isSpeaking ? `${WARDEN_NAME} is speaking. Wait for them to finish.` : 'Listening. Speak now, into your microphone.'}
+        </p>
+      )}
       {need && <p className="text-row font-semibold mt-3">Need logged: {need.detail}, {clock()}</p>}
       {err && <p className="text-row text-trapped mt-3" role="alert">{err}</p>}
       {call.transcript.length > 0 && <p dir="auto" className="text-meta text-ink-muted mt-2 line-clamp-2">{call.transcript.at(-1)!.text}</p>}
+      {live && (
+        <form className="flex gap-2 mt-3" onSubmit={e => { e.preventDefault(); if (typed.trim()) { sendUserMessage(typed.trim()); setTyped('') } }}>
+          <input value={typed} onChange={e => setTyped(e.target.value)} placeholder="Or type your answer here" aria-label="Type your answer instead of speaking"
+            className="flex-1 min-w-0 border border-ink rounded-[4px] bg-white px-3 py-2 text-row" />
+          <button type="submit" className="btn btn-outline">Send</button>
+        </form>
+      )}
       {live
         ? <button className="btn btn-outline mt-4" onClick={call.end}>End call</button>
         : <button disabled={call.status === 'connecting'} className="btn btn-outline mt-4" onClick={start}>Start live call</button>}
