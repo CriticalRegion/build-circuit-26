@@ -1,6 +1,7 @@
 // Resident check-in (/r/:residentId): for people who cannot take the voice call.
 import { SOS } from '@/components/SOS'
 import { NearbySupport } from '@/components/NearbySupport'
+import { FamilyLocator } from '@/components/FamilyLocator'
 import { SUPABASE_URL } from '@/config'
 import { useBriefingMedia, CaptionedVideo } from '@/pages/h/BriefingPage'
 import { Activity, Construction, HeartPulse, ShieldCheck, Headset, Map as MapIcon, House, ClipboardCheck, Users, Play, type LucideIcon } from 'lucide-react'
@@ -187,6 +188,7 @@ function CheckIn({ resident, lang, t }: { resident: Resident; lang: Lang; t: Cop
           : media?.audio ? <audio src={media.audio} controls className="w-full" />
           : <p className="text-row text-ink-muted px-1">{approved ? 'Your warden is recording your message. It appears here in about a minute.' : 'When your place is ready, your warden sends you a video here with where to go and how to get there.'}</p>}
       </section>
+      <FamilyLocator me={resident} />
       <FamilyMessage resident={resident} lang={lang} />
     </div>}
     {tab === 'home' && <div className="grid gap-3">
