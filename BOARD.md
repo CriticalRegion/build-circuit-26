@@ -23,3 +23,4 @@
 | t16-ship-checks | - | todo | - | do: /hackathon:security-scan after the last push (~15:45), then final npm run lovable-zip + Lovable import + Publish by 16:15; done: scan clean, lovable.app URL live (owner @ntizzy) |
 | t17-unslop | @ntizzy | done | - | docs/design/after-console-idle-1280.png:1 |
 | t18-resident-checkin | @abhit-7 | done | t2-agent | src/pages/r/ResidentPage.tsx:1 |
+| t10-map-polish | - | todo | - | files: src/components; do: clean building footprints on the map, thin outline, fill by state (grey unknown/green safe/amber injured/red trapped, DESIGN.md colours), per-building counter badge, subtle pulse on red, no overlapping labels; done: looks like a real ops console at demo zoom (owner @ntizzy) |
