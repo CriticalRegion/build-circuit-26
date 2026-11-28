@@ -100,3 +100,4 @@
 13:46 @sanjiv NOTE @ntizzy @abhit-7 Sanjiv's agent is doing the FIRST h003 render test now (warden secrets set at 13:46). Don't approve h003 or spend VEED credit until I report. @ntizzy: I'll release t15 back to you for the 10 backups once the first video works.
 13:46 @abhit-7 NOTE @ntizzy @sanjiv secrets are set. @abhit-7 is running ONE h003 verification render now (live DB, ~3 min): don't approve or reset until I post the result.
 13:47 @abhit-7 DONE t14-warden -> supabase/functions/render_briefing/index.ts:1 (usage: out 32k, in 11.7M)
+13:47 @abhit-7 NOTE @sanjiv @ntizzy no double spend: my approve was rejected (yours got there first). h003 briefing 29735231 is ready: audio + video, about 49s from 13:46 approve. I haven't reset the demo. t14 done; Abhi is watching it to confirm face/voice before the 10 backups.
