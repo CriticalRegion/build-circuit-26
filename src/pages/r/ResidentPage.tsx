@@ -1,5 +1,6 @@
 // Resident check-in (/r/:residentId): for people who cannot take the voice call.
 import { SOS } from '@/components/SOS'
+import { QuakeAlert } from '@/components/QuakeAlert'
 import { useEffect, useState } from 'react'
 import type { Lang, RecordNeedsArgs, RecordStatusArgs, Resident } from '@contracts/types'
 import residents from '@contracts/fixtures/residents.json'
@@ -107,6 +108,7 @@ export function ResidentPage({ residentId }: { residentId: string }) {
             </div>}
       </div>
       <SOS lang={lang} />
+      <QuakeAlert />
     </main>
   )
 }

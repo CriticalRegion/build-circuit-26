@@ -1,4 +1,5 @@
 import { SOS } from '@/components/SOS'
+import { QuakeAlert } from '@/components/QuakeAlert'
 import { useEffect, useState } from 'react'
 import { Play } from 'lucide-react'
 import { loadPlan, roomById, roomLabel, usePlanRead, type Step } from '@/lib/placements'
@@ -116,6 +117,7 @@ export function BriefingPage({ householdId }: { householdId: string }) {
         })()}
       </div>
       <SOS lang={lang} />
+      <QuakeAlert />
     </main>
   )
 }
