@@ -84,6 +84,36 @@ Projects picked for showcase.elevenlabs.io get limited-edition swag. To submit:
 2. Fork the showcase repo and add your project's MDX file from the template.
 3. Open a pull request, then fill in the submission form.
 
+## Official rules, judging and schedule (from Deen Developers' slides)
+- **Teams of up to 4.** One track per team, no switching. Each track is judged on its own.
+- **Build from scratch on the day.** Ideas are fine; code or a finished prototype is not.
+- **Judges look for three things:**
+  1. A working MVP that runs live in front of them (no slides or mock-ups).
+  2. A clear pain point: a real problem for real people, explained in one line.
+  3. Room to grow: a clear direction for more users and more features after today.
+- **Format:** Stage 1 is screening by the track's judges. Stage 2 is the top 3 teams per track pitching on stage.
+- **Demo slot: 3 minutes total = 2 minutes of live demo + 1 minute of Q&A.** The idea has to land in 2 minutes.
+- **Prize:** GBP 1,000 cash for the winner of each track.
+- **Key times:** 10:40 kick-off (building starts), 16:30 building stops and submission, 17:00 finalist screening and dinner, 18:00 finalists announced, 18:30 finalist demos (9 teams across 3 tracks), 19:30 winners and close.
+- Source: https://www.deendevelopers.com/uzair-bc-slides
+
+## What the team wants (non-negotiable)
+- **Originality first.** Nothing generic, nothing a first-year could build with one API call. Check it isn't an existing product.
+- **Real force for good** at real scale (hunger, health, safety, justice), not a nice-to-have.
+- **Visually striking and technically ambitious:** the thing people remember in the room.
+- **ElevenLabs and VEED must be native to the idea,** not bolted on. The idea should be impossible without them.
+- It must fit in about 5 hours of build time and a 2-minute live demo. Be honest about what is real and what is scripted.
+
+## Newer ElevenLabs capabilities (not in the partner guide)
+- **Eleven Realtime** (Mini and Max): a managed voice-agent model bundling speech recognition, reasoning, turn-taking and voice. Available to all workspaces since early November. Max is better for tool-heavy agents; Mini is faster and cheaper. It speaks an OpenAI-Realtime-compatible WebSocket protocol.
+- **Speech Engine:** realtime voice for your own LLM or chat agent.
+- **Scribe v2 Realtime:** streaming transcription with optional entity detection and redaction.
+- **Agent workflows and MCP servers:** chain steps with routing; agents can call tools over MCP.
+- Source: elevenlabs.io/docs/changelog
+
+## Where we are
+- Ideas so far are in IDEAS.md, with the team's verdict on each.
+
 ## Team
 - **@sanjiv** (Sanjiv)
 - **@ntizzy** (Naman): 84% usage left at 15:10
