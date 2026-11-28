@@ -9,3 +9,4 @@
 | t2b-spike | @abhit-7 | doing | t0-vite,t0-contracts | do: ONE live ElevenLabs agent call in the browser -> client tool record_status -> Edge Function -> Supabase -> a flat turns green on the map (realtime); done: works end to end locally by 13:15 (owner @abhit-7 + @sanjiv) |
 | t4-haven | @sanjiv | done | t0-contracts | supabase/functions/_shared/allocate.ts:1 |
 | t5-briefings | - | todo | t0-contracts | files: supabase/functions/tts, supabase/functions/veed; do: template script -> ElevenLabs TTS in warden voice + household language -> VEED Fabric 480p async poll -> Storage -> Briefing row; pre-render backups, one live render on approval; done: video plays in UI (owner @sanjiv) |
+| t6-console | - | todo | t1-design | files: src/pages, src/components; do: console shell + Register strip (340 squares) + greyscale Leaflet map + Quake button + counter per DESIGN.md; done: map and register turn from fixtures/realtime (owner @ntizzy) |
