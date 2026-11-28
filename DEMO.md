@@ -5,7 +5,7 @@ Setup: open the console on the projector at 1280x720, the household page on a ph
 1. **Quake** (0:00). Press `Quake: M6.8`. Say: "340 residents, all unaccounted for." Damaged buildings flash and hatch red.
 2. **Roll call** (0:15). Squares turn green, amber, red. Point at the `Simulated` tags: "most of these calls are replays, labelled as such." Trapped households appear in Needs you; press `Send rescue team` on one.
 3. **Live call** (0:40). Pick the judge's language, press `Start live call`. The judge answers. Their square (outlined) turns and "Need logged: ..." appears.
-4. **Placement** (1:05). Displaced households appear. Open the judge's household: read Must have and Why not the others. `Approve placement`. Briefing renders. Open the phone page.
+4. **Placement** (1:05). Approve AFTER the live call: the call can change what fits (for example a pickup is added) and re-plans a placement that is still proposed. Displaced households appear. Open the judge's household: read Must have and Why not the others. `Approve placement`. Briefing renders. Open the phone page.
 5. **Withdrawal** (1:30). Press `Provider withdraws room`. Plan version goes up, the household gets a new room, the page shows "Your place has changed". Press `Call to confirm they can get there`; the judge says where they are going.
 6. Close (1:50): "Next, we audit whether the aid arrived."
 
