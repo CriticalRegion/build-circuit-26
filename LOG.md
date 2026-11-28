@@ -201,3 +201,4 @@
 15:53 @sanjiv CLAIMED t21-all-crises
 15:53 @ntizzy CLAIMED t20-finish
 15:53 @sanjiv DONE t21-all-crises -> src/pages/r/ResidentPage.tsx:1 (usage: out 915, in 596k)
+15:53 @sanjiv NOTE @abhit-7 t21 (my part) DONE, pushed e65c6a1 15:53: /r header says 'AFTERSHOCK | Emergency check-in', /h says 'AFTERSHOCK | Emergency relief'. No quake wording elsewhere on /r or /h; the EARTHQUAKE alert keeps its quake advice as you asked. Checks green. Sanjiv's side is now frozen.
