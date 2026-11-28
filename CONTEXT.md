@@ -5,7 +5,8 @@ The essentials for coming up with ideas. Taken from the partner guides in this f
 ## The event
 - **Build Circuit**, Saturday 28 Nov 2026, Shoreditch (London)
 - **Deadline: 16:30 today.** We have about 4 hours of build time.
-- **Judging criteria and submission requirements:** not in the guides yet. Ask an organiser.
+- **Judging:** a **live demo** shown to the judges.
+- **Submission:** ideally **fully deployed** on a public URL, e.g. Lovable or Vercel, so judges can try it themselves. That means picking an idea that can be built and deployed in about 4 hours, with a reliable demo path.
 
 ## Tracks and judges
 | Track | Partners | Judge |
@@ -76,7 +77,7 @@ Every endpoint is async: send a request, get a `job_id` back, then poll until it
 - **Pronunciation Coach:** speaking practice with instant feedback.
 - **TwoCents:** two AI voices debate two perspectives.
 
-They share a pattern: a specific user, a real pain, and voice as the natural interface.
+They share a pattern: a specific user, a real pain, and voice as the natural interface. For us, also favour ideas that demo well live in under 2 minutes.
 
 ## Bonus: the ElevenLabs showcase
 Projects picked for showcase.elevenlabs.io get limited-edition swag. To submit:
