@@ -121,6 +121,13 @@ create function reset_demo() returns void language sql as $$
   update buildings set damaged = false;
 $$;
 
+-- Data API access (explicit, in case the project does not grant new tables automatically).
+grant usage on schema public to anon, authenticated, service_role;
+grant select on all tables in schema public to anon, authenticated;
+grant insert on statuses to anon, authenticated;
+grant all on all tables in schema public to service_role;
+grant execute on function hold_room(text, text), reset_demo() to service_role;
+
 -- Realtime: the UI subscribes to these tables.
 alter publication supabase_realtime add table buildings, households, statuses, needs, rooms, placements, briefings;
 
