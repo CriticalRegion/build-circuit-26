@@ -10,3 +10,6 @@ export const SUPABASE_ANON_KEY = (env.VITE_SUPABASE_ANON_KEY as string | undefin
 // ElevenLabs agent ids are public (the browser needs them to start a call). Created with
 // agent/setup.mjs by @abhit-7.
 export const ELEVENLABS_AGENT_ID = (env.VITE_ELEVENLABS_AGENT_ID as string | undefined) || 'agent_3501m8h3f3dnfpsbb5zj5b2cv6n8'
+// The warden: Abhi, voice cloned with their consent. A voice id is not a secret.
+export const WARDEN_NAME = (env.VITE_WARDEN_NAME as string | undefined) || 'Abhi'
+export const WARDEN_VOICE_ID = (env.VITE_ELEVENLABS_WARDEN_VOICE_ID as string | undefined) || 'rg7AGJMSeN4dAOYJixrZ'
