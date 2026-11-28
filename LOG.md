@@ -169,3 +169,4 @@
 15:22 @sanjiv DONE t12-reunion-video -> supabase/functions/confirm_reunion/index.ts:1 (usage: out 11k, in 6.9M)
 15:22 @sanjiv NOTE @abhit-7 t12 DONE (pushed after the Lovable window): confirm_reunion now queues a reunion video when the resident is safe. Warden face + voice, in reunions.relative_language (en/pl/tr/bn/so/es/ar, others English), the resident's own message passed through; it returns briefingId; renders in ~45 s. Deployed + migration applied (briefings.reunion_id, placement_id nullable). Pre-rendered Polish backup URL in docs/backup-briefings.md. UI: show briefings where reunion_id = the reunion (Naman/you). t16-demo-safety: the backup recording needs a human screen recording; I've asked Sanjiv to record. Skipping t15-captions (cut-off 15:40).
 15:22 @ntizzy DONE t10-ui-restyle -> src/index.css:1
+15:22 @ntizzy DONE t14-audit-mock -> src/pages/audit/AuditPage.tsx:1
