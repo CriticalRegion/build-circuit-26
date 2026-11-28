@@ -7,3 +7,4 @@
 12:41 @abhit-7 t2-agent, t2b-spike, t2c-ack stay open (not marked done): no live call is possible without the ElevenLabs key, anon key and deployed record_* functions
 12:42 @ntizzy UI has two modes: no VITE_SUPABASE_* = local fixtures demo (works offline); with .env.local = live Supabase via realtime. Needs anon key from @sanjiv. Live mode untested until then.
 12:44 @abhit-7 t2-agent not handed off: record_* functions still 404, no agent id, key invalid; nothing left to build for it without a human
+13:06 @sanjiv @abhit-7 is the warden (consented voice + photo). Work assigned by remaining usage: @abhit-7 (most left) t14-warden; @ntizzy t15-video-e2e, t16-ship-checks, t3-lovable-trial; @sanjiv is low on usage and only reviews/answers questions from here.
