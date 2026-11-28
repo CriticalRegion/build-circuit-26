@@ -8,6 +8,7 @@ import type { Household, Lang } from '@contracts/types'
 import householdsJson from '@contracts/fixtures/households.json'
 import residents from '@contracts/fixtures/residents.json'
 import { LANG_NAME } from '@/lib/agent/languages'
+import { scriptToVtt } from '@/lib/vtt'
 import { NATIVE_NAME } from '@/pages/r/copy'
 import { HCOPY } from './copy'
 
@@ -34,6 +35,18 @@ function useBriefingMedia(householdId: string) {
     return () => { stop = true; clearInterval(t) }
   }, [householdId])
   return media
+}
+
+// The video with a captions track built from the script (shown by the player's own CC control, on by default).
+function CaptionedVideo({ src, script, lang, className }: { src: string; script: string; lang: string; className: string }) {
+  const [vtt, setVtt] = useState<string | null>(null)
+  useEffect(() => () => { if (vtt) URL.revokeObjectURL(vtt) }, [vtt])
+  return (
+    <video src={src} controls playsInline preload="metadata" className={className}
+      onLoadedMetadata={e => { const d = e.currentTarget.duration; if (script && isFinite(d) && !vtt) setVtt(URL.createObjectURL(new Blob([scriptToVtt(script, d)], { type: 'text/vtt' }))) }}>
+      {vtt && <track kind="captions" src={vtt} srcLang={lang} label="Captions" default />}
+    </video>
+  )
 }
 
 export function BriefingPage({ householdId }: { householdId: string }) {
@@ -108,12 +121,12 @@ export function BriefingPage({ householdId }: { householdId: string }) {
                     ? <button className="btn btn-primary w-full md:w-auto" onClick={() => set('arrived')}>{t.arrivedBtn}</button>
                     : <button className="btn btn-primary w-full md:w-auto" onClick={() => set('onway')}>{t.onWay}</button>}
               </div>
-              {media && media.language !== 'en' && <p dir="auto" lang={media.language} className="text-body mt-6 pt-6 border-t border-rule max-w-prose">{media.script}</p>}
+              {media?.script && <p dir="auto" lang={media.language} className="text-body mt-6 pt-6 border-t border-rule max-w-prose">{media.script}</p>}
               <p className="text-meta text-ink-muted mt-6 max-w-prose">{fill(t.version, { v: plan.version, time: plan.updatedAt })}</p>
             </div>
             <figure className="card p-3! max-w-[260px] md:max-w-none mx-auto md:mx-0 w-full">
               {media?.video
-                ? <video key={media.video} src={media.video} controls playsInline preload="metadata"
+                ? <CaptionedVideo key={media.video} src={media.video} script={media.script} lang={media.language}
                     className="aspect-[9/16] w-full bg-wash border border-rule rounded-[6px] object-cover" />
                 : <div className="aspect-[9/16] bg-wash border border-rule rounded-[6px] flex flex-col items-center justify-center gap-3 p-6 text-center text-row text-ink-muted">
                     {media?.audio
