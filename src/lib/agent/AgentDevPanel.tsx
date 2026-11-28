@@ -32,6 +32,13 @@ export function AgentDevPanel() {
       >
         {live ? 'End call' : 'Start call'}
       </button>
+      <button
+        className="w-full rounded border py-1 disabled:opacity-50"
+        disabled={!call.configured || live}
+        onClick={() => call.startRelative(lang)}
+      >
+        Relative call
+      </button>
       <div>status: {call.status}{call.isSpeaking ? ' · speaking' : ''}</div>
       {call.events.map((e, i) => (
         <div key={i} className={e.ok ? 'text-green-700' : 'text-red-600'}>{e.tool}: {e.detail}</div>

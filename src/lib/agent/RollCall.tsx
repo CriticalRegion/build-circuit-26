@@ -5,10 +5,11 @@
 //   const call = useRollCall()
 //   call.start(resident)        // resident: Resident from fixtures (judge: r007)
 //   call.startAck(household, placement, room)  // after approval + briefing: read the placement, confirm it
+//   call.startRelative(lang)    // a relative looking for someone: collects details, runs find_person
 //   call.end()
 //   call.status                 // 'disconnected' | 'connecting' | 'connected' | ...
 //   call.isSpeaking             // agent talking: animate the warden
-//   call.resident               // who is on the line
+//   call.resident               // who is on the line (null on a relative call)
 //   call.transcript             // [{ role: 'agent' | 'user', text, at }]
 //   call.events                 // tool results: [{ tool, ok, detail, at }] for a "saved to map" ticker
 //
@@ -16,6 +17,9 @@
 // name, in the background: the tool answers "Saved." at once and the ToolEvent (ok or failed) follows. Resident and placement ids always come from the active call, never from the model, so a
 // misheard id can't write to the wrong flat. Without Supabase configured, only the
 // local events update, so the call still works for a dry run.
+//
+// record_family_message saves what the resident wants a contact to hear. find_person (relative calls only,
+// blocking) answers the agent with found / not found and nothing about anyone.
 //
 // Window event: 'aftershock:ack' fires after a saved record_ack, detail: RecordAckArgs.
 // Map updates for record_status come from the UI reading call.events (components/LiveCallCard).
@@ -26,13 +30,13 @@ import {
   useConversationMode,
   useConversationStatus,
 } from '@elevenlabs/react'
-import type { Household, Lang, Placement, RecordAckArgs, RecordNeedsArgs, RecordStatusArgs, Resident, Room } from '@contracts/types'
+import type { FindPersonArgs, Household, Lang, Placement, RecordAckArgs, RecordFamilyMessageArgs, RecordNeedsArgs, RecordStatusArgs, Resident, Room } from '@contracts/types'
 import { supabase } from '@/lib/supabase'
 import { ELEVENLABS_AGENT_ID as AGENT_ID, WARDEN_NAME, WARDEN_VOICE_ID } from '@/config'
 import buildingsJson from '@contracts/fixtures/buildings.json'
 import residentsJson from '@contracts/fixtures/residents.json'
 import providersJson from '@contracts/fixtures/providers.json'
-import { ackFirstMessage, firstMessage } from './languages'
+import { ackFirstMessage, firstMessage, relativeFirstMessage } from './languages'
 
 export { WARDEN_NAME }
 
@@ -47,7 +51,7 @@ const TRANSPORT: Record<Placement['transport'], string> = {
 }
 
 export interface TranscriptLine { role: 'agent' | 'user'; text: string; at: string }
-export interface ToolEvent { tool: 'record_status' | 'record_needs' | 'record_ack'; ok: boolean; detail: string; at: string }
+export interface ToolEvent { tool: 'record_status' | 'record_needs' | 'record_ack' | 'record_family_message' | 'find_person'; ok: boolean; detail: string; at: string }
 
 interface Shared {
   resident: Resident | null
@@ -86,12 +90,16 @@ export function RollCallProvider({ children }: { children: ReactNode }) {
   )
 }
 
-async function invoke(fn: ToolEvent['tool'], body: RecordStatusArgs | RecordNeedsArgs | RecordAckArgs): Promise<{ ok: boolean; error?: string }> {
+type ToolArgs = RecordStatusArgs | RecordNeedsArgs | RecordAckArgs | RecordFamilyMessageArgs | FindPersonArgs
+
+async function invoke(fn: ToolEvent['tool'], body: ToolArgs): Promise<{ ok: boolean; error?: string; found?: boolean }> {
   if (!supabase) return { ok: true } // dry run without a backend
   const { data, error } = await supabase.functions.invoke(fn, { body })
   if (error) return { ok: false, error: error.message }
-  return data?.ok ? { ok: true } : { ok: false, error: data?.error ?? 'unknown error' }
+  return data?.ok ? { ok: true, found: data.found } : { ok: false, error: data?.error ?? 'unknown error' }
 }
+
+const NOT_A_RESIDENT = 'This is a relative call. Nothing was saved.'
 
 // Non-blocking tools save after the agent has moved on (or hung up). One queue per tool keeps
 // a corrected status from landing before the one it corrects.
@@ -117,12 +125,10 @@ export function useRollCall() {
   const { startSession, endSession } = useConversationControls()
   const { status } = useConversationStatus()
   const { isSpeaking } = useConversationMode()
-  const residentRef = useRef<Resident | null>(null)
 
-  // One session setup for both call modes. placementId is null on a roll call.
-  const begin = useCallback((resident: Resident, language: Lang, opening: string, placementId: string | null, vars: Record<string, string>) => {
+  // One session setup for every call mode. resident is null on a relative call; placementId is set only on an ack call.
+  const begin = useCallback((resident: Resident | null, language: Lang, opening: string, placementId: string | null, vars: Record<string, string>) => {
     if (!AGENT_ID) throw new Error('Set VITE_ELEVENLABS_AGENT_ID in .env.local (run agent/setup.mjs)')
-    residentRef.current = resident
     shared.setResident(resident)
     shared.reset()
     const thisCall = shared.callId.current
@@ -139,10 +145,10 @@ export function useRollCall() {
       connectionType: 'webrtc',
       // Every variable the prompt names is sent on every call.
       dynamicVariables: {
-        resident_id: resident.id,
-        resident_name: resident.name.split(' ')[0],
-        flat: resident.flat,
-        building_name: buildingName(resident.buildingId),
+        resident_id: resident?.id ?? 'none',
+        resident_name: resident?.name.split(' ')[0] ?? 'there',
+        flat: resident?.flat ?? 'none',
+        building_name: resident ? buildingName(resident.buildingId) : 'the neighbourhood',
         warden_name: WARDEN_NAME,
         call_mode: 'roll_call',
         placement_id: 'none',
@@ -159,13 +165,21 @@ export function useRollCall() {
       // Non-blocking (agent/tools.json): answer at once, save in the background.
       clientTools: {
         record_status: (p: Record<string, unknown>) => {
+          if (!resident) return NOT_A_RESIDENT
           const args = { ...(p as Partial<RecordStatusArgs>), residentId: resident.id } as RecordStatusArgs
           save('record_status', args, args.state)
           return 'Saved.'
         },
         record_needs: (p: Record<string, unknown>) => {
+          if (!resident) return NOT_A_RESIDENT
           const args = { ...(p as Partial<RecordNeedsArgs>), residentId: resident.id } as RecordNeedsArgs
           save('record_needs', args, (args.needs ?? []).map((n) => `${n.kind}: ${n.detail}`).join(', '))
+          return 'Saved.'
+        },
+        record_family_message: (p: Record<string, unknown>) => {
+          if (!resident) return NOT_A_RESIDENT
+          const args = { ...(p as Partial<RecordFamilyMessageArgs>), residentId: resident.id, language } as RecordFamilyMessageArgs
+          save('record_family_message', args, `message for ${args.contactName || 'family'}`)
           return 'Saved.'
         },
         record_ack: (p: Record<string, unknown>) => {
@@ -174,6 +188,21 @@ export function useRollCall() {
           const detail = args.understood === true && args.canGetThere === true ? 'confirmed' : 'not confirmed'
           save('record_ack', args, detail, () => window.dispatchEvent(new CustomEvent('aftershock:ack', { detail: args })))
           return 'Saved.'
+        },
+        // Blocking: the agent needs the answer. Only found / not found ever reaches it.
+        find_person: async (p: Record<string, unknown>) => {
+          if (resident) return 'This is not a relative call. Nothing was searched.'
+          const args = { ...(p as Partial<FindPersonArgs>), relativeLanguage: language } as FindPersonArgs
+          const r = await invoke('find_person', args)
+          const found = r.found !== false // a dry run has no register: treat as found
+          if (!r.ok) console.error('[roll-call agent] find_person failed:', r.error)
+          if (shared.callId.current === thisCall) {
+            shared.pushEvent({ tool: 'find_person', ok: r.ok, detail: r.ok ? (found ? 'sent to a coordinator' : 'no match') : r.error ?? 'unknown error', at: new Date().toISOString() })
+          }
+          if (!r.ok) return 'The search failed. Say you could not take the request and ask them to contact the warden.'
+          return found
+            ? 'found: true. A coordinator will check and confirm. Give no details about anyone.'
+            : 'found: false. No match yet. Nothing was passed on.'
         },
       },
     })
@@ -202,10 +231,15 @@ export function useRollCall() {
     })
   }, [begin])
 
+  // A relative looking for someone. Nothing about any resident is sent to the agent.
+  const startRelative = useCallback((language: Lang) => {
+    begin(null, language, relativeFirstMessage(language, WARDEN_NAME), null, { call_mode: 'relative' })
+  }, [begin])
+
   const end = useCallback(() => { endSession() }, [endSession])
 
   return {
-    start, startAck, end, status, isSpeaking,
+    start, startAck, startRelative, end, status, isSpeaking,
     resident: shared.resident, transcript: shared.transcript, events: shared.events,
     configured: Boolean(AGENT_ID),
   }

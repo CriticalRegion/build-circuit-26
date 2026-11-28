@@ -69,10 +69,44 @@ const ACK_OPENERS: Record<Lang, (name: string, warden: string) => string> = {
   am: (n, w) => `ሰላም ${n}፣ የሕንፃዎ ኃላፊ ${w}ን በመወከል የተደረገ አውቶማቲክ ጥሪ ነው። የሚያርፉበት ቦታ ተዘጋጅቷል። ዝርዝሩን አሁን መስማት ይችላሉ?`,
 }
 
+// Opening line of the relative call: someone looking for a family member. Names no resident.
+// Same caveat: not checked by native speakers.
+const RELATIVE_OPENERS: Record<Lang, (warden: string) => string> = {
+  en: (w) => `Hello, this is an automated family line on behalf of ${w}, a building warden, after the earthquake. Who are you looking for?`,
+  es: (w) => `Hola, esta es una línea automática para familiares, de parte de ${w}, responsable de un edificio, después del terremoto. ¿A quién está buscando?`,
+  tr: (w) => `Merhaba, deprem sonrasında bina sorumlusu ${w} adına çalışan otomatik aile hattı. Kimi arıyorsunuz?`,
+  pl: (w) => `Dzień dobry. To automatyczna linia dla rodzin w imieniu ${w}, opiekuna budynku, po trzęsieniu ziemi. Kogo Państwo szukają?`,
+  bn: (w) => `হ্যালো, ভূমিকম্পের পরে বিল্ডিংয়ের ওয়ার্ডেন ${w}-এর পক্ষ থেকে এটি পরিবারের জন্য একটি স্বয়ংক্রিয় লাইন। আপনি কাকে খুঁজছেন?`,
+  so: (w) => `Salaan, kani waa khadka tooska ah ee qoysaska, oo ka socda ${w}, masuulka dhismaha, dhulgariirka kadib. Yaad raadinaysaa?`,
+  ar: (w) => `مرحبًا، هذا خط آلي للعائلات نيابةً عن ${w}، مسؤول المبنى، بعد الزلزال. عمّن تبحث؟`,
+  pt: (w) => `Olá, esta é uma linha automática para famílias em nome de ${w}, responsável por um prédio, depois do terremoto. Quem você está procurando?`,
+  fr: (w) => `Bonjour, ceci est une ligne automatique pour les familles, de la part de ${w}, responsable d’immeuble, après le séisme. Qui recherchez-vous ?`,
+  zh: (w) => `您好，这是地震后代表楼栋管理员${w}开设的家属自动电话专线。请问您在找谁？`,
+  ja: (w) => `こんにちは。地震の後、建物の管理担当の${w}に代わって対応する、ご家族向けの自動音声窓口です。どなたをお探しですか。`,
+  hi: (w) => `नमस्ते, भूकंप के बाद इमारत के वार्डन ${w} की ओर से यह परिवारों के लिए एक स्वचालित लाइन है। आप किसे खोज रहे हैं?`,
+  ur: (w) => `ہیلو، زلزلے کے بعد عمارت کے وارڈن ${w} کی طرف سے یہ خاندانوں کے لیے ایک خودکار لائن ہے۔ آپ کسے تلاش کر رہے ہیں؟`,
+  ne: (w) => `नमस्ते, भूकम्पपछि भवनका वार्डेन ${w} को तर्फबाट यो परिवारका लागि स्वचालित लाइन हो। तपाईं कसलाई खोज्दै हुनुहुन्छ?`,
+  id: (w) => `Halo, ini saluran otomatis untuk keluarga atas nama ${w}, penanggung jawab gedung, setelah gempa. Siapa yang Anda cari?`,
+  fil: (w) => `Hello, awtomatikong linya ito para sa mga pamilya sa ngalan ni ${w}, tagapangasiwa ng gusali, pagkatapos ng lindol. Sino ang hinahanap mo?`,
+  vi: (w) => `Xin chào, đây là đường dây tự động dành cho gia đình, thay mặt ${w}, người quản lý tòa nhà, sau trận động đất. Bạn đang tìm ai?`,
+  th: (w) => `สวัสดี นี่คือสายอัตโนมัติสำหรับครอบครัว ในนามของ ${w} ผู้ดูแลอาคาร หลังเกิดแผ่นดินไหว คุณกำลังตามหาใคร`,
+  my: (w) => `မင်္ဂလာပါ၊ ငလျင်လှုပ်ပြီးနောက် အဆောက်အအုံ တာဝန်ခံ ${w} ကိုယ်စား မိသားစုများအတွက် အလိုအလျောက် ဖုန်းလိုင်း ဖြစ်ပါတယ်။ ဘယ်သူ့ကို ရှာနေတာလဲ။`,
+  ms: (w) => `Helo, ini talian automatik untuk keluarga bagi pihak ${w}, warden bangunan, selepas gempa bumi. Siapakah yang anda cari?`,
+  ta: (w) => `வணக்கம், நிலநடுக்கத்துக்குப் பிறகு கட்டடப் பொறுப்பாளர் ${w} சார்பில் இது குடும்பங்களுக்கான தானியங்கி தொலைபேசி இணைப்பு. நீங்கள் யாரைத் தேடுகிறீர்கள்?`,
+  fa: (w) => `سلام، این خط خودکار ویژه خانواده‌ها از طرف ${w}، مسئول ساختمان، پس از زمین‌لرزه است. دنبال چه کسی می‌گردید؟`,
+  ps: (w) => `سلام، دا د زلزلې وروسته د ودانۍ د مسؤل ${w} له خوا د کورنیو لپاره اتومات لین دی. تاسو څوک لټوئ؟`,
+  sw: (w) => `Habari, hii ni laini ya kiotomatiki kwa familia kwa niaba ya ${w}, msimamizi wa jengo, baada ya tetemeko la ardhi. Unamtafuta nani?`,
+  am: (w) => `ሰላም፣ ከመሬት መንቀጥቀጡ በኋላ የሕንፃ ኃላፊ ${w}ን በመወከል ለቤተሰቦች የተዘጋጀ አውቶማቲክ መስመር ነው። ማንን እየፈለጉ ነው?`,
+}
+
 export function ackFirstMessage(lang: Lang, firstName: string, warden: string): string {
   return ACK_OPENERS[lang](firstName, warden)
 }
 
 export function firstMessage(lang: Lang, firstName: string, warden: string): string {
   return OPENERS[lang](firstName, warden)
+}
+
+export function relativeFirstMessage(lang: Lang, warden: string): string {
+  return RELATIVE_OPENERS[lang](warden)
 }

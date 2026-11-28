@@ -184,3 +184,38 @@ export interface Reunion {
   at: string
 }
 // confirm_reunion: { reunionId: string, decision: 'confirm' | 'decline' } -> { ok: true, reunion: Reunion }
+
+// record_family_message: RecordFamilyMessageArgs -> { ok: true, familyMessage: FamilyMessage }
+export interface RecordFamilyMessageArgs {
+  residentId: string // from the active call, never the model
+  contactName: string
+  relationship: string
+  message: string
+  language: Lang // the call's language
+}
+// find_person: FindPersonArgs -> FindPersonResult. The response never carries names, places or states.
+export interface FindPersonArgs {
+  name: string // the missing person, any spelling, Latin letters
+  building?: string // building or street
+  age?: number // collected but unused: residents have no age column
+  relationship?: string
+  relativeName?: string
+  relativeLanguage: Lang // from the active call
+}
+export interface FindPersonResult {
+  ok: true
+  found: boolean
+  reunionId: string | null // null when nothing matched (no row written)
+}
+export interface ConfirmReunionArgs {
+  reunionId: string
+  decision: 'confirm' | 'decline'
+}
+export interface ConfirmReunionResult {
+  ok: true
+  reunion: Reunion
+  status: StatusState | null // the resident's latest state; null on decline
+  destination: string | null // provider of the household's approved placement
+  message: string | null // the resident's latest family message
+  sentence: string | null // what the relative may be told; only when status is 'safe'
+}

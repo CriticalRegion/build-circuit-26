@@ -67,5 +67,71 @@
         "note": { "type": "string", "description": "Short English note: what they said, or what is stopping them." }
       }
     }
+  },
+  {
+    "type": "client",
+    "name": "record_family_message",
+    "description": "Roll calls only. Save the message the resident wants a family member or friend to hear. Call it once, after they give it.",
+    "expects_response": false,
+    "execution_mode": "immediate",
+    "pre_tool_speech": "off",
+    "response_timeout_secs": 10,
+    "parameters": {
+      "type": "object",
+      "required": [
+        "contactName",
+        "relationship",
+        "message"
+      ],
+      "properties": {
+        "contactName": {
+          "type": "string",
+          "description": "Name of the person to tell."
+        },
+        "relationship": {
+          "type": "string",
+          "description": "How they are related, in English, e.g. 'daughter'. Empty if not said."
+        },
+        "message": {
+          "type": "string",
+          "description": "What the resident wants them to hear, in the resident's own words and language."
+        }
+      }
+    }
+  },
+  {
+    "type": "client",
+    "name": "find_person",
+    "description": "Relative calls only. Pass a search for a missing person to a coordinator. Returns only whether a possible match was found.",
+    "expects_response": true,
+    "response_timeout_secs": 10,
+    "parameters": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The missing person's full name, in Latin letters."
+        },
+        "building": {
+          "type": "string",
+          "description": "Building or street where they live."
+        },
+        "age": {
+          "type": "number",
+          "description": "Their age, if known."
+        },
+        "relationship": {
+          "type": "string",
+          "description": "The caller's relationship to them, in English."
+        },
+        "relativeName": {
+          "type": "string",
+          "description": "The caller's own name."
+        }
+      }
+    }
   }
 ]
