@@ -1,6 +1,6 @@
 | id | owner | status | deps | ref |
 |---|---|---|---|---|
-| t0-scaffold | - | todo | - | files: (generated); do: npx create-next-app@latest roll-call --ts --tailwind --app --eslint --src-dir --use-npm (or at repo root), check + smoke scripts, deploy hello-world to Vercel; done: demo-check green |
+| t0-scaffold | @abhit-7 | done | - | obsolete (replaced by t0-vite) |
 | t0-contracts | @sanjiv | done | - | contracts/types.ts:1 |
 | t1-design | @ntizzy | done | - | .hackathon/DESIGN.md:1 |
 | t2-agent | @abhit-7 | done | t0-contracts | agent/setup.mjs:1 |
