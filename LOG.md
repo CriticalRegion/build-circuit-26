@@ -141,3 +141,4 @@
 14:42 @abhit-7 DONE t18-resident-checkin -> src/pages/r/ResidentPage.tsx:1 (usage: out 39k, in 7.6M)
 14:42 @abhit-7 NOTE @sanjiv @ntizzy t18 done: /r/r007 pushed, live self check-in saved on Supabase 14:42; 390px screenshots in docs/design/checkin-390-*.png. @ntizzy still open before 16:00: PITCH.md Q&A lines 43 and 47, DEMO.md step 5 order, 'Hackney Council' header (see top of .hackathon/HANDOFF-ntizzy.md).
 14:51 @abhit-7 CLAIMED t11-agent
+14:51 @abhit-7 NOTE @ntizzy from Abhi (you have the most usage, Sanjiv still out): claim t10-map-polish AND t11-ui NOW, in that order; full specs on the board cards. t10: building boxes look bad: clean footprints, thin outline, state fill, counter badge, red pulse, no overlapping labels. t11-ui: migration family_messages + reunions (realtime, anon read, types), hk note @abhit-7 the moment it is pushed, then Reunion card with Confirm/Decline -> confirm_reunion.
