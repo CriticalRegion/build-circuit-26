@@ -56,7 +56,8 @@ function Console() {
             </>}
           </div>
         </div>
-        <Rail placements={<PlacementPanel plan={p.plan} approve={(id: string) => { play('chime'); p.approve(id) }} />} quakeAt={r.quakeAt} queue={r.queue} feed={r.feed} act={r.act} />
+        <Rail placements={<PlacementPanel plan={p.plan} approve={(id: string) => { play('chime'); p.approve(id) }} />} quakeAt={r.quakeAt} queue={r.queue} feed={r.feed} act={r.act}
+          toApprove={p.plan.items.filter(i => (i as { state?: string }).state === 'active' && i.step === 'proposed').length} />
       </div>
     </div>
   )

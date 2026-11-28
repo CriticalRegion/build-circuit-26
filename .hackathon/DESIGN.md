@@ -246,3 +246,7 @@ Why: a calm, dark operations console reads as a real control room and makes the 
 Scope: the console `/` only (class `.ops-dark` in `src/index.css`). The phone pages `/r`, `/h` and `/audit` keep the light tokens above: they are read on a cheap phone in daylight, where light wins. The earlier note that projectors wash out dark themes still applies: check the dark console on the real projector; if it looks washed out, drop the `ops-dark` class in `src/App.tsx` (one word) and the console is light again.
 
 Dark tokens (all text >= 6:1 on Paper): Paper `#0D141C`, Surface `#131D27`, Wash `#1B2733`, Rule `#2B3A49`, Ink `#E9EFF4`, Ink muted `#A3B2C1`; status Safe `#4CC38A`, Injured `#F2A33A`, Trapped `#FF6B6B` (tint `#2E1A1F`), Not reached `#5C6B7A`. Shapes and words still carry status, never colour alone. The Unaccounted counter is 96px. The map tiles are inverted to dark. Everything else (type, spacing, components, bans) is unchanged.
+
+
+## Console layout (t19-dashboard, 15:45, @sanjiv)
+One screen, no page scroll at 1280x720 and 1440x900. Map + register stay visible. The right rail pins the Live call card and a one-line **Next:** hint (what to press now), then tabs (Overview, Households, Reunion, Calls, Audit link) that swap ONE panel; only that panel scrolls. Tabs show waiting counts; the rail jumps to Households once rescues are handled and placements await approval.

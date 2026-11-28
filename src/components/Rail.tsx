@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { buildings, residents, type FeedRow, type QueueItem } from '@/lib/rollcall'
 import { LiveCallCard } from '@/components/LiveCallCard'
 import { ReunionCard } from '@/components/ReunionCard'
@@ -8,14 +8,44 @@ import { Heading } from '@/components/Heading'
 const who = (id: string) => residents.find(r => r.id === id)!
 const place = (id: string) => { const r = who(id); return `${r.flat}, ${buildings.find(b => b.id === r.buildingId)!.name}` }
 const Tag = ({ children }: { children: string }) => <span className="tag">{children}</span>
-export function Rail({ quakeAt, queue, feed, act, placements }: {
+type Tab = 'overview' | 'households' | 'reunion' | 'calls'
+const TABS: { id: Tab; label: string }[] = [
+  { id: 'overview', label: 'Overview' }, { id: 'households', label: 'Households' },
+  { id: 'reunion', label: 'Reunion' }, { id: 'calls', label: 'Calls' },
+]
+
+// One app-like side panel: the live call stays pinned, a "Next" line says what to press,
+// and tabs swap ONE panel that scrolls inside itself (the page never scrolls).
+export function Rail({ quakeAt, queue, feed, act, placements, toApprove }: {
   placements: ReactNode; quakeAt: string | null; queue: QueueItem[]; feed: FeedRow[]; act: (id: string, p: Partial<QueueItem>) => void
+  toApprove: number
 }) {
   const open = queue.filter(q => !q.dismissed)
+  const waiting = open.filter(q => !q.sent).length
+  const [tab, setTab] = useState<Tab>('overview')
+  // Follow the demo: jump to Households once rescues are handled and placements wait for approval.
+  const jump = waiting === 0 && toApprove > 0
+  useEffect(() => { if (jump) setTab('households') }, [jump])
+  const next = !quakeAt ? 'Press Quake: M6.8 to start the roll call.'
+    : waiting > 0 ? `Send a rescue team: ${waiting} trapped ${waiting === 1 ? 'report' : 'reports'} in Overview.`
+    : toApprove > 0 ? `Approve ${toApprove} ${toApprove === 1 ? 'placement' : 'placements'} in Households.`
+    : 'Start the live call with a resident.'
+  const count: Partial<Record<Tab, number>> = { overview: waiting, households: toApprove }
   return (
-    <aside className="bg-surface border-l border-rule overflow-y-auto">
+    <aside className="bg-surface border-l border-rule min-h-0 grid grid-rows-[auto_auto_auto_1fr]">
       <LiveCallCard />
-      <section className="p-6 border-b border-rule">
+      <p className="px-6 py-3 border-b border-rule text-row"><span className="font-semibold">Next: </span>{next}</p>
+      <nav className="flex border-b border-rule" role="tablist">
+        {TABS.map(t => (
+          <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
+            className={`flex-1 h-11 text-row border-b-2 -mb-px ${tab === t.id ? 'border-ink font-semibold' : 'border-transparent text-ink-muted hover:text-ink'}`}>
+            {t.label}{count[t.id] ? <span className="ml-1 tabular-nums">({count[t.id]})</span> : null}
+          </button>
+        ))}
+        <a href="/audit" className="flex-1 h-11 grid place-items-center text-row text-ink-muted hover:text-ink border-b-2 border-transparent -mb-px">Audit</a>
+      </nav>
+      <div className="min-h-0 overflow-y-auto">
+      {tab === 'overview' && <section className="p-6">
         <Heading title="Needs you" count={open.filter(q => !q.sent).length} />
         {open.length === 0 && (
           <p className="text-row text-ink-muted mt-3">
@@ -37,10 +67,10 @@ export function Rail({ quakeAt, queue, feed, act, placements }: {
             </li>
           ))}
         </ul>}
-      </section>
-      <ReunionCard />
-      {placements}
-      <section className="p-6">
+      </section>}
+      {tab === 'reunion' && <ReunionCard />}
+      {tab === 'households' && placements}
+      {tab === 'calls' && <section className="p-6">
         <Heading title="Calls" />
         {feed.length === 0 && <p className="text-row text-ink-muted mt-3">No calls yet. Each answered call appears here, newest first.</p>}
         {feed.length > 0 && <ul className="mt-3 divide-y divide-rule">
@@ -53,7 +83,8 @@ export function Rail({ quakeAt, queue, feed, act, placements }: {
             </li>
           ))}
         </ul>}
-      </section>
+      </section>}
+      </div>
     </aside>
   )
 }
