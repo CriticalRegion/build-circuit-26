@@ -8,7 +8,7 @@
 //   --voice-id <id>         use an existing voice instead of cloning
 //   --warden "<name>"       warden name used in the default first message (default "Sam")
 //   --llm <id>              LLM for the agent (default gemini-2.5-flash)
-//   --tts-model <id>        e.g. eleven_v4_turbo, eleven_v3_conversational (default: ElevenLabs' default; flash v2.5 has no Bengali or Somali)
+//   --tts-model <id>        default eleven_v4_turbo (covers every language here; flash v2.5 has no Bengali or Somali)
 //   --update <agent_id>     update an existing agent instead of creating one (re-creates the tools)
 //
 // Prints the agent id and voice id. Put the agent id in .env.local as VITE_ELEVENLABS_AGENT_ID.
@@ -79,10 +79,12 @@ const body = {
         built_in_tools: { end_call: { type: 'system', name: 'end_call', params: { system_tool_type: 'end_call' } } },
       },
     },
+    // Fast turn-taking: answer as soon as the caller seems done, start generating during the silence.
+    turn: { turn_eagerness: 'eager', turn_timeout: 5, speculative_turn: true }, // turn_timeout: 1-30 s
     tts: {
       expressive_mode: false, // plain delivery: no [happy]-style tags on a disaster call
       ...(voiceId ? { voice_id: voiceId } : {}),
-      ...(opt('--tts-model') ? { model_id: opt('--tts-model') } : {}),
+      model_id: opt('--tts-model') ?? 'eleven_v4_turbo',
     },
   },
   platform_settings: {

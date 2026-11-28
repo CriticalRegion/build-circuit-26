@@ -13,8 +13,8 @@
 //   call.events                 // tool results: [{ tool, ok, detail, at }] for a "saved to map" ticker
 //
 // The agent's client tools record_status / record_needs / record_ack POST to the Edge Functions of the same
-// name. Resident and placement ids always come from the active call, never from the model, so a
-// misheard id can't write to the wrong flat. Without Supabase configured, tools answer "saved" and only the
+// name, in the background: the tool answers "Saved." at once and the ToolEvent (ok or failed) follows. Resident and placement ids always come from the active call, never from the model, so a
+// misheard id can't write to the wrong flat. Without Supabase configured, only the
 // local events update, so the call still works for a dry run.
 //
 // Window event: 'aftershock:ack' fires after a saved record_ack, detail: RecordAckArgs.
@@ -57,6 +57,7 @@ interface Shared {
   events: ToolEvent[]
   pushEvent: (e: ToolEvent) => void
   reset: () => void
+  callId: { readonly current: number } // bumps on every new call
 }
 const Ctx = createContext<Shared | null>(null)
 
@@ -66,9 +67,10 @@ export function RollCallProvider({ children }: { children: ReactNode }) {
   const [events, setEvents] = useState<ToolEvent[]>([])
   const pushLine = useCallback((l: TranscriptLine) => setTranscript((t) => [...t, l]), [])
   const pushEvent = useCallback((e: ToolEvent) => setEvents((x) => [...x, e]), [])
-  const reset = useCallback(() => { setTranscript([]); setEvents([]) }, [])
+  const callId = useRef(0)
+  const reset = useCallback(() => { callId.current++; setTranscript([]); setEvents([]) }, [])
   const shared = useMemo(
-    () => ({ resident, setResident, transcript, pushLine, events, pushEvent, reset }),
+    () => ({ resident, setResident, transcript, pushLine, events, pushEvent, reset, callId }),
     [resident, transcript, events, pushLine, pushEvent, reset],
   )
   return (
@@ -91,6 +93,20 @@ async function invoke(fn: ToolEvent['tool'], body: RecordStatusArgs | RecordNeed
   return data?.ok ? { ok: true } : { ok: false, error: data?.error ?? 'unknown error' }
 }
 
+// Non-blocking tools save after the agent has moved on (or hung up). One queue per tool keeps
+// a corrected status from landing before the one it corrects.
+const queues: Partial<Record<ToolEvent['tool'], Promise<unknown>>> = {}
+function saveInBackground(fn: ToolEvent['tool'], body: Parameters<typeof invoke>[1], done: (r: Awaited<ReturnType<typeof invoke>>) => void) {
+  queues[fn] = (queues[fn] ?? Promise.resolve())
+    .then(() => invoke(fn, body))
+    .catch((e: unknown) => ({ ok: false, error: e instanceof Error ? e.message : String(e) }))
+    .then((r) => {
+      if (!r.ok) console.error(`[roll-call agent] ${fn} not saved:`, r.error, body)
+      done(r)
+    })
+    .catch((e: unknown) => console.error(`[roll-call agent] ${fn}`, e))
+}
+
 // The language a household was last called in, so their briefing and follow-up call match it.
 const langKey = (householdId: string) => `aftershock:lang:${householdId}`
 export const calledLanguage = (householdId: string) => (sessionStorage.getItem(langKey(householdId)) as Lang | null) ?? undefined
@@ -109,7 +125,14 @@ export function useRollCall() {
     residentRef.current = resident
     shared.setResident(resident)
     shared.reset()
-    const stamp = () => new Date().toISOString()
+    const thisCall = shared.callId.current
+    // A save that finishes after the next call started must not show up in (or move the map for) that call.
+    const save = (tool: ToolEvent['tool'], args: Parameters<typeof invoke>[1], detail: string, onSaved?: () => void) =>
+      saveInBackground(tool, args, (r) => {
+        if (r.ok) onSaved?.()
+        if (shared.callId.current !== thisCall) return
+        shared.pushEvent({ tool, ok: r.ok, detail: r.ok ? detail : r.error ?? 'unknown error', at: new Date().toISOString() })
+      })
 
     startSession({
       agentId: AGENT_ID,
@@ -133,28 +156,24 @@ export function useRollCall() {
         agent: { language: language as 'en', firstMessage: opening },
         ...(WARDEN_VOICE_ID ? { tts: { voiceId: WARDEN_VOICE_ID } } : {}),
       },
+      // Non-blocking (agent/tools.json): answer at once, save in the background.
       clientTools: {
-        record_status: async (p: Record<string, unknown>) => {
+        record_status: (p: Record<string, unknown>) => {
           const args = { ...(p as Partial<RecordStatusArgs>), residentId: resident.id } as RecordStatusArgs
-          const r = await invoke('record_status', args)
-          shared.pushEvent({ tool: 'record_status', ok: r.ok, detail: r.ok ? args.state : r.error!, at: stamp() })
-          return r.ok ? `Saved: ${args.state}.` : 'Could not save. Tell them you will pass it to the warden by hand, then continue.'
+          save('record_status', args, args.state)
+          return 'Saved.'
         },
-        record_needs: async (p: Record<string, unknown>) => {
+        record_needs: (p: Record<string, unknown>) => {
           const args = { ...(p as Partial<RecordNeedsArgs>), residentId: resident.id } as RecordNeedsArgs
-          const r = await invoke('record_needs', args)
-          const list = (args.needs ?? []).map((n) => `${n.kind}: ${n.detail}`).join(', ')
-          shared.pushEvent({ tool: 'record_needs', ok: r.ok, detail: r.ok ? list : r.error!, at: stamp() })
-          return r.ok ? `Saved ${args.needs?.length ?? 0} needs.` : 'Could not save. Tell them you will pass it to the warden by hand, then continue.'
+          save('record_needs', args, (args.needs ?? []).map((n) => `${n.kind}: ${n.detail}`).join(', '))
+          return 'Saved.'
         },
-        record_ack: async (p: Record<string, unknown>) => {
+        record_ack: (p: Record<string, unknown>) => {
           if (!placementId) return 'This is not an acknowledgement call. Nothing was saved.'
           const args = { ...(p as Partial<RecordAckArgs>), placementId } as RecordAckArgs
-          const r = await invoke('record_ack', args)
           const detail = args.understood === true && args.canGetThere === true ? 'confirmed' : 'not confirmed'
-          shared.pushEvent({ tool: 'record_ack', ok: r.ok, detail: r.ok ? detail : r.error!, at: stamp() })
-          if (r.ok) window.dispatchEvent(new CustomEvent('aftershock:ack', { detail: args }))
-          return r.ok ? `Saved: ${detail}.` : 'Could not save. Tell them you will pass it to the warden by hand, then end the call.'
+          save('record_ack', args, detail, () => window.dispatchEvent(new CustomEvent('aftershock:ack', { detail: args })))
+          return 'Saved.'
         },
       },
     })

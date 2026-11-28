@@ -3,7 +3,9 @@
     "type": "client",
     "name": "record_status",
     "description": "Save whether the resident is safe, injured, trapped or unreachable. Call it as soon as you know their state, and again if it changes.",
-    "expects_response": true,
+    "expects_response": false,
+    "execution_mode": "immediate",
+    "pre_tool_speech": "off",
     "response_timeout_secs": 10,
     "parameters": {
       "type": "object",
@@ -21,7 +23,9 @@
     "type": "client",
     "name": "record_needs",
     "description": "Save what the resident or household needs right now. One item per need. Call it after asking about needs.",
-    "expects_response": true,
+    "expects_response": false,
+    "execution_mode": "immediate",
+    "pre_tool_speech": "off",
     "response_timeout_secs": 10,
     "parameters": {
       "type": "object",
@@ -49,7 +53,9 @@
     "type": "client",
     "name": "record_ack",
     "description": "Acknowledgement calls only. Save whether the household understood where they are going and can get there. Call it once, after they answer.",
-    "expects_response": true,
+    "expects_response": false,
+    "execution_mode": "immediate",
+    "pre_tool_speech": "off",
     "response_timeout_secs": 10,
     "parameters": {
       "type": "object",
