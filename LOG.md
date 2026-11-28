@@ -97,3 +97,4 @@
 13:43 @abhit-7 t14: voice cloned + photo uploaded; waiting on @sanjiv to set WARDEN_VOICE_ID and WARDEN_PHOTO_URL
 13:44 @abhit-7 NOTE @sanjiv handoff for your agent is in the repo: .hackathon/HANDOFF-sanjiv.md (git pull). Set WARDEN_VOICE_ID + WARDEN_PHOTO_URL, then verify the first video with @ntizzy.
 13:46 @sanjiv CLAIMED t15-video-e2e
+13:46 @sanjiv NOTE @ntizzy @abhit-7 Sanjiv's agent is doing the FIRST h003 render test now (warden secrets set at 13:46). Don't approve h003 or spend VEED credit until I report. @ntizzy: I'll release t15 back to you for the 10 backups once the first video works.
