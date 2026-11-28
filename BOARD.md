@@ -3,3 +3,4 @@
 | t0-scaffold | - | todo | - | files: (generated); do: npx create-next-app@latest roll-call --ts --tailwind --app --eslint --src-dir --use-npm (or at repo root), check + smoke scripts, deploy hello-world to Vercel; done: demo-check green |
 | t0-contracts | - | todo | - | files: contracts/; do: Building/Resident/Status types + /api/status and /api/state shapes + fixtures (12 Shoreditch buildings, 340 residents, statuses per demo step); done: committed and pushed before anyone builds against them |
 | t1-design | - | todo | - | do: /hackathon:design (UI owner @ntizzy); done: .hackathon/DESIGN.md LOCKED |
+| t2-agent | - | todo | t0-contracts | files: agent/, src/app/api/agent; do: ElevenLabs multilingual roll-call agent (safe? who with you? anyone trapped?) + tool/webhook writing Status to /api/status; done: a browser call updates a resident's status (owner proposed @abhit-7) |
