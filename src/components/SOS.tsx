@@ -4,13 +4,13 @@ import { COPY } from '@/pages/r/copy'
 // Always-visible help button on every page (bottom corner, clear of the phone's home bar).
 // It opens a sheet first, so a stray tap never dials 999 by itself.
 // "SOS" and "999" read the same in every language; the sentence comes from the page language.
-export function SOS({ lang = 'en' }: { lang?: string }) {
+export function SOS({ lang = 'en', variant = 'fab' }: { lang?: string; variant?: 'fab' | 'nav' }) {
   const [open, setOpen] = useState(false)
   const t = COPY[lang as keyof typeof COPY] ?? COPY.en
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label="SOS: emergency help"
-        className="fixed z-[2000] end-4 bottom-[max(1rem,env(safe-area-inset-bottom))] h-14 min-w-14 px-5 rounded-full bg-[#C62828] text-white font-semibold text-body shadow-lg ring-4 ring-white/70 hover:bg-[#A51F1F] focus-visible:outline-2 focus-visible:outline-offset-2">
+        className={`${variant === 'nav' ? '-mt-8 h-16 w-16' : 'fixed z-[2000] end-4 bottom-[max(1rem,env(safe-area-inset-bottom))] h-14 min-w-14 px-5'} rounded-full bg-[#C62828] text-white font-bold text-body shadow-lg ring-4 ring-white hover:bg-[#A51F1F] focus-visible:outline-2 focus-visible:outline-offset-2`}>
         SOS
       </button>
       {open && (

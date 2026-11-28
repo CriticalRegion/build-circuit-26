@@ -1,7 +1,7 @@
 // Resident check-in (/r/:residentId): for people who cannot take the voice call.
 import { SOS } from '@/components/SOS'
 import { NearbySupport } from '@/components/NearbySupport'
-import { Activity, Construction, HeartPulse, ShieldCheck, Headset, type LucideIcon } from 'lucide-react'
+import { Activity, Construction, HeartPulse, ShieldCheck, Headset, Map as MapIcon, House, ClipboardCheck, type LucideIcon } from 'lucide-react'
 import { QuakeAlert } from '@/components/QuakeAlert'
 import { useEffect, useState } from 'react'
 import type { Lang, RecordNeedsArgs, RecordStatusArgs, Resident } from '@contracts/types'
@@ -89,18 +89,18 @@ export function ResidentPage({ residentId }: { residentId: string }) {
   return (
     <main lang={lang} dir={rtl ? 'rtl' : 'ltr'} className="client min-h-screen text-ink wrap-break-word">
       <header className="border-b border-rule bg-surface">
-        <div className="max-w-6xl mx-auto min-h-16 flex flex-wrap items-center justify-between gap-2 px-4 py-2">
-          <span className="text-rail font-bold tracking-wide flex items-center gap-2 text-[#0F766E]" dir="ltr"><Activity size={24} strokeWidth={2.25} aria-hidden /><span className="text-ink">AFTERSHOCK</span><span className="text-meta font-medium tracking-normal text-ink-muted border-s border-rule ps-2">Emergency check-in</span></span>
+        <div className="max-w-md mx-auto h-14 flex items-center justify-between gap-2 px-4">
+          <span className="text-rail font-bold tracking-wide flex items-center gap-2 text-[#0F766E]" dir="ltr"><Activity size={24} strokeWidth={2.25} aria-hidden /><span className="text-ink">AFTERSHOCK</span><span className="hidden min-[400px]:inline text-meta font-medium tracking-normal text-ink-muted border-s border-rule ps-2">Emergency check-in</span></span>
           <label className="flex items-center gap-2 text-meta text-ink-muted">
-            {t.language}
+            <span className="sr-only">{t.language}</span>
             <select value={lang} onChange={e => setLang(e.target.value as Lang)}
-              className="h-11 max-w-48 rounded-[4px] border border-ink bg-surface px-2 text-row text-ink">
+              className="h-10 max-w-32 rounded-[4px] border border-ink bg-surface px-2 text-row text-ink">
               {(Object.keys(LANG_NAME) as Lang[]).map(l => <option key={l} value={l} lang={l}>{NATIVE_NAME[l]}</option>)}
             </select>
           </label>
         </div>
       </header>
-      <div className="max-w-6xl mx-auto px-4 pt-4 pb-24 md:py-8">
+      <div className="max-w-md mx-auto px-4 pt-3 pb-28">
         {resident
           ? <CheckIn key={resident.id} resident={resident} lang={lang} t={t} />
           : <div role="alert" className="text-body">
@@ -109,7 +109,6 @@ export function ResidentPage({ residentId }: { residentId: string }) {
               <a href="tel:999" dir="ltr" className={`${BIG} btn-primary mt-6 w-full`}>999</a>
             </div>}
       </div>
-      <SOS lang={lang} />
       <QuakeAlert />
     </main>
   )
@@ -144,29 +143,49 @@ function CheckIn({ resident, lang, t }: { resident: Resident; lang: Lang; t: Cop
   }
   const choice = status && CHOICES.find(c => c.state === status.state)!
 
+  const [tab, setTab] = useState<'home' | 'talk' | 'map' | 'place'>('home')
+  const navBtn = (id: typeof tab, label: string, Icon: LucideIcon) => (
+    <button type="button" onClick={() => setTab(id)} aria-current={tab === id ? 'page' : undefined}
+      className={`flex-1 h-full flex flex-col items-center justify-center gap-0.5 text-meta font-semibold ${tab === id ? 'text-[#0F766E]' : 'text-ink-muted'}`}>
+      <Icon size={22} strokeWidth={tab === id ? 2.4 : 1.9} aria-hidden />{label}
+    </button>
+  )
   return (
-    <div className="grid gap-4 md:gap-5 md:grid-cols-2 lg:grid-cols-3 items-start">
-      {approved && <div className="card card-accent md:col-span-2 lg:col-span-3" role="status">
-        <p className="text-body font-semibold">{t.placeReady}</p>
-        <a href={`/h/${resident.householdId}`} className={`${BIG} btn-primary mt-3 w-full`}>{t.seePlace}</a>
+    <>
+    <nav className="fixed inset-x-0 bottom-0 z-[1500] bg-white/95 backdrop-blur border-t border-rule pb-[env(safe-area-inset-bottom)]" aria-label="Sections">
+      <div className="max-w-md mx-auto h-16 flex items-center px-2">
+        {navBtn('home', 'Check in', ClipboardCheck)}
+        {navBtn('talk', 'Talk', Headset)}
+        <div className="flex-1 flex justify-center"><SOS lang={lang} variant="nav" /></div>
+        {navBtn('map', 'Map', MapIcon)}
+        {navBtn('place', 'My place', House)}
+      </div>
+    </nav>
+    {tab === 'talk' && <TalkToWarden resident={resident} lang={lang} t={t} />}
+    {tab === 'map' && <NearbySupport buildingId={resident.buildingId} />}
+    {tab === 'place' && (approved
+      ? <div className="card card-accent" role="status"><p className="text-body font-semibold">{t.placeReady}</p>
+          <a href={`/h/${resident.householdId}`} className={`${BIG} btn-primary mt-3 w-full`}>{t.seePlace}</a></div>
+      : <div className="card card-accent" role="status"><p className="text-rail font-semibold">Your place tonight</p>
+          <p className="text-body mt-1">We are finding you a room. Stay where you are safe. This updates by itself.</p></div>)}
+    {tab === 'home' && <div className="grid gap-3">
+      {approved && <div className="card card-accent py-3!" role="status">
+        <button type="button" onClick={() => setTab('place')} className="text-body font-semibold underline underline-offset-4">{t.placeReady}</button>
       </div>}
 
-      <section className="card">
+      <section className="card py-4!">
       <p className="text-row text-ink-muted"><bdi>{resident.name}</bdi>, <bdi>{t.flat.replace('{n}', resident.flat.replace(/^Flat\s+/, ''))}</bdi></p>
       <h1 className="text-title font-semibold leading-tight mt-1">{t.question}</h1>
-      <div className="mt-3 grid grid-cols-2 gap-3">
+      <div className="mt-3 grid grid-cols-3 gap-2">
         {CHOICES.map(c => {
           const on = status?.state === c.state
           return <button key={c.state} disabled={busy} aria-pressed={on}
             onClick={() => c.state === 'trapped' ? setStatus({ state: 'trapped', count, phase: 'counting' }) : sendStatus(c.state, 0)}
-            className={`${BIG} btn-outline min-h-28! flex-col! justify-center! gap-2 text-center text-body! font-semibold! px-2! rounded-[16px]! border-2! border-[#A9DCD6]! ${on ? 'bg-[#D5EFEC]! border-[#0F766E]!' : ''}`}>
-            <c.icon aria-hidden size={36} strokeWidth={1.75} className={c.text} /><span className="sr-only">{STATE[c.state].shape}</span>
+            className={`${BIG} btn-outline min-h-24! flex-col! justify-center! gap-1 text-center text-row! font-semibold! leading-tight! px-1! rounded-[16px]! border-2! border-[#A9DCD6]! ${on ? 'bg-[#D5EFEC]! border-[#0F766E]!' : ''}`}>
+            <c.icon aria-hidden size={30} strokeWidth={1.75} className={c.text} /><span className="sr-only">{STATE[c.state].shape}</span>
             <span>{t[c.label]}</span>
           </button>
         })}
-        <a href="#talk" className={`${BIG} btn-outline min-h-28! flex-col! justify-center! gap-2 text-center text-body! font-semibold! px-2! rounded-[16px]! border-2! border-[#A9DCD6]!`}>
-          <Headset aria-hidden size={36} strokeWidth={1.75} className="text-[#0F766E]" /><span>{t.talkTitle.replace('{who}', WARDEN_NAME)}</span>
-        </a>
       </div>
 
       {status?.state === 'trapped' && status.phase !== 'saved' && <div className="mt-4 rounded-[12px] bg-wash p-4">
@@ -193,14 +212,14 @@ function CheckIn({ resident, lang, t }: { resident: Resident; lang: Lang; t: Cop
       </div>}
       </section>
 
-      <section className="card">
+      <section className="card py-4!">
         <h2 className="text-rail font-semibold leading-tight">{t.needs}</h2>
-        <p className="text-row text-ink-muted mt-1">{t.chooseAll}</p>
+        <p className="text-meta text-ink-muted">{t.chooseAll}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {NEED_KEYS.map(k => {
             const on = picked.includes(k)
             return <button key={k} aria-pressed={on} disabled={busy} onClick={() => toggle(k)}
-              className={`${BIG} ${on ? 'btn-primary' : 'btn-outline'} max-w-full`}>
+              className={`btn h-11 px-3 text-row rounded-[10px]! ${on ? 'btn-primary' : 'btn-outline'} max-w-full`}>
               {on && <span aria-hidden className="me-2">✓</span>}{t[k]}
             </button>
           })}
@@ -215,9 +234,8 @@ function CheckIn({ resident, lang, t }: { resident: Resident; lang: Lang; t: Cop
           {needs?.phase === 'failed' && <Failed t={t} disabled={busy} retry={() => sendNeeds(needs.keys)} />}
         </div>
       </section>
-      <TalkToWarden resident={resident} lang={lang} t={t} />
-      <NearbySupport buildingId={resident.buildingId} />
-    </div>
+    </div>}
+    </>
   )
 }
 
@@ -238,7 +256,7 @@ function TalkToWarden({ resident, lang, t }: { resident: Resident; lang: Lang; t
     try { call.start({ ...resident, language: lang }) } catch (e) { setErr(e instanceof Error ? e.message : String(e)) }
   }
   return (
-    <section id="talk" className="card scroll-mt-4" aria-label={who(t.talkTitle)}>
+    <section id="talk" className="card" aria-label={who(t.talkTitle)}>
       <h2 className="text-rail font-semibold leading-tight">{who(t.talkTitle)}</h2>
       <p className="text-row text-ink-muted mt-1">{t.talkIntro}</p>
       <CallCue cue={cue} who={WARDEN_NAME} labels={{ connecting: t.cueConnecting, speaking: who(t.cueSpeaking), listening: t.cueListening }} />
