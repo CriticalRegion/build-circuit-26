@@ -12,9 +12,9 @@
 | wake_cap | 12 |
 | prepush | off |
 | autoapprove | on |
-| auto_budget | 6h |
+| auto_budget | 3h |
 | stale_min | 30 |
-| polish_at | 360 |
-| freeze_at | 60 |
+| polish_at | 75 |
+| freeze_at | 30 |
 | guard | off |
 | stop_check | off |
