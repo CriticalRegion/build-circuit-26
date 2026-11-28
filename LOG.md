@@ -8,3 +8,4 @@
 12:15 @sanjiv CLAIMED t0-vite
 12:15 @sanjiv CLAIMED t0-contracts
 12:19 @sanjiv CONTRACT-CHANGED contracts/fixtures/buildings.json contracts/fixtures/households.json contracts/fixtures/providers.json contracts/fixtures/residents.json contracts/fixtures/rooms.json contracts/fixtures/scenario.json contracts/fixtures/sim.json contracts/types.ts (main@2c55ea8): pull and check your side
+12:19 @sanjiv DONE t0-vite -> - (usage: out 18k, in 6.0M)
