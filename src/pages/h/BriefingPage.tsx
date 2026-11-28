@@ -7,20 +7,20 @@ const KEY = 'aftershock:plan'
 const TRANSPORT: Record<string, string> = {
   none: 'You can walk there.', provider_pickup: 'The hotel sends a car to collect you.', volunteer_lift: 'A volunteer collects you from your building.',
 }
-// shortcut: English only. DESIGN.md wants the household language too; add strings per Lang when t5 lands.
+// shortcut: these labels are English only; the briefing text itself is shown in the household's language.
 // Latest rendered briefing for this household (live mode). Polls every 5 s until a video or
 // audio file exists; offline mode has no rows, so the placeholder stays.
 function useBriefingMedia(householdId: string) {
-  const [media, setMedia] = useState<{ video: string | null; audio: string | null } | null>(null)
+  const [media, setMedia] = useState<{ video: string | null; audio: string | null; script: string; language: string } | null>(null)
   useEffect(() => {
     if (!supabase) return
     const sb = supabase
     let stop = false
     const load = async () => {
-      const { data } = await sb.from('briefings').select('video_url, audio_url, status')
+      const { data } = await sb.from('briefings').select('video_url, audio_url, status, script, language')
         .eq('household_id', householdId).order('at', { ascending: false }).limit(1)
       const b = data?.[0]
-      if (!stop) setMedia(b && (b.video_url || b.audio_url) ? { video: b.video_url, audio: b.audio_url } : null)
+      if (!stop) setMedia(b ? { video: b.video_url, audio: b.audio_url, script: b.script, language: b.language } : null)
     }
     load()
     const t = setInterval(load, 5000)
@@ -76,6 +76,7 @@ export function BriefingPage({ householdId }: { householdId: string }) {
                     ? <button className="btn btn-primary w-full md:w-auto" onClick={() => set('arrived')}>I've arrived</button>
                     : <button className="btn btn-primary w-full md:w-auto" onClick={() => set('onway')}>I'm on my way</button>}
               </div>
+              {media && media.language !== 'en' && <p dir="auto" lang={media.language} className="text-body mt-6 pt-6 border-t border-rule max-w-prose">{media.script}</p>}
               <p className="text-meta text-ink-muted mt-6 max-w-prose">Plan version {plan.version}, updated {plan.updatedAt}. If this changes we will text you and this page will update.</p>
             </div>
             <figure className="max-w-[240px] md:max-w-none">
