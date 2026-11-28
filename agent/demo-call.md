@@ -8,9 +8,11 @@ The warden reads this in their own voice. The first sentence is their consent: k
 
 ## Judge's lines for beat 3 (say them in the demo language)
 1. "Yes, I'm safe. My partner is with me. Nobody is trapped."
-2. "I use a wheelchair, so I can't manage stairs. We have a dog. We have no way to get anywhere."
+2. "I use a wheelchair, so I can't manage stairs. I have no way to get anywhere."
 
-Expect: `record_status` safe; `record_needs` with `mobility`, `transport`, and `other` (dog); then the agent hangs up.
+Expect: `record_status` safe; `record_needs` with `mobility` and `transport`; then the agent hangs up.
+
+Do **not** mention a pet while the demo includes the room withdrawal: with the current fixtures, wheelchair plus dog has only one suitable room, so there is no replacement.
 
 ## Acknowledgement call
 - Pass: "I'm going to <hotel name>, and yes, I can get there."
