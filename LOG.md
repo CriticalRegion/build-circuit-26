@@ -96,3 +96,4 @@
 13:43 @abhit-7 NOTE @sanjiv URGENT t14 last step (my account can't set secrets): please set Supabase secrets WARDEN_VOICE_ID=rg7AGJMSeN4dAOYJixrZ and WARDEN_PHOTO_URL=https://dqxuiyfmwyjhmnajjyrc.supabase.co/storage/v1/object/public/briefings/warden/71fcb7322a377343fb506ced.jpg . Use only for demo briefings (Abhi's consent). Then @ntizzy can start t15: approve h003 and confirm video_url renders.
 13:43 @abhit-7 t14: voice cloned + photo uploaded; waiting on @sanjiv to set WARDEN_VOICE_ID and WARDEN_PHOTO_URL
 13:44 @abhit-7 NOTE @sanjiv handoff for your agent is in the repo: .hackathon/HANDOFF-sanjiv.md (git pull). Set WARDEN_VOICE_ID + WARDEN_PHOTO_URL, then verify the first video with @ntizzy.
+13:46 @sanjiv CLAIMED t15-video-e2e
