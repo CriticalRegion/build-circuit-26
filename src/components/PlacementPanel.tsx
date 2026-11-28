@@ -50,7 +50,7 @@ export function PlacementPanel({ plan, approve }: { plan: Plan; approve: (hid: s
           <List title="Why not the others" rows={live.reasons.rejected.map(r => ({ t: `${r.room}: ${r.why}` }))} />
           {live.step === 'proposed' && <button className="mt-4 bg-ink text-white rounded-[4px] px-4 py-2 text-row font-semibold" onClick={() => approve(cur)}>Approve placement</button>}
           <div className="mt-4 text-row"><b>Briefing video</b>{' '}
-            {!b ? <span className="text-ink-muted">Not queued</span> : b.state === 'ready' ? `Ready. Sent to ${hhName(cur)}'s phone` : `Rendering, 0:${String(b.elapsed).padStart(2, '0')}`}
+            {!b ? <span className="text-ink-muted">Not queued</span> : b.state === 'failed' ? 'The video did not render. The written briefing was sent instead.' : b.state === 'ready' ? `Ready. Sent to ${hhName(cur)}'s phone` : `Rendering, 0:${String(b.elapsed).padStart(2, '0')}`}
             {b?.state === 'rendering' && <progress className="block w-full mt-1" max={10} value={b.elapsed} />}
           </div>
         </> : <p className="text-row text-trapped mt-1">! Needs a new place. Finding rooms.</p>}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { hhName, loadPlan, roomById, roomLabel, type Plan, type Step } from '@/lib/placements'
+import { hhName, loadPlan, roomById, roomLabel, usePlanRead, type Step } from '@/lib/placements'
+import { supabase } from '@/lib/supabase'
 
 const KEY = 'aftershock:plan'
 const TRANSPORT: Record<string, string> = {
@@ -7,19 +8,20 @@ const TRANSPORT: Record<string, string> = {
 }
 // shortcut: English only. DESIGN.md wants the household language too; add strings per Lang when t5 lands.
 export function BriefingPage({ householdId }: { householdId: string }) {
-  const [plan, setPlan] = useState<Plan>(loadPlan)
-  useEffect(() => {
-    const t = window.setInterval(() => setPlan(loadPlan()), 1000)
-    return () => clearInterval(t)
-  }, [])
+  const plan = usePlanRead()
+  const [override, setOverride] = useState<Step | null>(null)
   const seenKey = `aftershock:seen:${householdId}`
-  const live = plan.items.find(i => i.householdId === householdId && i.state === 'active' && i.step !== 'proposed')
+  const found = plan.items.find(i => i.householdId === householdId && i.state === 'active' && i.step !== 'proposed')
+  // shortcut: in live mode the button only moves this page; writing record_ack from the page is a later step.
+  const live = found && override ? { ...found, step: override } : found
   const first = sessionStorage.getItem(seenKey)
   useEffect(() => { if (live && !first) sessionStorage.setItem(seenKey, live.roomId) }, [live, first, seenKey])
   const set = (step: Step) => {
+    setOverride(step)
+    if (supabase) return
     const p = loadPlan()
     p.items = p.items.map(i => i.householdId === householdId && i.state === 'active' ? { ...i, step } : i)
-    localStorage.setItem(KEY, JSON.stringify(p)); setPlan(p)
+    localStorage.setItem(KEY, JSON.stringify(p))
   }
   const changed = live && first && first !== live.roomId
 

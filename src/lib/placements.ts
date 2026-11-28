@@ -6,6 +6,8 @@ import roomsJson from '@contracts/fixtures/rooms.json'
 import scenario from '@contracts/fixtures/scenario.json'
 import { allocate, cost, distanceKm, feasible, needsAccessible, transportFor, type AHousehold, type ARoom } from '../../supabase/functions/_shared/allocate'
 import { buildings, residents } from '@/lib/rollcall'
+import { supabase } from '@/lib/supabase'
+import { fn, useTables } from '@/lib/live'
 
 const households = householdsJson as Household[]
 const providers = providersJson as Provider[]
@@ -25,7 +27,7 @@ export interface Item {
 }
 export interface Plan {
   version: number; updatedAt: string; rooms: Record<string, 'free' | 'held' | 'booked' | 'withdrawn'>
-  items: Item[]; unplaced: string[]; briefing: Record<string, { state: 'rendering' | 'ready'; elapsed: number }>
+  items: Item[]; unplaced: string[]; briefing: Record<string, { state: 'rendering' | 'ready' | 'failed'; elapsed: number }>
   notice: string | null
 }
 const KEY = 'aftershock:plan'
@@ -42,7 +44,7 @@ const ar = (r: Room): ARoom => {
   return { id: r.id, providerId: p.id, capacity: r.capacity, accessible: r.accessible, petsOk: r.petsOk, lat: p.lat, lng: p.lng, providerKind: p.kind }
 }
 
-function reasonsFor(h: Household, room: Room, plan: Plan, items: Item[]): Reasons {
+export function reasonsFor(h: Household, room: Room, plan: Plan, items: Item[]): Reasons {
   const a = ah(h), r = ar(room), t = transportFor(a, r)
   const km = distanceKm(a.lat, a.lng, r.lat, r.lng)
   const mustHave = [{ label: `Room for ${h.size} (sleeps ${room.capacity})`, ok: true }]
@@ -79,7 +81,7 @@ function replan(prev: Plan, ids: string[], notice: string | null): Plan {
   return next
 }
 
-export function usePlacements(quakeAt: string | null) {
+function useLocalPlacements(quakeAt: string | null) {
   const [plan, setPlan] = useState<Plan>(loadPlan)
   const ran = useRef(false)
   useEffect(() => { localStorage.setItem(KEY, JSON.stringify(plan)) }, [plan])
@@ -136,3 +138,62 @@ export function usePlacements(quakeAt: string | null) {
 export const flat = (hid: string) => hhPlace(households.find(h => h.id === hid)!)
 export const hhSize = (hid: string) => households.find(h => h.id === hid)!.size
 export const roomById = (id: string) => roomsFx.find(r => r.id === id)!
+
+// Live mode (Supabase configured): the plan is derived from the shared tables; actions call the
+// Edge Functions (allocate, approve, withdraw_room). Reasons are recomputed here from the same
+// pure engine functions, so they match what the allocator weighed.
+function useLivePlacements(quakeAt: string | null) {
+  const t = useTables()
+  const [notice, setNotice] = useState<string | null>(null)
+  const [unplaced, setUnplaced] = useState<string[]>([])
+  const ran = useRef(false)
+  const run = useCallback(async (name: string, body: unknown, ok: string | null) => {
+    try { const r = await fn<{ unplaced?: string[] }>(name, body); if (r.unplaced) setUnplaced(r.unplaced); setNotice(ok) }
+    catch (e) { setNotice(`Could not save: ${e instanceof Error ? e.message : e}. Try again.`) }
+  }, [])
+
+  // Displaced households appear 12s after the quake (same pacing as local mode), then the engine plans them.
+  useEffect(() => {
+    if (!quakeAt || ran.current || t.placements.length) return
+    ran.current = true
+    const id = window.setTimeout(() => run('allocate', {}, null), 12000)
+    return () => clearTimeout(id)
+  }, [quakeAt, t.placements.length, run])
+
+  const rows = t.placements
+  const hhmm = (iso: string) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+  const briefingFor = (hid: string) => t.briefings.filter(b => b.household_id === hid).at(-1)
+  const rooms = Object.fromEntries(t.rooms.map(r => [r.id, r.status])) as Plan['rooms']
+  const plan: Plan = { version: rows.length ? 1 + rows.filter(r => r.status === 'invalidated').length : 0, updatedAt: rows.length ? hhmm(rows[rows.length - 1].at) : '', rooms, items: [], unplaced, notice, briefing: {} }
+  plan.items = rows.map(r => {
+    const b = briefingFor(r.household_id)
+    const step: Step = r.status === 'proposed' ? 'proposed' : r.acknowledged_at ? 'onway' : b?.status === 'ready' ? 'sent' : 'approved'
+    return { householdId: r.household_id, roomId: r.room_id, transport: r.transport, step,
+      state: r.status === 'invalidated' ? 'needs_new' : r.status === 'superseded' ? 'replaced' : 'active', reasons: undefined as unknown as Reasons, version: 1, at: hhmm(r.at) } as Item
+  })
+  plan.items.forEach(i => { i.reasons = reasonsFor(households.find(h => h.id === i.householdId)!, roomsFx.find(r => r.id === i.roomId)!, plan, plan.items) })
+  t.briefings.forEach(b => {
+    plan.briefing[b.household_id] = { state: b.status === 'ready' ? 'ready' : b.status === 'failed' ? 'failed' : 'rendering', elapsed: Math.max(0, Math.round((Date.now() - new Date(b.at).getTime()) / 1000)) }
+  })
+
+  const approve = useCallback((hid: string) => {
+    const row = rows.filter(r => r.household_id === hid && r.status === 'proposed').at(-1)
+    if (row) run('approve', { placementId: row.id, approvedBy: 'coordinator' }, `Placement approved. Briefing video queued for ${hhName(hid)}.`)
+  }, [rows, run])
+  const withdraw = useCallback(() => {
+    const live = rows.filter(r => r.status === 'proposed' || r.status === 'approved')
+    const target = live.find(r => r.household_id === scenario.judgeHouseholdId) ?? live[0]
+    if (target) run('withdraw_room', { roomId: target.room_id }, `Room withdrawn: ${roomLabel(roomById(target.room_id))}. Re-planning the affected households.`)
+  }, [rows, run])
+  const reset = useCallback(() => { run('reset_demo', {}, null); ran.current = false }, [run])
+  return { plan, approve, withdraw, reset }
+}
+
+export const usePlacements = supabase ? useLivePlacements : useLocalPlacements
+// Read-only plan for the household page (no allocate trigger).
+function useLocalPlanRead() {
+  const [plan, setPlan] = useState<Plan>(loadPlan)
+  useEffect(() => { const t = window.setInterval(() => setPlan(loadPlan()), 1000); return () => clearInterval(t) }, [])
+  return plan
+}
+export const usePlanRead = supabase ? () => useLivePlacements(null).plan : useLocalPlanRead
