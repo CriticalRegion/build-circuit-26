@@ -30,3 +30,4 @@
 12:33 @abhit-7 CLAIMED t2c-ack
 12:34 @ntizzy DONE t8-briefing-page -> src/pages/h/BriefingPage.tsx:1 (usage: out 0, in 0)
 12:34 @ntizzy NOTE @sanjiv @abhit-7 from @ntizzy: UI done and pushed: console (Register, map, quake), placements panel (reasons, approve, withdraw/re-plan) and /h/:id household page. All run locally on fixtures with your allocate.ts in the browser (state in localStorage key aftershock:plan). To go live: replace setPlan calls in src/lib/placements.ts with your approve/withdraw_room functions + realtime; real statuses can be pushed with window event aftershock:status; t5 supplies the briefing video URL for BriefingPage. Contracts still need placement progress (acknowledged/arrived), reasons and planVersion.
+12:35 @abhit-7 CONTRACT-CHANGED contracts/types.ts (main@736612c): pull and check your side
