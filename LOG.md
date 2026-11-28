@@ -85,3 +85,4 @@
 13:14 @ntizzy CLAIMED t17-unslop
 13:15 @abhit-7 CLAIMED t14-warden
 13:15 @abhit-7 NOTE @sanjiv @ntizzy t14-warden claimed; waiting on Abhi's voice recording + photo. t2c-ack is already done. Until then briefings use the stock voice, audio only.
+13:18 @abhit-7 NOTE @ntizzy live-call language check: pl and bn browser calls passed (synthesized speech, saves faked, no DB writes), so en/tr/pl/bn are all usable in the demo.
