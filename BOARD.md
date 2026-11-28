@@ -10,3 +10,4 @@
 | t4-haven | @sanjiv | done | t0-contracts | supabase/functions/_shared/allocate.ts:1 |
 | t5-briefings | - | todo | t0-contracts | files: supabase/functions/tts, supabase/functions/veed; do: template script -> ElevenLabs TTS in warden voice + household language -> VEED Fabric 480p async poll -> Storage -> Briefing row; pre-render backups, one live render on approval; done: video plays in UI (owner @sanjiv) |
 | t6-console | - | todo | t1-design | files: src/pages, src/components; do: console shell + Register strip (340 squares) + greyscale Leaflet map + Quake button + counter per DESIGN.md; done: map and register turn from fixtures/realtime (owner @ntizzy) |
+| t7-placements | - | todo | t6-console | files: src/pages, src/components; do: exceptions queue, placement detail (5-step track, reasons, approve, withdraw) wired to allocate/approve/withdraw_room functions; done: withdraw re-plans in UI (owner @ntizzy) |
