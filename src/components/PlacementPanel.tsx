@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import householdsJson from '@contracts/fixtures/households.json'
+import type { Household } from '@contracts/types'
+import { useRollCall as useCall } from '@/lib/agent/RollCall'
 import scenario from '@contracts/fixtures/scenario.json'
 import { flat, hhName, hhSize, roomById, roomLabel, type Item, type Plan, type Step } from '@/lib/placements'
 
@@ -13,6 +16,8 @@ const List = ({ title, rows }: { title: string; rows: { t: string; ok?: boolean 
 
 export function PlacementPanel({ plan, approve }: { plan: Plan; approve: (hid: string) => void }) {
   const [sel, setSel] = useState<string | null>(null)
+  const call = useCall()
+  const [callErr, setCallErr] = useState<string | null>(null)
   if (!plan.version) return <section className="p-6 border-b border-rule"><h2 className="text-rail font-semibold">Displaced households</h2>
     <p className="text-row text-ink-muted mt-2">No displaced households yet. Households appear here when a damaged building's roll call finishes.</p></section>
 
@@ -48,7 +53,21 @@ export function PlacementPanel({ plan, approve }: { plan: Plan; approve: (hid: s
           <List title="Must have" rows={live.reasons.mustHave.map(r => ({ t: r.label, ok: r.ok }))} />
           <List title="Preferences" rows={live.reasons.preferences.map(r => ({ t: r.label, ok: r.ok }))} />
           <List title="Why not the others" rows={live.reasons.rejected.map(r => ({ t: `${r.room}: ${r.why}` }))} />
-          {live.step === 'proposed' && <button className="mt-4 bg-ink text-white rounded-[4px] px-4 py-2 text-row font-semibold" onClick={() => approve(cur)}>Approve placement</button>}
+          {live.step === 'proposed' && <button className="mt-4 bg-ink text-white rounded-[4px] px-4 py-2 text-row font-semibold" onClick={() => { setSel(cur); approve(cur) }}>Approve placement</button>}
+          {(live.step === 'approved' || live.step === 'sent') && (
+            <div className="mt-4">
+              <button className="border border-ink rounded-[4px] px-4 py-2 text-row font-semibold disabled:opacity-50" disabled={call.status !== 'disconnected'}
+                onClick={() => {
+                  setCallErr(null)
+                  try {
+                    const hh = (householdsJson as Household[]).find(h => h.id === cur)!
+                    call.startAck(hh, { id: live.placementId, householdId: cur, roomId: live.roomId, status: 'approved', transport: live.transport as 'none', approvedBy: 'coordinator', at: new Date().toISOString() }, roomById(live.roomId))
+                  } catch (e) { setCallErr(e instanceof Error ? e.message : String(e)) }
+                }}>Call to confirm they can get there</button>
+              {callErr && <p className="text-row text-trapped mt-1" role="alert">{callErr}</p>}
+            </div>
+          )}
+          {live.step === 'onway' && <p className="mt-4 text-row">Acknowledged: {hhName(cur)} confirmed where they are going and that they can get there.</p>}
           <div className="mt-4 text-row"><b>Briefing video</b>{' '}
             {!b ? <span className="text-ink-muted">Not queued</span> : b.state === 'failed' ? 'The video did not render. The written briefing was sent instead.' : b.state === 'ready' ? `Ready. Sent to ${hhName(cur)}'s phone` : `Rendering, 0:${String(b.elapsed).padStart(2, '0')}`}
             {b?.state === 'rendering' && <progress className="block w-full mt-1" max={10} value={b.elapsed} />}

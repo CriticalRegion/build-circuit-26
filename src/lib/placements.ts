@@ -22,7 +22,7 @@ const MOBILITY = new Set<string>([scenario.judgeHouseholdId])
 export type Step = 'proposed' | 'approved' | 'sent' | 'onway' | 'arrived'
 export interface Reasons { mustHave: { label: string; ok: boolean }[]; preferences: { label: string; ok: boolean }[]; rejected: { room: string; why: string }[] }
 export interface Item {
-  householdId: string; roomId: string; transport: string; step: Step
+  placementId: string; householdId: string; roomId: string; transport: string; step: Step
   state: 'active' | 'needs_new' | 'replaced'; reasons: Reasons; version: number; at: string
 }
 export interface Plan {
@@ -72,7 +72,7 @@ function replan(prev: Plan, ids: string[], notice: string | null): Plan {
   res.assignments.forEach(a => {
     const h = households.find(x => x.id === a.householdId)!
     delete next.briefing[h.id]
-    next.items = [...next.items, { householdId: h.id, roomId: a.roomId, transport: a.transport, step: 'proposed', state: 'active', reasons: undefined as unknown as Reasons, version, at }]
+    next.items = [...next.items, { placementId: `local-${h.id}-${version}`, householdId: h.id, roomId: a.roomId, transport: a.transport, step: 'proposed', state: 'active', reasons: undefined as unknown as Reasons, version, at }]
   })
   next.items.filter(i => i.state === 'active').forEach(i => {
     rooms[i.roomId] = i.step === 'proposed' ? 'held' : 'booked'
@@ -115,6 +115,15 @@ function useLocalPlacements(quakeAt: string | null) {
   useEffect(() => {
     const h = (e: StorageEvent) => { if (e.key === KEY) setPlan(loadPlan()) }
     window.addEventListener('storage', h); return () => window.removeEventListener('storage', h)
+  }, [])
+
+  // The agent's acknowledgement call (record_ack) reports through this window event.
+  useEffect(() => {
+    const h = (e: Event) => {
+      const id = (e as CustomEvent<{ placementId?: string }>).detail?.placementId
+      setPlan(p => ({ ...p, items: p.items.map(i => i.placementId === id && i.step !== 'arrived' ? { ...i, step: 'onway' as const } : i) }))
+    }
+    window.addEventListener('aftershock:ack', h); return () => window.removeEventListener('aftershock:ack', h)
   }, [])
 
   const approve = useCallback((hid: string) => setPlan(p => ({
@@ -169,7 +178,7 @@ function useLivePlacements(quakeAt: string | null) {
   plan.items = rows.map(r => {
     const b = briefingFor(r.id)
     const step: Step = r.status === 'proposed' ? 'proposed' : r.acknowledged_at ? 'onway' : b?.status === 'ready' ? 'sent' : 'approved'
-    return { householdId: r.household_id, roomId: r.room_id, transport: r.transport, step,
+    return { placementId: r.id, householdId: r.household_id, roomId: r.room_id, transport: r.transport, step,
       state: r.status === 'invalidated' ? 'needs_new' : r.status === 'superseded' ? 'replaced' : 'active', reasons: undefined as unknown as Reasons, version: 1, at: hhmm(r.at) } as Item
   })
   plan.items.forEach(i => { i.reasons = reasonsFor(households.find(h => h.id === i.householdId)!, roomsFx.find(r => r.id === i.roomId)!, plan, plan.items) })
