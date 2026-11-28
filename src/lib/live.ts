@@ -38,7 +38,7 @@ export function useTables(): Tables {
   useEffect(() => {
     if (!supabase) return
     load()
-    const ch = supabase.channel('aftershock-ui')
+    const ch = supabase.channel(`aftershock-ui-${Math.random().toString(36).slice(2)}`)
     for (const table of ['statuses', 'placements', 'rooms', 'briefings', 'buildings'])
       ch.on('postgres_changes', { event: '*', schema: 'public', table }, () => { clearTimeout(timer.current); timer.current = window.setTimeout(load, 150) })
     ch.subscribe()
