@@ -1,3 +1,4 @@
+import { SOS } from '@/components/SOS'
 import { flat, hhName, roomById, roomLabel, usePlanRead, type Item, type Step } from '@/lib/placements'
 
 // "Next, we audit whether the aid arrived." Reads the same plan as the console and shows, per displaced
@@ -61,6 +62,7 @@ export function AuditPage() {
           </section>
         </>}
       </div>
-    </main>
+    <SOS />
+</main>
   )
 }

@@ -7,6 +7,7 @@ import { usePlacements } from '@/lib/placements'
 import { PlacementPanel } from '@/components/PlacementPanel'
 import { play } from '@/lib/sfx'
 import { STATE } from '@/lib/states'
+import { SOS } from '@/components/SOS'
 
 import { BriefingPage } from '@/pages/h/BriefingPage'
 import { ResidentPage } from '@/pages/r/ResidentPage'
@@ -59,6 +60,7 @@ function Console() {
         <Rail placements={<PlacementPanel plan={p.plan} approve={(id: string) => { play('chime'); p.approve(id) }} />} quakeAt={r.quakeAt} queue={r.queue} feed={r.feed} act={r.act}
           toApprove={p.plan.items.filter(i => (i as { state?: string }).state === 'active' && i.step === 'proposed').length} />
       </div>
+      <SOS />
     </div>
   )
 }

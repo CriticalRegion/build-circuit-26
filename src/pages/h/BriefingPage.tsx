@@ -1,3 +1,4 @@
+import { SOS } from '@/components/SOS'
 import { useEffect, useState } from 'react'
 import { Play } from 'lucide-react'
 import { loadPlan, roomById, roomLabel, usePlanRead, type Step } from '@/lib/placements'
@@ -71,7 +72,7 @@ export function BriefingPage({ householdId }: { householdId: string }) {
         </div></header>
       {changed && <div className="bg-ink text-paper" role="alert"><p className="max-w-5xl mx-auto px-6 py-4 text-body font-semibold">
         {fill(t.changed, { old: '\u0000' }).split('\u0000')[0]}<s className="font-normal">{roomLabel(roomById(first))}</s>{fill(t.changed, { old: '\u0000' }).split('\u0000')[1]}</p></div>}
-      <div className="max-w-5xl mx-auto px-4 md:px-6 py-5 md:py-8 grid gap-4 md:gap-5 md:grid-cols-[1fr_300px] items-start">
+      <div className="max-w-5xl mx-auto px-4 md:px-6 pt-4 pb-24 md:py-8 grid gap-4 md:gap-5 md:grid-cols-[1fr_300px] items-start">
         {!live ? (
           <p className="card md:col-span-2 text-body">{t.finding}</p>
         ) : (() => {
@@ -114,6 +115,7 @@ export function BriefingPage({ householdId }: { householdId: string }) {
           </>
         })()}
       </div>
+      <SOS lang={lang} />
     </main>
   )
 }

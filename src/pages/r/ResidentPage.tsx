@@ -1,4 +1,5 @@
 // Resident check-in (/r/:residentId): for people who cannot take the voice call.
+import { SOS } from '@/components/SOS'
 import { useEffect, useState } from 'react'
 import type { Lang, RecordNeedsArgs, RecordStatusArgs, Resident } from '@contracts/types'
 import residents from '@contracts/fixtures/residents.json'
@@ -96,7 +97,7 @@ export function ResidentPage({ residentId }: { residentId: string }) {
           </label>
         </div>
       </header>
-      <div className="max-w-6xl mx-auto px-4 py-5 md:py-8">
+      <div className="max-w-6xl mx-auto px-4 pt-4 pb-24 md:py-8">
         {resident
           ? <CheckIn key={resident.id} resident={resident} lang={lang} t={t} />
           : <div role="alert" className="text-body">
@@ -105,6 +106,7 @@ export function ResidentPage({ residentId }: { residentId: string }) {
               <a href="tel:999" dir="ltr" className={`${BIG} btn-primary mt-6 w-full`}>999</a>
             </div>}
       </div>
+      <SOS lang={lang} />
     </main>
   )
 }
@@ -148,12 +150,12 @@ function CheckIn({ resident, lang, t }: { resident: Resident; lang: Lang; t: Cop
       <section className="card">
       <p className="text-row text-ink-muted"><bdi>{resident.name}</bdi>, <bdi>{t.flat.replace('{n}', resident.flat.replace(/^Flat\s+/, ''))}</bdi></p>
       <h1 className="text-title font-semibold leading-tight mt-1">{t.question}</h1>
-      <div className="mt-4 grid gap-3">
+      <div className="mt-3 grid grid-cols-3 md:grid-cols-1 gap-2 md:gap-3">
         {CHOICES.map(c => {
           const on = status?.state === c.state
           return <button key={c.state} disabled={busy} aria-pressed={on}
             onClick={() => c.state === 'trapped' ? setStatus({ state: 'trapped', count, phase: 'counting' }) : sendStatus(c.state, 0)}
-            className={`${BIG} btn-outline min-h-16! justify-start! gap-4 text-start rounded-[12px]! ${on ? 'border-2!' : ''}`}>
+            className={`${BIG} btn-outline min-h-24! md:min-h-16! flex-col! md:flex-row! justify-center! md:justify-start! gap-1 md:gap-4 text-center md:text-start text-row! md:text-body! px-2! rounded-[12px]! ${on ? 'border-2!' : ''}`}>
             <span aria-hidden className={`text-title ${c.text}`}>{STATE[c.state].shape}</span>
             <span>{t[c.label]}</span>
           </button>
@@ -187,7 +189,7 @@ function CheckIn({ resident, lang, t }: { resident: Resident; lang: Lang; t: Cop
       <section className="card">
         <h2 className="text-rail font-semibold leading-tight">{t.needs}</h2>
         <p className="text-row text-ink-muted mt-1">{t.chooseAll}</p>
-        <div className="mt-4 flex flex-wrap gap-3">
+        <div className="mt-3 flex flex-wrap gap-2">
           {NEED_KEYS.map(k => {
             const on = picked.includes(k)
             return <button key={k} aria-pressed={on} disabled={busy} onClick={() => toggle(k)}
