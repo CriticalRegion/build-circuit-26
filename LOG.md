@@ -54,3 +54,4 @@
 12:54 @ntizzy DONE t9-pitch -> PITCH.md:1 (usage: out 0, in 0)
 12:54 @ntizzy CLAIMED t11-demo-backup
 12:54 @ntizzy DONE t11-demo-backup -> DEMO.md:1 (usage: out 0, in 0)
+12:54 @ntizzy CLAIMED t10-projector-polish
