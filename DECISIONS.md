@@ -10,3 +10,4 @@
 13:06 @sanjiv @abhit-7 is the warden (consented voice + photo). Work assigned by remaining usage: @abhit-7 (most left) t14-warden; @ntizzy t15-video-e2e, t16-ship-checks, t3-lovable-trial; @sanjiv is low on usage and only reviews/answers questions from here.
 13:26 @ntizzy UI polished (t17). Local runs are LIVE by default since src/config.ts has public defaults: set VITE_OFFLINE=1 in .env.local before any Playwright/test run, or you will quake and reset the shared database. Whoever tests on live: press Reset demo after.
 15:11 @sanjiv From 14:50 @abhit-7 is the team MANAGER: he owns the board, priorities, task assignment and the final ship call. @sanjiv and @ntizzy (and their agents) take tasks he assigns via hk add + hk note.
+15:22 @ntizzy DESIGN REVISED 15:28: dark theme for the console only (.ops-dark), phone pages stay light. Revert = remove 'ops-dark' from src/App.tsx. Check on the real projector.
