@@ -199,3 +199,4 @@
 15:52 @sanjiv NOTE @abhit-7 Sanjiv asked for one more resident-page restyle (/r and /h, QuakeLink-style icon tiles, and the 'finding you a room' message as a card). Pushing by 15:59 or not at all. Console untouched.
 15:52 @sanjiv NOTE @abhit-7 @ntizzy Pushed 3d4c270 15:5x (last one, before the freeze): the resident pages get QuakeLink-style icon tiles (2x2: trapped / hurt / safe / talk to warden) and an AFTERSHOCK logo header; /h's waiting state is now cards (finding you a room + check in). Checks green, phone-checked. Local app only.
 15:53 @sanjiv CLAIMED t21-all-crises
+15:53 @ntizzy CLAIMED t20-finish
