@@ -5,7 +5,7 @@ import { supabase } from '@/lib/supabase'
 export interface StatusRow { id: string; resident_id: string; state: string; trapped_count: number; source: string; at: string }
 export interface PlacementRow { id: string; household_id: string; room_id: string; status: string; transport: string; at: string; acknowledged_at?: string | null }
 export interface RoomRow { id: string; status: string }
-export interface BriefingRow { id: string; household_id: string; status: string; at: string; video_url: string | null; audio_url: string | null }
+export interface BriefingRow { id: string; household_id: string; placement_id: string; status: string; at: string; video_url: string | null; audio_url: string | null }
 export interface Tables { statuses: StatusRow[]; placements: PlacementRow[]; rooms: RoomRow[]; briefings: BriefingRow[]; damaged: string[] }
 const EMPTY: Tables = { statuses: [], placements: [], rooms: [], briefings: [], damaged: [] }
 
@@ -30,7 +30,7 @@ export function useTables(): Tables {
       supabase.from('statuses').select('id,resident_id,state,trapped_count,source,at').order('at', { ascending: true }),
       supabase.from('placements').select('*').order('at', { ascending: true }),
       supabase.from('rooms').select('id,status'),
-      supabase.from('briefings').select('id,household_id,status,at,video_url,audio_url'),
+      supabase.from('briefings').select('id,household_id,placement_id,status,at,video_url,audio_url'),
       supabase.from('buildings').select('id').eq('damaged', true),
     ])
     setT({ statuses: s.data ?? [], placements: p.data ?? [], rooms: r.data ?? [], briefings: b.data ?? [], damaged: (bl.data ?? []).map(x => x.id) })

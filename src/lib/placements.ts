@@ -132,7 +132,7 @@ function useLocalPlacements(quakeAt: string | null) {
     const room = roomsFx.find(r => r.id === target.roomId)!
     return replan(flagged, moved, `Room withdrawn: ${roomLabel(room)}. ${moved.map(hhName).join(', ')} needs a new place.`)
   }), [])
-  const reset = useCallback(() => { localStorage.removeItem(KEY); ran.current = false; setPlan(empty()) }, [])
+  const reset = useCallback(async () => { localStorage.removeItem(KEY); ran.current = false; setPlan(empty()) }, [])
   return { plan, approve, withdraw, reset }
 }
 export const flat = (hid: string) => hhPlace(households.find(h => h.id === hid)!)
@@ -162,18 +162,20 @@ function useLivePlacements(quakeAt: string | null) {
 
   const rows = t.placements
   const hhmm = (iso: string) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
-  const briefingFor = (hid: string) => t.briefings.filter(b => b.household_id === hid).at(-1)
+  // A briefing belongs to one placement; a re-planned household starts with no briefing.
+  const briefingFor = (placementId: string) => t.briefings.filter(b => b.placement_id === placementId).at(-1)
   const rooms = Object.fromEntries(t.rooms.map(r => [r.id, r.status])) as Plan['rooms']
   const plan: Plan = { version: rows.length ? 1 + rows.filter(r => r.status === 'invalidated').length : 0, updatedAt: rows.length ? hhmm(rows[rows.length - 1].at) : '', rooms, items: [], unplaced, notice, briefing: {} }
   plan.items = rows.map(r => {
-    const b = briefingFor(r.household_id)
+    const b = briefingFor(r.id)
     const step: Step = r.status === 'proposed' ? 'proposed' : r.acknowledged_at ? 'onway' : b?.status === 'ready' ? 'sent' : 'approved'
     return { householdId: r.household_id, roomId: r.room_id, transport: r.transport, step,
       state: r.status === 'invalidated' ? 'needs_new' : r.status === 'superseded' ? 'replaced' : 'active', reasons: undefined as unknown as Reasons, version: 1, at: hhmm(r.at) } as Item
   })
   plan.items.forEach(i => { i.reasons = reasonsFor(households.find(h => h.id === i.householdId)!, roomsFx.find(r => r.id === i.roomId)!, plan, plan.items) })
-  t.briefings.forEach(b => {
-    plan.briefing[b.household_id] = { state: b.status === 'ready' ? 'ready' : b.status === 'failed' ? 'failed' : 'rendering', elapsed: Math.max(0, Math.round((Date.now() - new Date(b.at).getTime()) / 1000)) }
+  rows.filter(r => r.status === 'proposed' || r.status === 'approved').forEach(r => {
+    const b = briefingFor(r.id)
+    if (b) plan.briefing[r.household_id] = { state: b.status === 'ready' ? 'ready' : b.status === 'failed' ? 'failed' : 'rendering', elapsed: Math.max(0, Math.round((Date.now() - new Date(b.at).getTime()) / 1000)) }
   })
 
   const approve = useCallback((hid: string) => {
@@ -185,7 +187,7 @@ function useLivePlacements(quakeAt: string | null) {
     const target = live.find(r => r.household_id === scenario.judgeHouseholdId) ?? live[0]
     if (target) run('withdraw_room', { roomId: target.room_id }, `Room withdrawn: ${roomLabel(roomById(target.room_id))}. Re-planning the affected households.`)
   }, [rows, run])
-  const reset = useCallback(() => { run('reset_demo', {}, null); ran.current = false }, [run])
+  const reset = useCallback(async () => { await run('reset_demo', {}, null); ran.current = false }, [run])
   return { plan, approve, withdraw, reset }
 }
 

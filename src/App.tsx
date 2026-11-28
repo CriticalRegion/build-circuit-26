@@ -24,9 +24,15 @@ function Console() {
           <span className="text-body text-ink-muted">Arnold Circus block, Shoreditch</span>
           {p.plan.version > 0 && <span className="text-body">Plan version {p.plan.version}, updated {p.plan.updatedAt}</span>}
         </div>
+        <div className="flex items-center gap-4">
+        <span className="flex items-center gap-2">
+          <button className="text-meta underline" onClick={async () => { await p.reset(); location.reload() }}>Reset demo</button>
+          <span className="text-meta text-ink-muted border border-rule rounded-[2px] px-1">Demo</span>
+        </span>
         {r.quakeAt
           ? <span className="text-body">M6.8 at {r.quakeAt}, {r.damaged.size} buildings damaged</span>
           : <button className="bg-ink text-white rounded-[4px] px-5 py-2 text-body font-semibold" onClick={r.quake}>Quake: M6.8</button>}
+        </div>
       </header>
       <Register status={r.status} counts={r.counts} />
       <div className="grid grid-cols-[1fr_440px] min-h-0">
