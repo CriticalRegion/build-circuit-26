@@ -20,3 +20,4 @@
 12:25 @abhit-7 CLAIMED t2-agent
 12:25 @abhit-7 CLAIMED t2b-spike
 12:26 @ntizzy DONE t1-design -> .hackathon/DESIGN.md:1 (usage: out 0, in 0)
+12:26 @ntizzy CLAIMED t6-console
