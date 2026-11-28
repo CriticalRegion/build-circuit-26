@@ -234,3 +234,7 @@
   font: 600 0.875rem/1 var(--font-sans); font-variant-numeric: tabular-nums;
 }
 .bldg-chip-in.done { background: var(--safe); }
+
+/* Keyboard focus: a clear ink ring on everything, in the design's own colour. */
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.btn-primary:focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 2px #fff; }

@@ -1,5 +1,6 @@
 import L from 'leaflet'
-import { MapContainer, TileLayer, Polygon, CircleMarker, Marker, Tooltip } from 'react-leaflet'
+import { useEffect } from 'react'
+import { MapContainer, TileLayer, Polygon, CircleMarker, Marker, Tooltip, useMap } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import { buildings, residents, type Shown } from '@/lib/rollcall'
 import { STATE } from '@/lib/states'
@@ -28,9 +29,25 @@ const chip = (n: number) => L.divIcon({
   html: `<span class="bldg-chip-in${n === 0 ? ' done' : ''}">${n === 0 ? '✓' : n}</span>`,
 })
 
+// Leaflet makes every building and dot a keyboard stop (about 150). The map is a picture of the Register,
+// which is where the same numbers live, so take them out of the tab order.
+function NoTabStops() {
+  const map = useMap()
+  useEffect(() => {
+    const root = map.getContainer()
+    const fix = () => root.querySelectorAll('.leaflet-interactive, .leaflet-marker-icon').forEach(e => e.setAttribute('tabindex', '-1'))
+    fix()
+    const o = new MutationObserver(fix)
+    o.observe(root, { childList: true, subtree: true })
+    return () => o.disconnect()
+  }, [map])
+  return null
+}
+
 export function RosterMap({ status, damaged }: { status: Record<string, Shown>; damaged: Set<string> }) {
   return (
     <MapContainer center={[51.5262, -0.0735]} zoom={17} scrollWheelZoom={false} className="h-full w-full">
+      <NoTabStops />
       <TileLayer attribution="&copy; OpenStreetMap" url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
       {buildings.map(b => {
         const sm = summary(b.id, status)
