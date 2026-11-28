@@ -1,4 +1,5 @@
 import { SOS } from '@/components/SOS'
+import { NearbySupport } from '@/components/NearbySupport'
 import { QuakeAlert } from '@/components/QuakeAlert'
 import { useEffect, useState } from 'react'
 import { Play, Activity, Hourglass, ClipboardCheck } from 'lucide-react'
@@ -99,6 +100,7 @@ export function BriefingPage({ householdId }: { householdId: string }) {
                 <ClipboardCheck aria-hidden size={32} strokeWidth={1.75} className="text-[#0F766E] shrink-0" />
                 <span className="text-body font-semibold">Check in: are you safe?</span>
               </a>) : null })()}
+            {(() => { const bid = (householdsJson as Household[]).find(h => h.id === householdId)?.buildingId; return bid ? <NearbySupport buildingId={bid} /> : null })()}
           </>
         ) : (() => {
           const room = roomById(live.roomId)

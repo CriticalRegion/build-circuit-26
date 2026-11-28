@@ -1,5 +1,6 @@
 // Resident check-in (/r/:residentId): for people who cannot take the voice call.
 import { SOS } from '@/components/SOS'
+import { NearbySupport } from '@/components/NearbySupport'
 import { Activity, Construction, HeartPulse, ShieldCheck, Headset, type LucideIcon } from 'lucide-react'
 import { QuakeAlert } from '@/components/QuakeAlert'
 import { useEffect, useState } from 'react'
@@ -215,6 +216,7 @@ function CheckIn({ resident, lang, t }: { resident: Resident; lang: Lang; t: Cop
         </div>
       </section>
       <TalkToWarden resident={resident} lang={lang} t={t} />
+      <NearbySupport buildingId={resident.buildingId} />
     </div>
   )
 }
