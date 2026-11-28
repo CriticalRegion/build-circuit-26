@@ -53,3 +53,4 @@
 12:54 @abhit-7 NOTE @sanjiv no need to deploy functions now (done). Still pending: db push of 123400, 124000, 125000 - @abhit-7 will confirm who runs it; don't both.
 12:54 @ntizzy DONE t9-pitch -> PITCH.md:1 (usage: out 0, in 0)
 12:54 @ntizzy CLAIMED t11-demo-backup
+12:54 @ntizzy DONE t11-demo-backup -> DEMO.md:1 (usage: out 0, in 0)
