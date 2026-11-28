@@ -6,6 +6,7 @@ import { useRollCall as useCall, WARDEN_NAME } from '@/lib/agent/RollCall'
 import { residents } from '@/lib/rollcall'
 import type { Lang, StatusState } from '@contracts/types'
 import { Heading } from '@/components/Heading'
+import { CallCue, useCue } from '@/components/CallCue'
 
 const judge = residents.find(r => r.id === scenario.judgeResidentId)!
 const LANGS = (Object.keys(LANG) as Lang[]).sort((a, b) => LANG[a].localeCompare(LANG[b]))
@@ -15,6 +16,7 @@ export function LiveCallCard() {
   const call = useCall()
   const { sendUserMessage } = useConversationControls()
   const [typed, setTyped] = useState('')
+  const cue = useCue(call.status, call.isSpeaking)
   const [err, setErr] = useState<string | null>(null)
   const q = new URLSearchParams(location.search).get('lang') as Lang | null
   const [lang, setLang] = useState<Lang>(q && LANGS.includes(q) ? q : 'en')
@@ -52,11 +54,7 @@ export function LiveCallCard() {
       </label>}
       {call.status === 'connecting' && <p className="text-row mt-3">Connecting the call</p>}
       {live && <p className="text-row mt-3">Live call with {judge.name}. Speaking {LANG[lang]} in {WARDEN_NAME}'s voice. This call says it is automated.</p>}
-      {live && (
-        <p className="text-row font-semibold mt-3" role="status">
-          {call.isSpeaking ? `${WARDEN_NAME} is speaking. Wait for them to finish.` : 'Listening. Speak now, into your microphone.'}
-        </p>
-      )}
+      <CallCue cue={cue} who={WARDEN_NAME} />
       {need && <p className="text-row font-semibold mt-3">Need logged: {need.detail}, {clock()}</p>}
       {err && <p className="text-row text-trapped mt-3" role="alert">{err}</p>}
       {call.transcript.length > 0 && <p dir="auto" className="text-meta text-ink-muted mt-2 line-clamp-2">{call.transcript.at(-1)!.text}</p>}
