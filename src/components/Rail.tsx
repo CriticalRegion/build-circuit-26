@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { buildings, residents, type FeedRow, type QueueItem } from '@/lib/rollcall'
 import { STATE } from '@/lib/states'
 
@@ -5,8 +6,8 @@ const who = (id: string) => residents.find(r => r.id === id)!
 const place = (id: string) => { const r = who(id); return `${r.flat}, ${buildings.find(b => b.id === r.buildingId)!.name}` }
 const Tag = ({ children }: { children: string }) => <span className="text-meta text-ink-muted border border-rule rounded-[2px] px-1">{children}</span>
 
-export function Rail({ quakeAt, queue, feed, act }: {
-  quakeAt: string | null; queue: QueueItem[]; feed: FeedRow[]; act: (id: string, p: Partial<QueueItem>) => void
+export function Rail({ quakeAt, queue, feed, act, placements }: {
+  placements: ReactNode; quakeAt: string | null; queue: QueueItem[]; feed: FeedRow[]; act: (id: string, p: Partial<QueueItem>) => void
 }) {
   const open = queue.filter(q => !q.dismissed)
   return (
@@ -34,6 +35,7 @@ export function Rail({ quakeAt, queue, feed, act }: {
           ))}
         </ul>
       </section>
+      {placements}
       <section className="p-6 border-b border-rule">
         <h2 className="text-rail font-semibold">Live call</h2>
         <p className="text-row text-ink-muted mt-2">Judge call in the warden's cloned voice. This call says it is automated.</p>

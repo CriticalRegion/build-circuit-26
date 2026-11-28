@@ -2,16 +2,20 @@ import { useRollCall } from '@/lib/rollcall'
 import { Register } from '@/components/Register'
 import { RosterMap } from '@/components/RosterMap'
 import { Rail } from '@/components/Rail'
+import { usePlacements } from '@/lib/placements'
+import { PlacementPanel } from '@/components/PlacementPanel'
 import { STATE } from '@/lib/states'
 
 export default function App() {
   const r = useRollCall()
+  const p = usePlacements(r.quakeAt)
   return (
     <div className="h-screen grid grid-rows-[auto_auto_1fr] bg-paper text-ink">
       <header className="flex items-center justify-between px-6 py-3 border-b border-rule">
         <div className="flex items-baseline gap-4">
           <span className="text-title font-semibold">Aftershock</span>
           <span className="text-body text-ink-muted">Arnold Circus block, Shoreditch</span>
+          {p.plan.version > 0 && <span className="text-body">Plan version {p.plan.version}, updated {p.plan.updatedAt}</span>}
         </div>
         {r.quakeAt
           ? <span className="text-body">M6.8 at {r.quakeAt}, {r.damaged.size} buildings damaged</span>
@@ -24,8 +28,14 @@ export default function App() {
           <div className="absolute bottom-3 left-3 z-[500] bg-white border border-rule rounded-[6px] px-3 py-2 text-meta flex gap-3">
             {(['safe', 'injured', 'trapped', 'unreachable', 'unknown'] as const).map(k => <span key={k}>{STATE[k].shape} {STATE[k].word}</span>)}
           </div>
+          {p.plan.version > 0 && (
+            <div className="absolute bottom-3 right-3 z-[500] flex items-center gap-2">
+              <button className="bg-white border border-ink rounded-[4px] px-3 py-2 text-row font-semibold" onClick={p.withdraw}>Provider withdraws room</button>
+              <span className="text-meta text-ink-muted border border-rule rounded-[2px] px-1 bg-white">Demo</span>
+            </div>
+          )}
         </div>
-        <Rail quakeAt={r.quakeAt} queue={r.queue} feed={r.feed} act={r.act} />
+        <Rail placements={<PlacementPanel plan={p.plan} approve={p.approve} />} quakeAt={r.quakeAt} queue={r.queue} feed={r.feed} act={r.act} />
       </div>
     </div>
   )
