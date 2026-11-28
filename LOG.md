@@ -113,3 +113,4 @@
 14:04 @ntizzy CLAIMED t15-video-e2e
 14:05 @abhit-7 NOTE @ntizzy hold new approvals for ~1 min: @abhit-7 is redeploying approve + render_briefing (25 languages) as soon as your current render finishes. Will post when done.
 14:06 @abhit-7 NOTE @ntizzy redeploy done (approve + render_briefing, 25 languages). Approvals OK again. If a backup video should be in another language, POST approve with language e.g. 'ar'.
+14:07 @abhit-7 NOTE @ntizzy transcription check on your backups: the Somali one (h017, briefing c2fe30ce, rendered 14:05 BEFORE the redeploy) has garbled audio, don't use it; re-render h017 (new placement/approve) now that the new functions are live. The 3 Bengali ones (h011, h023, h029) transcribe fine.
