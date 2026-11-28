@@ -6,6 +6,16 @@ Every idea must fit 5 hours of build time, a 2-minute live demo, and use ElevenL
 
 ## SHORTLIST
 
+### Roll Call (CHOSEN by @sanjiv, building with @abhit-7)
+After an earthquake or building collapse, rescuers don't know who was inside. Every minute spent digging in the wrong place costs lives.
+- An alert fires for a damaged area. ElevenLabs agents call every registered resident of the affected blocks in their own language: "Are you safe? Who was with you? Is anyone trapped?"
+- Each building on a big live map shows its count of people unaccounted for. Relatives calling in about someone missing are matched to the same records.
+- VEED: a lip-synced instruction per block, in its languages, for people who don't pick up ("if you're safe, say safe").
+- Demo: a city block goes from "unaccounted: 340" to 6 red flats, and rescuers are sent to exactly those 6. Judges take live calls as residents.
+- Prior art: satellite damage mapping (Microsoft HASTE) and rubble sensors exist; we found no voice roll call. Differs from The Switchboard and Sentinel because it calls out and accounts for every person.
+- Real: agents, the roll-call logic, the map, the VEED videos. Simulated: the residents and the quake.
+- Risk: close to The Switchboard in Q&A. Answer: accountability for every person, not triage of whoever calls in.
+
 ### The Switchboard
 When a disaster hits, thousands call at once and emergency lines collapse.
 - Hundreds of ElevenLabs realtime voice agents answer in each caller's own language.

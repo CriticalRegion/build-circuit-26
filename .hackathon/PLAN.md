@@ -10,16 +10,26 @@
 - Links (Devpost, Discord, docs): ElevenLabs Discord discord.com/invite/VnBvbbcdEC (Creator plan coupon in #coupon-codes), docs elevenlabs.io/docs/api-reference, agents elevenlabs.io/docs/agents-platform/quickstart; VEED api.veed.io/docs (codes DEENVOICE26 $40 voice track / DEENBUILD26 $10, today only); Parallel docs.parallel.ai, Discord discord.com/invite/parallelwebsystems; Axiometa studio.axiometa.io. Local guides: the PDFs/docx in the repo root.
 
 ## Plan
-- One-line pitch:
+- One-line pitch: Roll Call. After a quake, AI voice agents call every resident in their own language, so rescuers know exactly who is still unaccounted for, building by building.
 - Demo path (3-5 steps a judge will see):
-- Stack:
-- Scaffold command (official starter/generator):
-- Mocked, not integrated (FAKE:):
-- Owners (directory -> @name):
-- UI owner (only they change the theme; runs /hackathon:design):
-- Contracts (shared ids, schemas, API shapes -> contracts/):
+  1. A live map of a real Shoreditch block: 12 buildings, 340 residents, all grey. Press "Quake: M6.8"; damaged buildings flash and the counter reads "Unaccounted: 340".
+  2. The roll call starts. Simulated calls stream in and dots turn green (safe), amber (injured) or red (trapped), with per-building counters falling in real time.
+  3. A judge takes a live call as a resident, in any language. The agent asks if they're safe, who was with them and whether anyone is trapped. Their answers update their flat on the map instantly.
+  4. A VEED lip-synced instruction video plays for a block that isn't answering, in that block's main language.
+  5. End state: "Unaccounted: 6", with 6 red flats highlighted and a "dispatch rescuers" panel listing the exact flats and who is inside.
+- Stack: Next.js (App Router, TypeScript) + Tailwind on Vercel. Leaflet with OSM tiles for the map. ElevenLabs Agents platform: one multilingual roll-call agent, browser calls via @elevenlabs/react, and a client tool or server webhook posting each resident's status. Supabase (Postgres + realtime) for residents and statuses. VEED Fabric via its Node SDK, called from a server route, polled until done.
+- Scaffold command (official starter/generator): npx create-next-app@latest roll-call --ts --tailwind --app --eslint --src-dir --use-npm
+- Mocked, not integrated (FAKE:): the quake trigger (a button, optionally seeded from a real USGS event); the residents (a synthetic fixture); the background calls (pre-generated transcripts replayed as status events). Real phone calls via Twilio are a stretch goal; the browser call is the demo. The VEED videos for most blocks are pre-rendered, with one rendered live.
+- Owners (directory -> @name), proposed, so Abhi can swap: src/app + src/components (map UI) -> @ntizzy; agent/ + src/app/api/agent (ElevenLabs agent config, tools, webhook) -> @abhit-7; src/lib/sim + src/app/api/veed + contracts/ -> @sanjiv
+- UI owner (only they change the theme; runs /hackathon:design): @ntizzy (proposed)
+- Contracts (shared ids, schemas, API shapes -> contracts/): Building {id, name, lat, lng, polygon, languages[], damaged}; Resident {id, buildingId, flat, name, language, phone}; Status {residentId, state: unknown|safe|injured|trapped|unreachable, withPeople[], trappedCount, note, source: agent|sim|relative, at}. POST /api/status (the agent tool or webhook writes a Status); GET /api/state (all buildings and residents with their latest status, plus counters). One fixture per demo step.
 - Design: .hackathon/DESIGN.md (locked before any screen is built)
-- Dev command / local URL:
-- Live URL:
-- Milestones (clock time): [ ] M1 deployed skeleton  [ ] M2 vertical slice  [ ] M3 polish  [ ] M4 demo recorded
+- Dev command / local URL: npm run dev -> http://localhost:3000
+- Live URL: (after t0-scaffold deploys to Vercel)
+- Milestones (clock time): [ ] M1 deployed skeleton 13:00  [ ] M2 vertical slice (one live browser call turns a flat green on the map) 14:30  [ ] M3 polish and VEED 15:15  [ ] M4 demo recorded 16:15. Freeze at 16:00, submit 16:30.
+
 ## Cut list (not building)
+- Real outbound phone calls (stretch only)
+- Relative call-in matching (only if there is time after M2)
+- Real resident data or authentication
+- More than one city block
