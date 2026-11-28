@@ -16,4 +16,4 @@
 | t9-pitch | @ntizzy | done | - | PITCH.md:1 |
 | t10-projector-polish | @ntizzy | done | - | src/components/PlacementPanel.tsx:1 |
 | t11-demo-backup | @ntizzy | done | - | DEMO.md:1 |
-| t12-script-langs | @sanjiv | doing | - | files: supabase/functions/_shared/haven.ts, supabase/functions/approve; do: arrival script templates in en/bn/tr/pl/so/es + optional language override on approve (live call language); done: approve returns a script in the household's language (owner @sanjiv) |
+| t12-script-langs | @sanjiv | done | - | supabase/functions/_shared/script.ts:1 |
