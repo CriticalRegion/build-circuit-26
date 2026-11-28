@@ -50,25 +50,27 @@ export function useTables(): Tables {
 }
 
 export interface ReunionRow { id: string; resident_id: string; relative_name: string; relative_language: string; candidates: unknown; status: 'pending' | 'confirmed' | 'declined'; at: string }
+export interface ReunionVideoRow { id: string; reunion_id: string | null; status: string; video_url: string | null; audio_url: string | null }
 export interface FamilyMessageRow { id: string; resident_id: string; contact_name: string; relationship: string; message: string; language: string; at: string }
 
 // Reunion tables, live. If the migration is not applied yet the selects fail and both lists stay empty.
 export function useReunions() {
-  const [data, setData] = useState<{ reunions: ReunionRow[]; messages: FamilyMessageRow[] }>({ reunions: [], messages: [] })
+  const [data, setData] = useState<{ reunions: ReunionRow[]; messages: FamilyMessageRow[]; videos: ReunionVideoRow[] }>({ reunions: [], messages: [], videos: [] })
   const timer = useRef<number>(0)
   const load = useCallback(async () => {
     if (!supabase) return
-    const [r, m] = await Promise.all([
+    const [r, m, v] = await Promise.all([
       supabase.from('reunions').select('*').order('at', { ascending: false }),
       supabase.from('family_messages').select('*').order('at', { ascending: false }),
+      supabase.from('briefings').select('id,reunion_id,status,video_url,audio_url').not('reunion_id', 'is', null),
     ])
-    setData({ reunions: (r.data ?? []) as ReunionRow[], messages: (m.data ?? []) as FamilyMessageRow[] })
+    setData({ reunions: (r.data ?? []) as ReunionRow[], messages: (m.data ?? []) as FamilyMessageRow[], videos: (v.data ?? []) as ReunionVideoRow[] })
   }, [])
   useEffect(() => {
     if (!supabase) return
     load()
     const ch = supabase.channel(`aftershock-reunion-${Math.random().toString(36).slice(2)}`)
-    for (const table of ['reunions', 'family_messages'])
+    for (const table of ['reunions', 'family_messages', 'briefings'])
       ch.on('postgres_changes', { event: '*', schema: 'public', table }, () => { clearTimeout(timer.current); timer.current = window.setTimeout(load, 150) })
     ch.subscribe()
     return () => { clearTimeout(timer.current); supabase!.removeChannel(ch) }

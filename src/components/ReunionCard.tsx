@@ -20,7 +20,7 @@ function describe(c: ReunionCandidate): ReunionCandidate {
 }
 
 export function ReunionCard() {
-  const { reunions, messages } = useReunions()
+  const { reunions, messages, videos } = useReunions()
   const [busy, setBusy] = useState<string | null>(null)
   const [err, setErr] = useState<string | null>(null)
   const [who, setWho] = useState('')
@@ -102,6 +102,13 @@ export function ReunionCard() {
                 <div className="mt-3">
                   <p className="text-row font-semibold">{row.status === 'confirmed' ? 'Confirmed' : 'Declined'}, {hhmm(row.at)}</p>
                   {told[row.id]?.sentence && <p className="text-row mt-1">Tell them: {told[row.id].sentence}</p>}
+                  {(() => {
+                    const v = videos.find(x => x.reunion_id === row.id)
+                    if (!v) return null
+                    return <p className="text-row mt-1">Video for them: {v.status === 'ready' && v.video_url
+                      ? <a className="underline font-semibold" href={v.video_url} target="_blank" rel="noreferrer">Play</a>
+                      : v.status === 'failed' ? 'did not render, read them the sentence above' : 'rendering, about 45 seconds'}</p>
+                  })()}
                   {row.status === 'confirmed' && told[row.id] && !told[row.id].sentence && <p className="text-row text-ink-muted mt-1">Do not share details yet: their last status is not "safe".</p>}
                 </div>
               )}
