@@ -8,7 +8,7 @@
 | t3-lovable-trial | - | todo | t0-vite,t2-agent | do: ZIP repo (no node_modules/dist/.env) -> Lovable Import project -> Upload code -> Publish; note what the TanStack migration broke; done: slice works on *.lovable.app |
 | t2b-spike | @abhit-7 | doing | t0-vite,t0-contracts | do: ONE live ElevenLabs agent call in the browser -> client tool record_status -> Edge Function -> Supabase -> a flat turns green on the map (realtime); done: works end to end locally by 13:15 (owner @abhit-7 + @sanjiv) |
 | t4-haven | @sanjiv | done | t0-contracts | supabase/functions/_shared/allocate.ts:1 |
-| t5-briefings | - | todo | t0-contracts | files: supabase/functions/tts, supabase/functions/veed; do: template script -> ElevenLabs TTS in warden voice + household language -> VEED Fabric 480p async poll -> Storage -> Briefing row; pre-render backups, one live render on approval; done: video plays in UI (owner @sanjiv) |
+| t5-briefings | @ntizzy | doing | t0-contracts | files: supabase/functions/tts, supabase/functions/veed; do: template script -> ElevenLabs TTS in warden voice + household language -> VEED Fabric 480p async poll -> Storage -> Briefing row; pre-render backups, one live render on approval; done: video plays in UI (owner @sanjiv) |
 | t6-console | @ntizzy | done | t1-design | src/App.tsx:1 |
 | t7-placements | @ntizzy | done | t6-console | src/lib/placements.ts:1 |
 | t8-briefing-page | @ntizzy | done | t6-console | src/pages/h/BriefingPage.tsx:1 |
