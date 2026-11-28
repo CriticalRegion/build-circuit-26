@@ -91,6 +91,10 @@ async function invoke(fn: ToolEvent['tool'], body: RecordStatusArgs | RecordNeed
   return data?.ok ? { ok: true } : { ok: false, error: data?.error ?? 'unknown error' }
 }
 
+// The language a household was last called in, so their briefing and follow-up call match it.
+const langKey = (householdId: string) => `aftershock:lang:${householdId}`
+export const calledLanguage = (householdId: string) => (sessionStorage.getItem(langKey(householdId)) as Lang | null) ?? undefined
+
 export function useRollCall() {
   const shared = useContext(Ctx)
   if (!shared) throw new Error('useRollCall must be used inside <RollCallProvider>')
@@ -157,6 +161,7 @@ export function useRollCall() {
   }, [shared, startSession])
 
   const start = useCallback((resident: Resident) => {
+    sessionStorage.setItem(langKey(resident.householdId), resident.language)
     begin(resident, resident.language, firstMessage(resident.language, resident.name.split(' ')[0], WARDEN_NAME), null, {})
   }, [begin])
 
@@ -168,7 +173,8 @@ export function useRollCall() {
     if (room.id !== placement.roomId) throw new Error('room does not match the placement')
     const destination = (providersJson as { id: string; name: string }[]).find((p) => p.id === room.providerId)?.name
     if (!destination) throw new Error(`no provider for room ${room.id}`)
-    begin(resident, household.language, ackFirstMessage(household.language, resident.name.split(' ')[0], WARDEN_NAME), placement.id, {
+    const language = calledLanguage(household.id) ?? household.language
+    begin(resident, language, ackFirstMessage(language, resident.name.split(' ')[0], WARDEN_NAME), placement.id, {
       call_mode: 'ack',
       placement_id: placement.id,
       destination,

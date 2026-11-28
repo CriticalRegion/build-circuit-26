@@ -1,3 +1,4 @@
+import { calledLanguage } from '@/lib/agent/RollCall'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Household, Provider, Resident, Room } from '@contracts/types'
 import householdsJson from '@contracts/fixtures/households.json'
@@ -189,7 +190,7 @@ function useLivePlacements(quakeAt: string | null) {
 
   const approve = useCallback((hid: string) => {
     const row = rows.filter(r => r.household_id === hid && r.status === 'proposed').at(-1)
-    if (row) run('approve', { placementId: row.id, approvedBy: 'coordinator' }, `Placement approved. Briefing video queued for ${hhName(hid)}.`)
+    if (row) run('approve', { placementId: row.id, approvedBy: 'coordinator', language: calledLanguage(hid) }, `Placement approved. Briefing video queued for ${hhName(hid)}.`)
   }, [rows, run])
   const withdraw = useCallback(() => {
     const live = rows.filter(r => r.status === 'proposed' || r.status === 'approved')
