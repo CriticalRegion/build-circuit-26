@@ -1,9 +1,11 @@
+import { useEffect } from 'react'
 import { useRollCall } from '@/lib/rollcall'
 import { Register } from '@/components/Register'
 import { RosterMap } from '@/components/RosterMap'
 import { Rail } from '@/components/Rail'
 import { usePlacements } from '@/lib/placements'
 import { PlacementPanel } from '@/components/PlacementPanel'
+import { play } from '@/lib/sfx'
 import { STATE } from '@/lib/states'
 
 import { BriefingPage } from '@/pages/h/BriefingPage'
@@ -16,6 +18,7 @@ export default function App() {
 function Console() {
   const r = useRollCall()
   const p = usePlacements(r.quakeAt)
+  useEffect(() => { if (r.quakeAt && r.counts.unknown < 340) play('tick') }, [r.counts.unknown, r.quakeAt]) // throttled in sfx.ts
   return (
     <div className="h-screen grid grid-rows-[auto_auto_1fr] bg-paper text-ink">
       <header className="flex items-center justify-between px-6 py-3 border-b border-rule">
@@ -31,7 +34,7 @@ function Console() {
         </span>
         {r.quakeAt
           ? <span className="text-body">M6.8 at {r.quakeAt}, {r.damaged.size} buildings damaged</span>
-          : <button className="bg-ink text-white rounded-[4px] px-5 py-2 text-body font-semibold" onClick={r.quake}>Quake: M6.8</button>}
+          : <button className="bg-ink text-white rounded-[4px] px-5 py-2 text-body font-semibold" onClick={() => { play('quake'); r.quake() }}>Quake: M6.8</button>}
         </div>
       </header>
       <Register status={r.status} counts={r.counts} />
@@ -48,7 +51,7 @@ function Console() {
             </div>
           )}
         </div>
-        <Rail placements={<PlacementPanel plan={p.plan} approve={p.approve} />} quakeAt={r.quakeAt} queue={r.queue} feed={r.feed} act={r.act} />
+        <Rail placements={<PlacementPanel plan={p.plan} approve={(id: string) => { play('chime'); p.approve(id) }} />} quakeAt={r.quakeAt} queue={r.queue} feed={r.feed} act={r.act} />
       </div>
     </div>
   )
