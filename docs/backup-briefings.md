@@ -20,3 +20,7 @@ If a live render fails on stage, open the household's file directly and play it 
 Names are the lead resident of each household in `contracts/fixtures`; each video reads the arrival script template for that household's room.
 
 h017 (Somali) was re-rendered at 14:08 after the 25-language redeploy: the first render (c2fe30ce) had garbled audio and is no longer listed. @abhit-7 to confirm the new one with his transcription check.
+
+## Reunion video (t12)
+- Pre-rendered backup, Polish, relative Ola hears that Ben (r010) is safe at St Leonard's Community Hall, with his own message: https://dqxuiyfmwyjhmnajjyrc.supabase.co/storage/v1/object/public/briefings/80b6525a-b0cb-4d22-8576-58e8597d7762.mp4
+- Live: confirm_reunion with decision confirm on a SAFE resident queues the render (about 45 s); the result returns briefingId. Templates: en, pl, tr, bn, so, es, ar (others fall back to English).

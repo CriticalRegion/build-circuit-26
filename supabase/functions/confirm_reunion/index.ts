@@ -3,6 +3,7 @@
 // Like approve, this has no coordinator login yet (demo only).
 import { serve } from '../_shared/haven.ts'
 import { reunionSentence } from '../_shared/match.ts'
+import { reunionScript, scriptLang } from '../_shared/script.ts'
 
 serve(async (sb, a) => {
   const reunionId = typeof a.reunionId === 'string' ? a.reunionId.trim() : ''
@@ -51,8 +52,28 @@ serve(async (sb, a) => {
   if (!data) throw new Error('reunion not found or already decided')
 
   const sentence = reunionSentence(name, status, message)
-  // t12: queue the reunion briefing video here (warden face, in data.relative_language, saying
-  // `sentence`), only when sentence is not null. Nothing is rendered yet.
+  // t12: queue the reunion video (warden face and voice, in the relative's language), only
+  // when the resident is safe. The render runs in the background like an arrival briefing.
+  let briefingId: string | null = null
+  if (sentence) {
+    const language = scriptLang(data.relative_language)
+    const hh = await sb.from('residents').select('household_id').eq('id', data.resident_id).single()
+    const ins = await sb.from('briefings').insert({
+      reunion_id: data.id, placement_id: null, household_id: hh.data!.household_id, language, status: 'queued',
+      script: reunionScript({ name: name.split(' ')[0], destination, message, language }),
+    }).select('id').single()
+    if (ins.error) console.error('reunion briefing', ins.error.message)
+    else {
+      briefingId = ins.data.id
+      const render = fetch(`${Deno.env.get('SUPABASE_URL')}/functions/v1/render_briefing`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')}` },
+        body: JSON.stringify({ briefingId }),
+      }).catch((e) => console.error('render_briefing', e))
+      // deno-lint-ignore no-explicit-any
+      ;(globalThis as any).EdgeRuntime?.waitUntil(render)
+    }
+  }
 
   return {
     ok: true,
@@ -60,6 +81,6 @@ serve(async (sb, a) => {
       id: data.id, residentId: data.resident_id, relativeName: data.relative_name,
       relativeLanguage: data.relative_language, candidates: data.candidates, status: data.status, at: data.at,
     },
-    status, destination, message, sentence,
+    status, destination, message, sentence, briefingId,
   }
 })

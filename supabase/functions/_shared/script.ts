@@ -399,3 +399,21 @@ export function arrivalScript(o: { name: string; destination: string; transport:
   const how = t.how[(o.transport as Transport)] ?? t.how.none
   return [t.intro(o.name, o.destination), how, t.arrive(t.checkin[o.checkin] ?? o.checkin), t.close].join(' ')
 }
+
+// t12: what the warden tells a relative once a reunion is confirmed. Fixed sentences per
+// language; the resident's own message is passed through as they said it. Languages without
+// a template here fall back to English. UNCHECKED by native speakers.
+const REUNION: Partial<Record<ScriptLang, (n: string, d: string | null, m: string | null) => string>> = {
+  en: (n, d, m) => `This is an automated message on behalf of the building warden. ${n} is safe${d ? ` at ${d}` : ''}.${m ? ` They asked me to tell you: ${m}` : ''}`,
+  pl: (n, d, m) => `To automatyczna wiadomość w imieniu opiekuna budynku. ${n} jest w bezpiecznym miejscu${d ? `: ${d}` : ''}.${m ? ` Prosi, aby przekazać: ${m}` : ''}`,
+  tr: (n, d, m) => `Bu, bina görevlisi adına gönderilen otomatik bir mesajdır. ${n} güvende${d ? `, şu anda burada: ${d}` : ''}.${m ? ` Size şunu iletmemi istedi: ${m}` : ''}`,
+  bn: (n, d, m) => `এটি ভবনের ওয়ার্ডেনের পক্ষ থেকে একটি স্বয়ংক্রিয় বার্তা। ${n} নিরাপদে আছেন${d ? `, এখন আছেন: ${d}` : ''}।${m ? ` তিনি আপনাকে জানাতে বলেছেন: ${m}` : ''}`,
+  so: (n, d, m) => `Kani waa fariin toos ah oo laga soo diray magaca ilaaliyaha dhismaha. ${n} waa nabad${d ? `, hadda wuxuu joogaa: ${d}` : ''}.${m ? ` Wuxuu iga codsaday inaan kuu sheego: ${m}` : ''}`,
+  es: (n, d, m) => `Este es un mensaje automático en nombre del responsable del edificio. ${n} está a salvo${d ? ` en ${d}` : ''}.${m ? ` Me pidió que le dijera: ${m}` : ''}`,
+  ar: (n, d, m) => `هذه رسالة آلية نيابة عن مشرف المبنى. ${n} بأمان${d ? ` في ${d}` : ''}.${m ? ` طلب مني أن أخبركم: ${m}` : ''}`,
+}
+
+export function reunionScript(o: { name: string; destination: string | null; message: string | null; language?: string }) {
+  const t = REUNION[scriptLang(o.language)] ?? REUNION.en!
+  return t(o.name, o.destination, o.message?.trim() || null)
+}
