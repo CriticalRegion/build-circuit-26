@@ -6,10 +6,10 @@ const judge = 'r007' // FAKE: judge's resident from scenario.json, outlined in I
 
 export function Register({ status, counts }: { status: Record<string, Shown>; counts: Record<StatusState, number> }) {
   return (
-    <div className="grid grid-cols-[240px_1fr] border-b border-rule bg-white">
+    <div className="grid grid-cols-[240px_1fr] border-b border-rule bg-surface">
       <div className="px-6 py-4 border-r border-rule flex flex-col justify-center">
         <div className="text-row text-ink-muted">Unaccounted</div>
-        <div className="font-mono text-counter leading-none font-bold tabular-nums mt-1" aria-live="polite">{counts.unknown}</div>
+        <div className="font-mono text-[6rem] leading-none font-bold tabular-nums mt-1" aria-live="polite">{counts.unknown}</div>
         <div className="text-meta text-ink-muted mt-2 tabular-nums">of {residents.length} residents</div>
       </div>
       <div className="px-6 py-4 min-w-0">

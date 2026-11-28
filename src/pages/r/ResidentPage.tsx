@@ -84,13 +84,13 @@ export function ResidentPage({ residentId }: { residentId: string }) {
 
   return (
     <main lang={lang} dir={rtl ? 'rtl' : 'ltr'} className="min-h-screen bg-paper text-ink wrap-break-word">
-      <header className="border-b border-rule bg-white">
+      <header className="border-b border-rule bg-surface">
         <div className="max-w-md mx-auto min-h-16 flex flex-wrap items-center justify-between gap-2 px-4 py-2">
           <span className="text-rail font-semibold" dir="ltr">Aftershock</span>
           <label className="flex items-center gap-2 text-meta text-ink-muted">
             {t.language}
             <select value={lang} onChange={e => setLang(e.target.value as Lang)}
-              className="h-11 max-w-48 rounded-[4px] border border-ink bg-white px-2 text-row text-ink">
+              className="h-11 max-w-48 rounded-[4px] border border-ink bg-surface px-2 text-row text-ink">
               {(Object.keys(LANG_NAME) as Lang[]).map(l => <option key={l} value={l} lang={l}>{NATIVE_NAME[l]}</option>)}
             </select>
           </label>
@@ -140,7 +140,7 @@ function CheckIn({ resident, lang, t }: { resident: Resident; lang: Lang; t: Cop
 
   return (
     <>
-      {approved && <div className="mb-6 border border-ink rounded-[6px] bg-white p-4" role="status">
+      {approved && <div className="mb-6 border border-ink rounded-[6px] bg-surface p-4" role="status">
         <p className="text-body font-semibold">{t.placeReady}</p>
         <a href={`/h/${resident.householdId}`} className={`${BIG} btn-primary mt-3 w-full`}>{t.seePlace}</a>
       </div>}
@@ -159,7 +159,7 @@ function CheckIn({ resident, lang, t }: { resident: Resident; lang: Lang; t: Cop
         })}
       </div>
 
-      {status?.state === 'trapped' && status.phase !== 'saved' && <div className="mt-4 border border-rule rounded-[6px] bg-white p-4">
+      {status?.state === 'trapped' && status.phase !== 'saved' && <div className="mt-4 border border-rule rounded-[6px] bg-surface p-4">
         <p id="how-many" className="text-body font-semibold">{t.howMany}</p>
         <div className="mt-3 flex items-center justify-center gap-6" role="group" aria-labelledby="how-many">
           <button className={`${BIG} btn-outline w-16 text-title!`} aria-label={t.fewer} disabled={busy || count <= 1} onClick={() => { setCount(count - 1); setStatus({ state: 'trapped', count: count - 1, phase: 'counting' }) }}>−</button>
@@ -234,7 +234,7 @@ function TalkToWarden({ resident, lang, t }: { resident: Resident; lang: Lang; t
       {live && (
         <form className="flex gap-2 mt-3" onSubmit={e => { e.preventDefault(); if (typed.trim()) { sendUserMessage(typed.trim()); setTyped('') } }}>
           <input value={typed} onChange={e => setTyped(e.target.value)} aria-label={t.typeAnswer} placeholder={t.typeAnswer}
-            className="flex-1 min-w-0 h-14 border border-ink rounded-[4px] bg-white px-3 text-row" />
+            className="flex-1 min-w-0 h-14 border border-ink rounded-[4px] bg-surface px-3 text-row" />
           <button type="submit" className={`${BIG} btn-outline`}>{t.send}</button>
         </form>
       )}

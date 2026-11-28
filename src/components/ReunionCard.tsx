@@ -60,10 +60,10 @@ export function ReunionCard() {
       )}
       <form onSubmit={search} className="mt-3 grid gap-2">
         <input value={who} onChange={e => setWho(e.target.value)} aria-label="Person they are looking for" placeholder="Person they are looking for"
-          className="h-11 border border-ink rounded-[4px] bg-white px-3 text-row" />
+          className="h-11 border border-ink rounded-[4px] bg-surface px-3 text-row" />
         <div className="flex gap-2">
           <input value={relName} onChange={e => setRelName(e.target.value)} aria-label="Relative's name (optional)" placeholder="Relative's name (optional)"
-            className="flex-1 min-w-0 h-11 border border-ink rounded-[4px] bg-white px-3 text-row" />
+            className="flex-1 min-w-0 h-11 border border-ink rounded-[4px] bg-surface px-3 text-row" />
           <button type="submit" className="btn btn-outline" disabled={searching || !who.trim()}>{searching ? 'Searching' : 'Search'}</button>
         </div>
       </form>

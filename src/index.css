@@ -14,6 +14,7 @@
     /* Aftershock status colours (DESIGN.md): use as bg-safe, text-trapped, etc. */
     --color-paper: var(--paper);
     --color-ink: var(--ink);
+    --color-surface: var(--surface);
     --color-ink-muted: var(--ink-muted);
     --color-wash: var(--wash);
     --color-rule: var(--rule);
@@ -73,6 +74,7 @@
 :root {
     /* Aftershock palette, locked in .hackathon/DESIGN.md. Light only. */
     --paper: #F2F4F3;
+    --surface: #FFFFFF;
     --ink: #14212E;
     --ink-muted: #4A5866;
     --wash: #E4E8EA;
@@ -180,11 +182,11 @@
 }
 @utility btn-primary {
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
   &:hover:not(:disabled) { background: #22364a; }
 }
 @utility btn-outline {
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   &:hover:not(:disabled) { background: var(--wash); }
 }
@@ -196,7 +198,7 @@
   padding-inline: 0.5rem;
   border: 1px solid var(--rule);
   border-radius: 4px;
-  background: #fff;
+  background: var(--surface);
   font-size: var(--text-meta);
   font-weight: 400;
   color: var(--ink-muted);
@@ -230,11 +232,27 @@
 .bldg-chip-in {
   position: absolute; transform: translate(-50%, -50%); min-width: 24px; height: 24px; padding: 0 6px;
   display: inline-flex; align-items: center; justify-content: center;
-  background: var(--ink); color: #fff; border-radius: 12px; border: 2px solid #fff;
+  background: var(--ink); color: var(--paper); border-radius: 12px; border: 2px solid var(--surface);
   font: 600 0.875rem/1 var(--font-sans); font-variant-numeric: tabular-nums;
 }
 .bldg-chip-in.done { background: var(--safe); }
 
 /* Keyboard focus: a clear ink ring on everything, in the design's own colour. */
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-.btn-primary:focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 2px #fff; }
+.btn-primary:focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 2px var(--surface); }
+
+/* Operations console: dark and calm, for the projector room. Scoped to the console (.ops-dark) so the
+   phone pages (/r, /h, /audit) keep the light tokens, which read better on a phone in daylight.
+   DESIGN.md revision: dark theme for the console only; status colours re-picked for >= 6:1 on this ground. */
+.ops-dark {
+  --paper: #0D141C; --surface: #131D27; --wash: #1B2733; --rule: #2B3A49;
+  --ink: #E9EFF4; --ink-muted: #A3B2C1;
+  --safe: #4CC38A; --injured: #F2A33A; --trapped: #FF6B6B; --trapped-tint: #2E1A1F; --unknown: #5C6B7A;
+  background: var(--paper); color: var(--ink); color-scheme: dark;
+}
+.ops-dark .leaflet-tile-pane { filter: invert(1) grayscale(1) brightness(0.7) contrast(1.15); }
+.ops-dark .leaflet-container { background: var(--paper); }
+.ops-dark .leaflet-bar a, .ops-dark .leaflet-bar a:hover { background: var(--surface); color: var(--ink); border-color: var(--rule); }
+.ops-dark .leaflet-control-attribution { background: rgb(13 20 28 / 0.8); color: var(--ink-muted); }
+.ops-dark .leaflet-control-attribution a { color: var(--ink-muted); }
+.ops-dark .leaflet-tooltip { background: var(--surface); color: var(--ink); border-color: var(--rule); box-shadow: none; }

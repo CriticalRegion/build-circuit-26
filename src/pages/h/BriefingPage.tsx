@@ -61,15 +61,15 @@ export function BriefingPage({ householdId }: { householdId: string }) {
 
   return (
     <main lang={lang} dir={RTL.includes(lang) ? 'rtl' : 'ltr'} className="min-h-screen bg-paper text-ink wrap-break-word">
-      <header className="border-b border-rule bg-white"><div className="max-w-5xl mx-auto min-h-14 py-2 flex flex-wrap items-center justify-between gap-2 px-6">
+      <header className="border-b border-rule bg-surface"><div className="max-w-5xl mx-auto min-h-14 py-2 flex flex-wrap items-center justify-between gap-2 px-6">
           <span className="text-row font-semibold" dir="ltr">Aftershock, Hackney Council</span>
           <label className="flex items-center gap-2 text-meta text-ink-muted">{t.language}
-            <select value={lang} onChange={e => setPicked(e.target.value as Lang)} className="h-11 max-w-44 rounded-[4px] border border-ink bg-white px-2 text-row text-ink">
+            <select value={lang} onChange={e => setPicked(e.target.value as Lang)} className="h-11 max-w-44 rounded-[4px] border border-ink bg-surface px-2 text-row text-ink">
               {(Object.keys(LANG_NAME) as Lang[]).map(l => <option key={l} value={l} lang={l}>{NATIVE_NAME[l]}</option>)}
             </select>
           </label>
         </div></header>
-      {changed && <div className="bg-ink text-white" role="alert"><p className="max-w-5xl mx-auto px-6 py-4 text-body font-semibold">
+      {changed && <div className="bg-ink text-paper" role="alert"><p className="max-w-5xl mx-auto px-6 py-4 text-body font-semibold">
         {fill(t.changed, { old: '\u0000' }).split('\u0000')[0]}<s className="font-normal">{roomLabel(roomById(first))}</s>{fill(t.changed, { old: '\u0000' }).split('\u0000')[1]}</p></div>}
       <div className="max-w-5xl mx-auto px-6 py-8 md:py-12 grid gap-8 md:gap-12 md:grid-cols-[1fr_320px]">
         {!live ? (

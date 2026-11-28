@@ -19,8 +19,8 @@ function summary(id: string, status: Record<string, Shown>) {
   const rs = byBuilding.get(id) ?? []
   const c = { safe: 0, injured: 0, trapped: 0, unreachable: 0, unknown: 0 }
   rs.forEach(r => { c[status[r.id] ?? 'unknown']++ })
-  const fill = c.trapped ? '#B3141B' : c.injured ? '#A35200' : c.unknown ? '#9AA3AB' : '#17703F'
-  return { fill, unaccounted: c.unknown, opacity: c.unknown && !c.trapped && !c.injured ? 0.1 : 0.2 }
+  const fill = c.trapped ? '#FF6B6B' : c.injured ? '#F2A33A' : c.unknown ? '#5C6B7A' : '#4CC38A'
+  return { fill, unaccounted: c.unknown, opacity: c.unknown && !c.trapped && !c.injured ? 0.12 : 0.28 }
 }
 
 // Count chip at the building's north-west corner: unaccounted residents, or a tick when everyone is accounted for.
@@ -55,7 +55,7 @@ export function RosterMap({ status, damaged }: { status: Record<string, Shown>; 
         return (
           <Polygon key={b.id + (hit ? 'd' : '')} positions={b.polygon}
             className={hit ? 'as-quake-flash' : ''}
-            pathOptions={{ color: hit ? '#B3141B' : '#4A5866', weight: hit ? 2 : 1, dashArray: hit ? '4 3' : undefined, fillColor: sm.fill, fillOpacity: sm.opacity }}>
+            pathOptions={{ color: hit ? '#FF6B6B' : '#A3B2C1', weight: hit ? 2 : 1, dashArray: hit ? '4 3' : undefined, fillColor: sm.fill, fillOpacity: sm.opacity }}>
             <Tooltip sticky>{b.name}{hit ? ', damaged' : ''}: {sm.unaccounted} unaccounted</Tooltip>
           </Polygon>
         )
@@ -72,7 +72,7 @@ export function RosterMap({ status, damaged }: { status: Record<string, Shown>; 
         return (
           <CircleMarker key={r.id} center={[a1 + (a2 - a1) * (0.1 + 0.8 * f), o1 + (o2 - o1) * (0.1 + 0.8 * g)]}
             radius={s === 'trapped' ? 7 : 4}
-            pathOptions={{ color: s === 'trapped' ? '#fff' : STATE[s].hex, weight: s === 'trapped' ? 2 : 1, fillColor: STATE[s].hex, fillOpacity: 1 }}>
+            pathOptions={{ color: s === 'trapped' ? '#0D141C' : STATE[s].hex, weight: s === 'trapped' ? 2 : 1, fillColor: STATE[s].hex, fillOpacity: 1 }}>
             <Tooltip>{r.flat}, {b.name}: {STATE[s].word}</Tooltip>
           </CircleMarker>
         )

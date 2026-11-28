@@ -50,7 +50,7 @@ export function LiveCallCard() {
       <Heading title="Live call"><span className="tag">Live</span></Heading>
       {call.status === 'disconnected' && <p className="text-row text-ink-muted mt-3">Call {judge.name}, {judge.flat}, in {LANG[lang]} in {WARDEN_NAME}'s voice. This call says it is automated.</p>}
       {call.status === 'disconnected' && <label className="flex items-center gap-3 mt-3 text-row">Call language
-        <select value={lang} onChange={e => setLang(e.target.value as Lang)} className="border border-ink rounded-[4px] bg-white px-3 py-2">{LANGS.map(l => <option key={l} value={l}>{LANG[l]}</option>)}</select>
+        <select value={lang} onChange={e => setLang(e.target.value as Lang)} className="border border-ink rounded-[4px] bg-surface px-3 py-2">{LANGS.map(l => <option key={l} value={l}>{LANG[l]}</option>)}</select>
       </label>}
       {call.status === 'connecting' && <p className="text-row mt-3">Connecting the call</p>}
       {live && <p className="text-row mt-3">Live call with {judge.name}. Speaking {LANG[lang]} in {WARDEN_NAME}'s voice. This call says it is automated.</p>}
@@ -61,7 +61,7 @@ export function LiveCallCard() {
       {live && (
         <form className="flex gap-2 mt-3" onSubmit={e => { e.preventDefault(); if (typed.trim()) { sendUserMessage(typed.trim()); setTyped('') } }}>
           <input value={typed} onChange={e => setTyped(e.target.value)} placeholder="Or type your answer here" aria-label="Type your answer instead of speaking"
-            className="flex-1 min-w-0 border border-ink rounded-[4px] bg-white px-3 py-2 text-row" />
+            className="flex-1 min-w-0 border border-ink rounded-[4px] bg-surface px-3 py-2 text-row" />
           <button type="submit" className="btn btn-outline">Send</button>
         </form>
       )}

@@ -28,7 +28,7 @@ export function CallCue({ cue, who, labels }: { cue: Cue | null; who: string; la
   const mine = cue === 'listening'
   return (
     <div role="status" aria-live="polite"
-      className={`mt-3 flex items-center gap-3 rounded-[6px] border-2 px-4 py-3 text-body font-semibold transition-colors duration-150 ${mine ? 'border-ink bg-white text-ink' : 'border-rule bg-wash text-ink-muted'}`}>
+      className={`mt-3 flex items-center gap-3 rounded-[6px] border-2 px-4 py-3 text-body font-semibold transition-colors duration-150 ${mine ? 'border-ink bg-surface text-ink' : 'border-rule bg-wash text-ink-muted'}`}>
       {mine ? <Mic size={24} strokeWidth={1.75} aria-hidden /> : <Volume2 size={24} strokeWidth={1.75} aria-hidden />}
       <span dir="auto">{text}</span>
     </div>

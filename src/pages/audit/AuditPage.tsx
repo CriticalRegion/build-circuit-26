@@ -15,7 +15,7 @@ export function AuditPage() {
 
   return (
     <main className="min-h-screen bg-paper text-ink">
-      <header className="border-b border-rule bg-white">
+      <header className="border-b border-rule bg-surface">
         <div className="max-w-5xl mx-auto min-h-14 py-2 flex flex-wrap items-center justify-between gap-3 px-6">
           <span className="text-row font-semibold">Aftershock, aid audit</span>
           <span className="text-meta text-ink-muted border border-rule rounded-[2px] px-1">Preview: arrivals are simulated</span>

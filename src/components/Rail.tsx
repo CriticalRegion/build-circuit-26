@@ -13,7 +13,7 @@ export function Rail({ quakeAt, queue, feed, act, placements }: {
 }) {
   const open = queue.filter(q => !q.dismissed)
   return (
-    <aside className="bg-white border-l border-rule overflow-y-auto">
+    <aside className="bg-surface border-l border-rule overflow-y-auto">
       <LiveCallCard />
       <section className="p-6 border-b border-rule">
         <Heading title="Needs you" count={open.filter(q => !q.sent).length} />

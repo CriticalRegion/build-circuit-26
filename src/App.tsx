@@ -25,7 +25,7 @@ function Console() {
   const p = usePlacements(r.quakeAt)
   useEffect(() => { if (r.quakeAt && r.counts.unknown < 340) play('tick') }, [r.counts.unknown, r.quakeAt]) // throttled in sfx.ts
   return (
-    <div className="h-screen grid grid-rows-[auto_auto_1fr] bg-paper text-ink">
+    <div className="ops-dark h-screen grid grid-rows-[auto_auto_1fr] bg-paper text-ink">
       <header className="h-16 flex items-center justify-between gap-6 px-6 border-b border-rule">
         <div className="flex items-baseline gap-4 min-w-0">
           <span className="text-rail font-semibold">Aftershock</span>
@@ -47,7 +47,7 @@ function Console() {
         <div className="relative min-h-0">
           <RosterMap status={r.status} damaged={r.damaged} />
           <div className="absolute bottom-4 left-4 z-[500] flex items-center gap-2">
-            <div className="h-11 flex items-center gap-4 bg-white border border-rule rounded-[6px] px-4 text-meta">
+            <div className="h-11 flex items-center gap-4 bg-surface border border-rule rounded-[6px] px-4 text-meta">
               {(['safe', 'injured', 'trapped', 'unreachable', 'unknown'] as const).map(k => <span key={k} className="flex items-center gap-1"><span style={{ color: STATE[k].hex }} aria-hidden>{STATE[k].shape}</span>{STATE[k].word}</span>)}
             </div>
             {p.plan.version > 0 && <>

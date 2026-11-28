@@ -39,7 +39,7 @@ export function PlacementPanel({ plan, approve }: { plan: Plan; approve: (hid: s
   const stepIx = live ? STEPS.findIndex(s => s[0] === live.step) : -1
   return (
     <section className="p-6 border-b border-rule">
-      {plan.notice && <p className="text-row font-semibold bg-ink text-white rounded-[6px] px-4 py-3 mb-6" role="status">{plan.notice}</p>}
+      {plan.notice && <p className="text-row font-semibold bg-ink text-paper rounded-[6px] px-4 py-3 mb-6" role="status">{plan.notice}</p>}
       <Heading title="Displaced households" count={ids.length} />
       <ul className="mt-3 max-h-48 overflow-y-auto -mx-3">
         {ids.map(id => {
