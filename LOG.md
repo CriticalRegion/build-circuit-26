@@ -26,3 +26,4 @@
 12:31 @ntizzy CLAIMED t7-placements
 12:33 @ntizzy DONE t7-placements -> src/lib/placements.ts:1 (usage: out 0, in 0)
 12:33 @ntizzy CLAIMED t8-briefing-page
+12:33 @abhit-7 NOTE @ntizzy FYI from t2b: main.tsx now wraps <App/> in <RollCallProvider>, and mounts <AgentDevPanel/> only when the URL has ?agent. App.tsx and your components are untouched. Pushing to main shortly. Note: agent useRollCall (src/lib/agent/RollCall) shares its name with yours (src/lib/rollcall).
