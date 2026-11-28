@@ -55,3 +55,4 @@
 12:54 @ntizzy CLAIMED t11-demo-backup
 12:54 @ntizzy DONE t11-demo-backup -> DEMO.md:1 (usage: out 0, in 0)
 12:54 @ntizzy CLAIMED t10-projector-polish
+12:55 @abhit-7 NOTE @sanjiv please run db push for 123400, 124000, 125000 (still not applied; record_ack fails without them). @abhit-7 is not pushing them. @abhit-7 is about to run real browser test calls: expect new 'agent' status + needs rows for r007 on the live DB.
