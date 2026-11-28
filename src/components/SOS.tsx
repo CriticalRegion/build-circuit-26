@@ -10,7 +10,7 @@ export function SOS({ lang = 'en', variant = 'fab' }: { lang?: string; variant?:
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label="SOS: emergency help"
-        className={`${variant === 'nav' ? '-mt-8 h-16 w-16' : 'fixed z-[2000] end-4 bottom-[max(1rem,env(safe-area-inset-bottom))] h-14 min-w-14 px-5'} rounded-full bg-[#C62828] text-white font-bold text-body shadow-lg ring-4 ring-white hover:bg-[#A51F1F] focus-visible:outline-2 focus-visible:outline-offset-2`}>
+        className={`${variant === 'nav' ? '-mt-8 h-16 w-16' : 'fixed z-[2000] end-4 bottom-[max(1rem,env(safe-area-inset-bottom))] h-11 min-w-11 px-4'} rounded-full bg-[#C62828] text-white font-bold text-row shadow-lg ring-2 ring-white hover:bg-[#A51F1F] focus-visible:outline-2 focus-visible:outline-offset-2`}>
         SOS
       </button>
       {open && (

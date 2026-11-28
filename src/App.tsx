@@ -54,12 +54,9 @@ function Console() {
       <div className="grid grid-cols-[1fr_440px] min-h-0">
         <div className="relative min-h-0">
           <RosterMap status={r.status} damaged={r.damaged} />
-          <div className="absolute bottom-4 left-4 z-[500] flex items-center gap-2">
-            <div className="h-11 flex items-center gap-4 bg-surface border border-rule rounded-[6px] px-4 text-meta">
-              {(['safe', 'injured', 'trapped', 'unreachable', 'unknown'] as const).map(k => <span key={k} className="flex items-center gap-1"><span style={{ color: STATE[k].hex }} aria-hidden>{STATE[k].shape}</span>{STATE[k].word}</span>)}
-            </div>
+          <div className="absolute bottom-4 left-4 z-[500] flex items-center gap-3">
             {p.plan.version > 0 && <>
-              <button className="btn btn-outline" onClick={p.withdraw}>Provider withdraws room</button>
+              <button className="btn btn-outline h-9 text-meta px-3" onClick={p.withdraw}>Provider withdraws room</button>
               <span className="tag">Demo</span>
             </>}
           </div>

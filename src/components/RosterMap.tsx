@@ -81,7 +81,7 @@ export function RosterMap({ status, damaged }: { status: Record<string, Shown>; 
           </Polygon>
         )
       })}
-      {buildings.map(b => (
+      {buildings.filter(b => summary(b.id, status).unaccounted > 0).map(b => (
         <Marker key={`chip-${b.id}`} position={b.polygon[1] ?? b.polygon[0]} icon={chip(summary(b.id, status).unaccounted)} interactive={false} keyboard={false} />
       ))}
       {flats.map((r, i) => {

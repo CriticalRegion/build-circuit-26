@@ -34,17 +34,17 @@ export function Rail({ quakeAt, queue, feed, act, placements, toApprove }: {
   return (
     <aside className="bg-surface border-l border-rule min-h-0 grid grid-rows-[auto_auto_auto_1fr]">
       <LiveCallCard />
-      <p className="px-6 py-3 border-b border-rule text-row"><span className="font-semibold">Next: </span>{next}</p>
-      <nav className="flex border-b border-rule" role="tablist">
+      <p className="px-6 py-4 border-b border-rule text-row text-ink-muted"><span className="font-semibold text-ink">Next: </span>{next}</p>
+      <nav className="flex gap-1 px-4 border-b border-rule" role="tablist">
         {TABS.map(t => (
           <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
-            className={`flex-1 h-11 text-row border-b-2 -mb-px ${tab === t.id ? 'border-ink font-semibold' : 'border-transparent text-ink-muted hover:text-ink'}`}>
+            className={`flex-1 h-12 px-2 whitespace-nowrap text-row border-b-2 -mb-px ${tab === t.id ? 'border-ink font-semibold text-ink' : 'border-transparent text-ink-muted hover:text-ink'}`}>
             {t.label}{count[t.id] ? <span className="ml-1 tabular-nums">({count[t.id]})</span> : null}
           </button>
         ))}
-        <a href="/audit" className="flex-1 h-11 grid place-items-center text-row text-ink-muted hover:text-ink border-b-2 border-transparent -mb-px">Audit</a>
+        <a href="/audit" className="flex-1 h-12 px-2 grid place-items-center text-row text-ink-muted hover:text-ink border-b-2 border-transparent -mb-px">Audit</a>
       </nav>
-      <div className="min-h-0 overflow-y-auto">
+      <div className="min-h-0 overflow-y-auto pb-24">
       {tab === 'overview' && <section className="p-6">
         <Heading title="Needs you" count={open.filter(q => !q.sent).length} />
         {open.length === 0 && (
@@ -52,14 +52,14 @@ export function Rail({ quakeAt, queue, feed, act, placements, toApprove }: {
             {quakeAt ? 'Nothing needs you. 0 people waiting for a decision.' : 'Nothing needs you yet. Start the roll call with Quake: M6.8.'}
           </p>
         )}
-        {open.length > 0 && <ul className="mt-3 flex flex-col gap-2">
+        {open.length > 0 && <ul className="mt-4 flex flex-col gap-3">
           {open.map(q => (
             <li key={q.id} className={`rounded-[6px] p-4 ${q.sent ? 'border border-rule' : 'bg-trapped-tint'}`}>
               <div className="text-row font-semibold text-trapped"><span aria-hidden>{STATE.trapped.shape}</span> Trapped: {q.people} {q.people === 1 ? 'person' : 'people'}</div>
-              <div className="text-row mt-1">{place(q.residentId)}</div>
-              <div className="text-meta text-ink-muted tabular-nums">Simulated call, {q.at}</div>
+              <div className="text-row mt-2">{place(q.residentId)}</div>
+              <div className="text-meta text-ink-muted tabular-nums mt-0.5">Simulated call, {q.at}</div>
               {q.sent ? <div className="text-row font-semibold mt-3">Rescue team sent {q.at}, approved by you</div> : (
-                <div className="flex items-center gap-4 mt-3">
+                <div className="flex items-center gap-4 mt-4">
                   <button className="btn btn-primary" onClick={() => act(q.id, { sent: true })}>Send rescue team</button>
                   <button className="text-row underline underline-offset-4" onClick={() => act(q.id, { dismissed: true })}>Not now</button>
                 </div>
