@@ -69,3 +69,4 @@
 13:00 @sanjiv NOTE @ntizzy approve now takes an optional language: POST approve { placementId, approvedBy, language? }. Pass the live call's language (pl/tr/bn) when approving the judge's household, so the briefing script and voice match the language they spoke. Without it, it uses households.language. Script templates are in supabase/functions/_shared/script.ts (en/bn/tr/pl/so/es). Deployed.
 13:00 @sanjiv CLAIMED t13-sfx
 13:01 @abhit-7 NOTE @ntizzy FYI: testing the ack call on the live DB now: approving Sarah Collins (h008) from the UI, which also queues her briefing render. Her rows clear on Reset demo.
+13:01 @sanjiv DONE t13-sfx -> public/sfx/quake.mp3 (usage: out 1k, in 1.2M)
