@@ -1,0 +1,18 @@
+# Demo run of show (2 minutes) and fallbacks
+
+Setup: open the console on the projector at 1280x720, the household page on a phone (`/h/h003`). Press **Reset demo** first. Mic permission granted. Tab with `?lang=pl` ready if the judge speaks Polish (or tr, bn).
+
+1. **Quake** (0:00). Press `Quake: M6.8`. Say: "340 residents, all unaccounted for." Damaged buildings flash and hatch red.
+2. **Roll call** (0:15). Squares turn green, amber, red. Point at the `Simulated` tags: "most of these calls are replays, labelled as such." Trapped households appear in Needs you; press `Send rescue team` on one.
+3. **Live call** (0:40). Pick the judge's language, press `Start live call`. The judge answers. Their square (outlined) turns and "Need logged: ..." appears.
+4. **Placement** (1:05). Displaced households appear. Open the judge's household: read Must have and Why not the others. `Approve placement`. Briefing renders. Open the phone page.
+5. **Withdrawal** (1:30). Press `Provider withdraws room`. Plan version goes up, the household gets a new room, the page shows "Your place has changed". Press `Call to confirm they can get there`; the judge says where they are going.
+6. Close (1:50): "Next, we audit whether the aid arrived."
+
+## If something fails
+| Fails | Do this |
+|---|---|
+| Live call does not connect | Say so, skip beat 3. The simulated roll call still fills the map. Do not claim a live call. |
+| Briefing video does not render | The page still shows the written instructions beside the video. Say "the render failed; the text briefing is already sent." |
+| Supabase unreachable | Remove the Supabase vars from `.env.local`, restart `npm run dev`: the offline mode runs the whole path from fixtures. |
+| Page stuck mid-demo | Press `Reset demo` and start over from beat 1. |

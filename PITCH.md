@@ -1,0 +1,36 @@
+# Aftershock: pitch
+
+## Tagline (10 words)
+After the quake, every resident counted, every family safely housed.
+
+## 60-second pitch
+When a quake hits a block, the coordinator has two problems at once: who is still unaccounted for, and where the families who cannot go home will sleep tonight. Today that is phone calls, spreadsheets and a language barrier.
+
+Aftershock does both. A voice agent calls residents in their own language, in the voice of their building warden, and asks three things: are you safe, who is with you, is anyone trapped. Each answer turns a square on a live register of every resident, and anyone trapped goes to a coordinator queue for a human decision.
+
+Then the families who cannot stay. An allocation engine matches all of them to rooms together, so the one step-free room is not given to a household that has other options. It shows why a room fits and why the others did not. The coordinator approves, the room is locked so two households cannot take it, and the family gets a personal video from their warden with the address and how they get there.
+
+Watch this: a room is withdrawn. The affected household is flagged, re-planned into another room that still meets their needs, and told again. The old instruction stops being valid.
+
+Why now: voice agents now speak the languages of a block, and lip-synced video renders in about a minute.
+
+## Devpost description (under 250 words)
+**Aftershock** gets every resident of a quake-hit block accounted for, and every displaced family into a bed that fits them.
+
+**Roll call.** An ElevenLabs voice agent calls each resident in their own language in their building warden's voice. It records whether they are safe, injured or trapped, who is with them, and what they need. Each answer lands on a live register of all 340 residents and a map. Anyone trapped goes to a coordinator queue; a person approves any rescue dispatch.
+
+**Placement.** For displaced households, an allocation engine places everyone together: hard needs first (capacity, step-free access, pets, transport), scarce rooms protected, then nearest. Every proposal lists what it must have, what it prefers and why the alternatives lost. Approval books the room with an atomic hold, so two households cannot take the last one.
+
+**Re-plan.** When a provider withdraws a room, only the affected households are re-planned. Their old placement is invalidated, and the household's link opens the latest plan with its version and update time.
+
+**Briefing.** After approval, the family gets a page with the address, check-in steps and transport as readable text beside a lip-synced video of their warden, rendered by VEED Fabric from ElevenLabs speech. An acknowledgement call asks whether they understood and can get there.
+
+**Built with** ElevenLabs Agents and text-to-speech, VEED Fabric, Supabase (Postgres, realtime, Edge Functions), React, Vite, Leaflet.
+
+**Simulated for the demo:** the quake trigger, the 340 residents, three providers and their rooms, most background calls (labelled as simulated), and the provider withdrawal button. External booking and transport are not integrated.
+
+## Before you present, confirm these are true
+- [ ] Live call works (needs agent id, `record_status` deployed). If not, do not say "live call".
+- [ ] A real VEED render finished (needs `render_briefing` deployed plus both API keys as Supabase secrets). If not, say "pre-rendered".
+- [ ] The warden's voice is a consented clone (`WARDEN_VOICE_ID`). If it is the stock voice, drop "in the voice of their warden".
+- [ ] Live URL opens on a phone.

@@ -25,3 +25,9 @@ npx supabase db push
 psql "<connection string>" -f supabase/seed.sql
 ```
 Server-side keys (`ELEVENLABS_API_KEY`, `VEED_API_KEY`) go in Supabase secrets, never in git.
+
+## Pitch and demo
+`PITCH.md` has the tagline, 60-second pitch and Devpost text. `DEMO.md` has the 2-minute run of show and what to do when a live piece fails.
+
+## Modes
+Without `VITE_SUPABASE_*` the app runs the whole demo path offline from `contracts/fixtures`. With them it reads and writes the live Supabase project through realtime and the Edge Functions.
