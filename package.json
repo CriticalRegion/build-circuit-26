@@ -11,7 +11,8 @@
     "check": "tsc -b && oxlint",
     "smoke": "vite build",
     "test": "node --test tests/",
-    "secrets": "node -e \"const l=require('fs').readFileSync('supabase/.env','utf8').split('\\\\n').filter(x=>/^[A-Z_]+=.+/.test(x));if(!l.length){console.error('No keys filled in supabase/.env yet');process.exit(1)}console.log('Setting:',l.map(x=>x.split('=')[0]).join(', '))\" && grep -E '^[A-Z_]+=.+' supabase/.env > supabase/.env.filled.local && npx supabase secrets set --env-file supabase/.env.filled.local; rm -f supabase/.env.filled.local; npx supabase secrets list"
+    "secrets": "node -e \"const l=require('fs').readFileSync('supabase/.env','utf8').split('\\\\n').filter(x=>/^[A-Z_]+=.+/.test(x));if(!l.length){console.error('No keys filled in supabase/.env yet');process.exit(1)}console.log('Setting:',l.map(x=>x.split('=')[0]).join(', '))\" && grep -E '^[A-Z_]+=.+' supabase/.env > supabase/.env.filled.local && npx supabase secrets set --env-file supabase/.env.filled.local; rm -f supabase/.env.filled.local; npx supabase secrets list",
+    "lovable-zip": "git archive --format=zip -o aftershock-lovable.zip HEAD -- . ':!.hackathon' ':!.githooks' ':!.claude' && unzip -l aftershock-lovable.zip | tail -1"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

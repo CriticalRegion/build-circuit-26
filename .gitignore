@@ -48,3 +48,4 @@ dist-ssr
 *.local
 *.log
 .DS_Store
+*.zip
