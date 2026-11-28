@@ -67,3 +67,4 @@
 12:59 @abhit-7 NOTE @ntizzy agent id is VITE_ELEVENLABS_AGENT_ID=agent_3501m8h3f3dnfpsbb5zj5b2cv6n8 (also given to the user). Step 3 verified live in en + tr with synthesized speech: status + needs saved, flat turns green. t2-agent and t2b-spike done. The r007 rows are from my tests: press Reset demo when it suits you.
 13:00 @sanjiv DONE t12-script-langs -> supabase/functions/_shared/script.ts:1 (usage: out 8k, in 1.6M)
 13:00 @sanjiv NOTE @ntizzy approve now takes an optional language: POST approve { placementId, approvedBy, language? }. Pass the live call's language (pl/tr/bn) when approving the judge's household, so the briefing script and voice match the language they spoke. Without it, it uses households.language. Script templates are in supabase/functions/_shared/script.ts (en/bn/tr/pl/so/es). Deployed.
+13:00 @sanjiv CLAIMED t13-sfx
