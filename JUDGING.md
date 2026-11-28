@@ -14,6 +14,9 @@ Rubric: depth 30 · problem and impact 20 · originality 20 · works live 15 · 
 | 2:05 | Reunion card or `/r/r007` (only if rehearsed) | "Families can search for relatives; a human confirms before anything is shared. No smartphone call? Tap-to-report in your language." |
 | 2:15 | Stop | "Next: real phone numbers, and auditing whether aid arrived." Invite questions. |
 
+## Opening framing (say it first)
+"Aftershock is emergency relief for any crisis. Today's scenario is an earthquake. Floods, tsunamis and conflict need their own scripts, safety advice and stronger privacy: that is next, not built."
+
 ## Depth (30): what to name if asked
 1. Live voice agent writing structured data through tools; the app, not the model, supplies IDs. About 1 s reply delay (one measured test).
 2. Allocation engine: hard constraints, scarce rooms first, swaps, atomic hold, partial re-plan; a need heard on the call changes the placement.
