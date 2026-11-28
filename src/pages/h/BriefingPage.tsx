@@ -8,8 +8,30 @@ const TRANSPORT: Record<string, string> = {
   none: 'You can walk there.', provider_pickup: 'The hotel sends a car to collect you.', volunteer_lift: 'A volunteer collects you from your building.',
 }
 // shortcut: English only. DESIGN.md wants the household language too; add strings per Lang when t5 lands.
+// Latest rendered briefing for this household (live mode). Polls every 5 s until a video or
+// audio file exists; offline mode has no rows, so the placeholder stays.
+function useBriefingMedia(householdId: string) {
+  const [media, setMedia] = useState<{ video: string | null; audio: string | null } | null>(null)
+  useEffect(() => {
+    if (!supabase) return
+    const sb = supabase
+    let stop = false
+    const load = async () => {
+      const { data } = await sb.from('briefings').select('video_url, audio_url, status')
+        .eq('household_id', householdId).order('at', { ascending: false }).limit(1)
+      const b = data?.[0]
+      if (!stop) setMedia(b && (b.video_url || b.audio_url) ? { video: b.video_url, audio: b.audio_url } : null)
+    }
+    load()
+    const t = setInterval(load, 5000)
+    return () => { stop = true; clearInterval(t) }
+  }, [householdId])
+  return media
+}
+
 export function BriefingPage({ householdId }: { householdId: string }) {
   const plan = usePlanRead()
+  const media = useBriefingMedia(householdId)
   const [override, setOverride] = useState<Step | null>(null)
   const seenKey = `aftershock:seen:${householdId}`
   const found = plan.items.find(i => i.householdId === householdId && i.state === 'active' && i.step !== 'proposed')
@@ -57,12 +79,16 @@ export function BriefingPage({ householdId }: { householdId: string }) {
               <p className="text-meta text-ink-muted mt-6 max-w-prose">Plan version {plan.version}, updated {plan.updatedAt}. If this changes we will text you and this page will update.</p>
             </div>
             <figure className="max-w-[240px] md:max-w-none">
-              {/* FAKE: no real render yet; t5-briefings supplies the VEED video URL. */}
-              <div className="aspect-[9/16] bg-wash border border-rule rounded-[6px] flex flex-col items-center justify-center gap-3 p-6 text-center text-row text-ink-muted">
-                {plan.briefing[householdId]?.state === 'ready'
-                  ? <><Play size={20} strokeWidth={1.75} aria-hidden />Video ready</>
-                  : `${hhName(householdId)}'s warden is recording your message. Everything beside this is already confirmed.`}
-              </div>
+              {media?.video
+                ? <video key={media.video} src={media.video} controls playsInline preload="metadata"
+                    className="aspect-[9/16] w-full bg-wash border border-rule rounded-[6px] object-cover" />
+                : <div className="aspect-[9/16] bg-wash border border-rule rounded-[6px] flex flex-col items-center justify-center gap-3 p-6 text-center text-row text-ink-muted">
+                    {media?.audio
+                      ? <><Play size={20} strokeWidth={1.75} aria-hidden /><audio src={media.audio} controls className="w-full" /></>
+                      : plan.briefing[householdId]?.state === 'ready'
+                        ? <><Play size={20} strokeWidth={1.75} aria-hidden />Video ready</>
+                        : `${hhName(householdId)}'s warden is recording your message. Everything beside this is already confirmed.`}
+                  </div>}
               <figcaption className="text-meta text-ink-muted mt-2">Message from your building warden</figcaption>
             </figure>
           </>
