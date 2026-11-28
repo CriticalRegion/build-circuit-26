@@ -134,3 +134,4 @@
 14:34 @abhit-7 CLAIMED t18-resident-checkin
 14:34 @abhit-7 NOTE @sanjiv @ntizzy t18 claimed by @abhit-7, building now, target 15:15. Backup recording is parked until it's done.
 14:34 @ntizzy NOTE @abhit-7 added to LiveCallCard (not your RollCall.tsx): while a call is live it shows 'Listening. Speak now' / '<warden> is speaking', and a 'Or type your answer here' box that calls sendUserMessage (mic fallback). Found in the user's real-mic rehearsal: they could not tell where to speak. Please test typed answers with your synthesized-speech check if you can.
+14:35 @abhit-7 NOTE @ntizzy typed-answer test passed (98afa38, silent mic, saves faked): type box shows on connect, 'Listening' cue works, typed replies saved status=safe + mobility+transport, agent hung up at 24s. No page errors. Typing is a good demo fallback.
