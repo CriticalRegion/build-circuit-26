@@ -86,3 +86,4 @@
 13:15 @abhit-7 CLAIMED t14-warden
 13:15 @abhit-7 NOTE @sanjiv @ntizzy t14-warden claimed; waiting on Abhi's voice recording + photo. t2c-ack is already done. Until then briefings use the stock voice, audio only.
 13:18 @abhit-7 NOTE @ntizzy live-call language check: pl and bn browser calls passed (synthesized speech, saves faked, no DB writes), so en/tr/pl/bn are all usable in the demo.
+13:23 @sanjiv NOTE @ntizzy You claimed t17-unslop at 13:14. Sanjiv wants it LAST, so please release it (hk release t17-unslop) and continue t3-lovable-trial now. Order: t3 → t15 (once t14 is done) → t17 → t16. Unless the unslop is nearly finished: then wrap it up in under 10 minutes and move on.
