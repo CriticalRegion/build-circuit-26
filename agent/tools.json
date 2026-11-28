@@ -1,0 +1,48 @@
+[
+  {
+    "type": "client",
+    "name": "record_status",
+    "description": "Save whether the resident is safe, injured, trapped or unreachable. Call it as soon as you know their state, and again if it changes.",
+    "expects_response": true,
+    "response_timeout_secs": 10,
+    "parameters": {
+      "type": "object",
+      "required": ["state"],
+      "properties": {
+        "residentId": { "type": "string", "description": "The resident id. Use {{resident_id}}." },
+        "state": { "type": "string", "enum": ["safe", "injured", "trapped", "unreachable"], "description": "The resident's state right now." },
+        "withPeople": { "type": "array", "description": "Names of people with them.", "items": { "type": "string", "description": "A person's name." } },
+        "trappedCount": { "type": "number", "description": "How many people are trapped with or near them. 0 if none." },
+        "note": { "type": "string", "description": "Anything else rescuers must know, in English (injuries, gas, blocked stairs)." }
+      }
+    }
+  },
+  {
+    "type": "client",
+    "name": "record_needs",
+    "description": "Save what the resident or household needs right now. One item per need. Call it after asking about needs.",
+    "expects_response": true,
+    "response_timeout_secs": 10,
+    "parameters": {
+      "type": "object",
+      "required": ["needs"],
+      "properties": {
+        "residentId": { "type": "string", "description": "The resident id. Use {{resident_id}}." },
+        "needs": {
+          "type": "array",
+          "description": "The list of needs.",
+          "items": {
+            "type": "object",
+            "description": "One need.",
+            "required": ["kind", "detail", "urgency"],
+            "properties": {
+              "kind": { "type": "string", "enum": ["water", "food", "medicine", "shelter", "mobility", "transport", "other"], "description": "Type of need." },
+              "detail": { "type": "string", "description": "Short English phrase, e.g. 'insulin' or 'wheelchair user, 3rd floor'." },
+              "urgency": { "type": "number", "description": "3 = within the hour or life-threatening, 2 = today, 1 = can wait." }
+            }
+          }
+        }
+      }
+    }
+  }
+]
