@@ -17,11 +17,9 @@
 // misheard id can't write to the wrong flat. Without Supabase configured, tools answer "saved" and only the
 // local events update, so the call still works for a dry run.
 //
-// Window events (no import needed from the UI):
-//   in   'aftershock:start-call'  starts the judge's call, or ends it if one is live. ?lang=bn|tr|pl picks the language.
-//   out  'aftershock:status'      after a saved record_status (the map listens)
-//   out  'aftershock:ack'         after a saved record_ack, detail: RecordAckArgs
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+// Window event: 'aftershock:ack' fires after a saved record_ack, detail: RecordAckArgs.
+// Map updates for record_status come from the UI reading call.events (components/LiveCallCard).
+import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   ConversationProvider,
   useConversationControls,
@@ -33,8 +31,7 @@ import { supabase } from '@/lib/supabase'
 import buildingsJson from '@contracts/fixtures/buildings.json'
 import residentsJson from '@contracts/fixtures/residents.json'
 import providersJson from '@contracts/fixtures/providers.json'
-import scenario from '@contracts/fixtures/scenario.json'
-import { LANG_NAME, ackFirstMessage, firstMessage } from './languages'
+import { ackFirstMessage, firstMessage } from './languages'
 
 const AGENT_ID = import.meta.env.VITE_ELEVENLABS_AGENT_ID as string | undefined
 // Optional: a cloned warden voice to use instead of the agent's default (needs the tts override on).
@@ -82,7 +79,6 @@ export function RollCallProvider({ children }: { children: ReactNode }) {
         onMessage={({ role, message }: { role: 'agent' | 'user'; message: string }) => pushLine({ role, text: message, at: new Date().toISOString() })}
         onError={(message: string) => console.error('[roll-call agent]', message)}
       >
-        <CallBridge />
         {children}
       </ConversationProvider>
     </Ctx.Provider>
@@ -95,32 +91,6 @@ async function invoke(fn: ToolEvent['tool'], body: RecordStatusArgs | RecordNeed
   if (error) return { ok: false, error: error.message }
   return data?.ok ? { ok: true } : { ok: false, error: data?.error ?? 'unknown error' }
 }
-
-// Lets the UI's "Start live call" button drive the agent without importing this module.
-function CallBridge() {
-  const call = useRollCall()
-  const ref = useRef(call)
-  useEffect(() => { ref.current = call })
-  useEffect(() => {
-    const onStart = () => {
-      const c = ref.current
-      if (c.status === 'connected' || c.status === 'connecting') return c.end()
-      const judge = (residentsJson as Resident[]).find((r) => r.id === scenario.judgeResidentId)!
-      const lang = new URLSearchParams(window.location.search).get('lang')
-      try {
-        c.start(lang && Object.hasOwn(LANG_NAME, lang) ? { ...judge, language: lang as Lang } : judge)
-      } catch (e) {
-        console.error('[roll-call agent]', e)
-      }
-    }
-    window.addEventListener('aftershock:start-call', onStart)
-    return () => window.removeEventListener('aftershock:start-call', onStart)
-  }, [])
-  return null
-}
-
-const announce = (name: 'aftershock:status' | 'aftershock:ack', detail: unknown) =>
-  window.dispatchEvent(new CustomEvent(name, { detail }))
 
 export function useRollCall() {
   const shared = useContext(Ctx)
@@ -164,10 +134,6 @@ export function useRollCall() {
           const args = { ...(p as Partial<RecordStatusArgs>), residentId: resident.id } as RecordStatusArgs
           const r = await invoke('record_status', args)
           shared.pushEvent({ tool: 'record_status', ok: r.ok, detail: r.ok ? args.state : r.error!, at: stamp() })
-          // The map indexes by state, so only announce one it knows.
-          if (r.ok && ['safe', 'injured', 'trapped', 'unreachable'].includes(args.state)) {
-            announce('aftershock:status', { ...args, withPeople: args.withPeople ?? [], trappedCount: args.trappedCount ?? 0, note: args.note ?? '' })
-          }
           return r.ok ? `Saved: ${args.state}.` : 'Could not save. Tell them you will pass it to the warden by hand, then continue.'
         },
         record_needs: async (p: Record<string, unknown>) => {
@@ -183,7 +149,7 @@ export function useRollCall() {
           const r = await invoke('record_ack', args)
           const detail = args.understood === true && args.canGetThere === true ? 'confirmed' : 'not confirmed'
           shared.pushEvent({ tool: 'record_ack', ok: r.ok, detail: r.ok ? detail : r.error!, at: stamp() })
-          if (r.ok) announce('aftershock:ack', args)
+          if (r.ok) window.dispatchEvent(new CustomEvent('aftershock:ack', { detail: args }))
           return r.ok ? `Saved: ${detail}.` : 'Could not save. Tell them you will pass it to the warden by hand, then end the call.'
         },
       },

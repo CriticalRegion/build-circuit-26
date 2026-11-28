@@ -15,9 +15,9 @@ Warden recording script and rehearsal lines: `demo-call.md`.
    - Change the prompt later without a new agent: `node agent/setup.mjs --update <agent_id>`.
 2. `.env.local`: `VITE_ELEVENLABS_AGENT_ID=<agent id>`, `VITE_WARDEN_NAME=<name>`, optional `VITE_ELEVENLABS_WARDEN_VOICE_ID=<voice id>`, plus the Supabase URL and anon key.
 3. Deploy the functions: `npx supabase db push && npx supabase functions deploy record_status record_needs record_ack --no-verify-jwt` (`--no-verify-jwt` is needed if the project's anon key is a new `sb_publishable_` key).
-4. Already wired: `main.tsx` wraps the app in `RollCallProvider`; open `/?agent` for the test panel. The console's `Start live call` button starts (or ends) the judge's call; `?lang=tr` picks the language.
+4. Already wired: `main.tsx` wraps the app in `RollCallProvider`; open `/?agent` for the test panel. The console's live call card also starts the judge's call, in the resident's fixture language; the test panel can pick another.
 5. `npm run dev`, Start call, answer in the chosen language. Expect `record_status: safe` in the panel and a new row in `statuses`.
-6. The map turns the flat green from the `aftershock:status` window event (no Supabase needed); realtime comes later (UI side).
+6. A call started from the live call card turns the flat green (no Supabase needed); realtime comes later (UI side). The test panel alone does not update the map.
 
 ## Acknowledgement call
 After approval, `useRollCall().startAck(household, placement, room)` calls the household's first resident with the same agent in `ack` mode. It reads destination, transport and check-in, asks "Can you tell me where you're going and whether you can get there?", then calls `record_ack` (`supabase/functions/record_ack`: sets `placements.acknowledged_at` / `ack_note`, approved placements only). Needs the `20261128123400_placement_ack.sql` migration.
