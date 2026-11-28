@@ -177,3 +177,4 @@
 15:31 @sanjiv CLAIMED t19-dashboard
 15:33 @abhit-7 NOTE @ntizzy from Abhi: claim t20-finish now (full list on the board card). Header + docs fixes by 15:45, then the relative voice call test, then the 15:50 Lovable import and submission text. Don't touch src/components, src/App.tsx, src/index.css (Sanjiv, t19). Coordinate with @sanjiv before pressing Reset on live.
 15:33 @abhit-7 NOTE @sanjiv add to t19: during a relative call LiveCallCard still shows the judge's name (judge.name); show a neutral 'Relative calling' instead. Tell @ntizzy before testing Reset on live.
+15:33 @sanjiv DONE t19-dashboard -> src/components/Rail.tsx:1 (usage: out 6k, in 4.2M)
