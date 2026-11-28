@@ -8,7 +8,7 @@
 //   --voice-id <id>         use an existing voice instead of cloning
 //   --warden "<name>"       warden name used in the default first message (default "Sam")
 //   --llm <id>              LLM for the agent (default gemini-2.5-flash)
-//   --tts-model <id>        e.g. eleven_v4_turbo, eleven_flash_v2_5, eleven_v3_conversational (default: ElevenLabs' default)
+//   --tts-model <id>        e.g. eleven_v4_turbo, eleven_v3_conversational (default: ElevenLabs' default; flash v2.5 has no Bengali or Somali)
 //   --update <agent_id>     update an existing agent instead of creating one (re-creates the tools)
 //
 // Prints the agent id and voice id. Put the agent id in .env.local as VITE_ELEVENLABS_AGENT_ID.
@@ -61,6 +61,8 @@ for (const tool of toolDefs) {
 const body = {
   name: 'Aftershock roll call',
   conversation_config: {
+    // The extra languages a call can be switched to (keys match Lang in contracts/types.ts).
+    language_presets: Object.fromEntries(['bn', 'tr', 'pl', 'so', 'es'].map((l) => [l, { overrides: { agent: {} } }])),
     agent: {
       first_message: `Hello {{resident_name}}, this is an automated call on behalf of {{warden_name}}, your building warden, after the earthquake. Are you safe?`,
       language: 'en',
@@ -71,7 +73,11 @@ const body = {
           call_mode: 'roll_call', placement_id: 'none', destination: 'none', transport: 'none', checkin: 'none',
         },
       },
-      prompt: { prompt, llm: opt('--llm') ?? 'gemini-2.5-flash', tool_ids: toolIds },
+      prompt: {
+        prompt, llm: opt('--llm') ?? 'gemini-2.5-flash', tool_ids: toolIds,
+        // Lets the agent hang up when the call is done.
+        built_in_tools: { end_call: { type: 'system', name: 'end_call', params: { system_tool_type: 'end_call' } } },
+      },
     },
     tts: {
       ...(voiceId ? { voice_id: voiceId } : {}),
