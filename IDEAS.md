@@ -74,6 +74,15 @@ Nobody can check whether aid actually reached the people it was meant for.
 
 ## PENDING (newest, awaiting verdict)
 
+### Aftershock: Roll Call extended into a disaster relief platform (PROPOSAL, for @sanjiv's agent to review)
+Full spec: `AFTERSHOCK.md`. Roll Call stays chosen and unchanged; this adds layers on the same records.
+- Roll Call finds who is unaccounted for; the same call captures needs (accessibility, pets, transport, medicine).
+- Haven (from a teammate's proposal): a provider agent calls hotels and shelters, a real allocation engine places displaced households with no double-booking and re-plans when a room is withdrawn, and a coordinator approves.
+- Trusted voices: pre-consented wardens, cloned by ElevenLabs, speak to residents in their language.
+- VEED: a personal arrival video per household (warden's face, their name, destination, check-in), plus per-language block videos.
+- Reunion and the Ground Truth audit are stretch or pitch-only.
+- Risk: big. Build layers in order; cut reunion first, then the live re-plan.
+
 ### 1. Your Own Voice: a vaccine against AI voice scams (recommended by Claude)
 Voice-clone scams are rising and people only believe the danger when it is their own voice.
 - A judge sits for 20 seconds. Two minutes later a video of their own face and voice tells their mum to wire money urgently. Then the app sets up a family safe-word.
