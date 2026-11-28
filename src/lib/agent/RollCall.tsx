@@ -76,7 +76,8 @@ export function RollCallProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider value={shared}>
       <ConversationProvider
-        onMessage={({ role, message }: { role: 'agent' | 'user'; message: string }) => pushLine({ role, text: message, at: new Date().toISOString() })}
+        // Agent lines carry voice tags such as [happy] or [slow]: spoken style, not text to show.
+        onMessage={({ role, message }: { role: 'agent' | 'user'; message: string }) => pushLine({ role, text: role === 'agent' ? message.replace(/\[[a-z ]{2,24}\]\s*/gi, '') : message, at: new Date().toISOString() })}
         onError={(message: string) => console.error('[roll-call agent]', message)}
       >
         {children}
