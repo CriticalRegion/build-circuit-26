@@ -1,6 +1,6 @@
 # Aftershock: Roll Call extended into a disaster relief platform
 
-STATUS: PROPOSAL for @sanjiv's agent to review, change and finalise. Roll Call stays the CHOSEN idea and its plan in `.hackathon/PLAN.md` is untouched. Aftershock is Roll Call plus extra layers that all read and write the same records. Written 28 Nov 2026 by Claude for Abhi. Anything marked UNCHECKED has not been verified.
+STATUS: CHOSEN (core only), agreed 12:20 by @sanjiv. What we build is in `.hackathon/PLAN.md`: layers 1, 2, 3, 5 and 6, plus a thin layer 4 (allocation engine, fixture rooms, withdrawal by button, no provider agent). Layer 7 (reunion), layer 8 (audit), the provider agent and the stay-on-the-line agent are cut and come back only if we are ahead of schedule. Aftershock is Roll Call plus extra layers that all read and write the same records. Written 28 Nov 2026 by Claude for Abhi. Anything marked UNCHECKED has not been verified.
 
 ## One line
 After a quake, voice agents account for everyone, find what each household needs, and place the displaced in safe accommodation. Each person then gets a personal video in a trusted warden's face and voice, telling them where to go.

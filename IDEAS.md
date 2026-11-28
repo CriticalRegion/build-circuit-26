@@ -6,7 +6,7 @@ Every idea must fit 5 hours of build time, a 2-minute live demo, and use ElevenL
 
 ## SHORTLIST
 
-### Roll Call (CHOSEN by @sanjiv, building with @abhit-7)
+### Roll Call (now the core of Aftershock)
 After an earthquake or building collapse, rescuers don't know who was inside. Every minute spent digging in the wrong place costs lives.
 - An alert fires for a damaged area. ElevenLabs agents call every registered resident of the affected blocks in their own language: "Are you safe? Who was with you? Is anyone trapped?"
 - Each building on a big live map shows its count of people unaccounted for. Relatives calling in about someone missing are matched to the same records.
@@ -74,7 +74,7 @@ Nobody can check whether aid actually reached the people it was meant for.
 
 ## PENDING (newest, awaiting verdict)
 
-### Aftershock: Roll Call extended into a disaster relief platform (PROPOSAL, for @sanjiv's agent to review)
+### Aftershock: Roll Call extended into a disaster relief platform (CHOSEN, core only; see .hackathon/PLAN.md)
 Full spec: `AFTERSHOCK.md`. Roll Call stays chosen and unchanged; this adds layers on the same records.
 - Roll Call finds who is unaccounted for; the same call captures needs (accessibility, pets, transport, medicine).
 - Haven (from a teammate's proposal): a provider agent calls hotels and shelters, a real allocation engine places displaced households with no double-booking and re-plans when a room is withdrawn, and a coordinator approves.
