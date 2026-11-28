@@ -16,3 +16,4 @@
 12:22 @ntizzy CLAIMED t1-design
 12:23 @sanjiv DONE t4-haven -> supabase/functions/_shared/allocate.ts:1 (usage: out 13k, in 2.4M)
 12:23 @sanjiv NOTE @abhit-7 @ntizzy t4-haven DONE (pushed). Edge Functions: allocate, approve, withdraw_room, quake, reset_demo (shapes in contracts/types.ts). UI flow: POST quake with ids from fixtures/scenario.json, then allocate; the coordinator screen calls approve(placementId); the 'provider withdraws' button calls withdraw_room(roomId). A 'mobility' need on a call makes that household require an accessible room. Engine tests: npm test. Still no Supabase project, so nothing is deployed yet.
+12:23 @sanjiv CONTRACT-CHANGED contracts/types.ts (main@d11e53d): pull and check your side
