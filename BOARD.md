@@ -12,7 +12,7 @@
 | t6-console | @ntizzy | done | t1-design | src/App.tsx:1 |
 | t7-placements | @ntizzy | done | t6-console | src/lib/placements.ts:1 |
 | t8-briefing-page | @ntizzy | done | t6-console | src/pages/h/BriefingPage.tsx:1 |
-| t2c-ack | @abhit-7 | doing | t2-agent | files: agent/, src/lib/agent, supabase/functions/record_ack, supabase/migrations (new file); do: acknowledgement call mode, record_ack tool + Edge Function, placements.acknowledged_at + ack_note, useRollCall().startAck; done: a call on an approved placement writes the acknowledgement |
+| t2c-ack | @abhit-7 | done | t2-agent | src/lib/agent/RollCall.tsx:1 |
 | t9-pitch | @ntizzy | done | - | PITCH.md:1 |
 | t10-projector-polish | @ntizzy | done | - | src/components/PlacementPanel.tsx:1 |
 | t11-demo-backup | @ntizzy | done | - | DEMO.md:1 |
