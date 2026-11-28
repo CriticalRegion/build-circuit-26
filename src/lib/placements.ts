@@ -36,17 +36,17 @@ const clock = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', mi
 const empty = (): Plan => ({ version: 0, updatedAt: '', rooms: Object.fromEntries(roomsFx.map(r => [r.id, 'free'])), items: [], unplaced: [], briefing: {}, notice: null })
 export const loadPlan = (): Plan => { try { return JSON.parse(localStorage.getItem(KEY) ?? '') as Plan } catch { return empty() } }
 
-const ah = (h: Household): AHousehold => {
+const ah = (h: Household, mobility = MOBILITY): AHousehold => {
   const b = buildings.find(x => x.id === h.buildingId)!
-  return { id: h.id, size: h.size, accessibility: h.accessibility, pets: h.pets, hasTransport: h.hasTransport, lat: b.lat, lng: b.lng, needsMobility: MOBILITY.has(h.id) }
+  return { id: h.id, size: h.size, accessibility: h.accessibility, pets: h.pets, hasTransport: h.hasTransport, lat: b.lat, lng: b.lng, needsMobility: mobility.has(h.id) }
 }
 const ar = (r: Room): ARoom => {
   const p = providers.find(x => x.id === r.providerId)!
   return { id: r.id, providerId: p.id, capacity: r.capacity, accessible: r.accessible, petsOk: r.petsOk, lat: p.lat, lng: p.lng, providerKind: p.kind }
 }
 
-export function reasonsFor(h: Household, room: Room, plan: Plan, items: Item[]): Reasons {
-  const a = ah(h), r = ar(room), t = transportFor(a, r)
+export function reasonsFor(h: Household, room: Room, plan: Plan, items: Item[], mobility = MOBILITY): Reasons {
+  const a = ah(h, mobility), r = ar(room), t = transportFor(a, r)
   const km = distanceKm(a.lat, a.lng, r.lat, r.lng)
   const mustHave = [{ label: `Room for ${h.size} (sleeps ${room.capacity})`, ok: true }]
   if (needsAccessible(a)) mustHave.push({ label: `Step-free, needed for ${a.needsMobility ? 'wheelchair access (logged on the call)' : h.accessibility.replace('_', ' ')}`, ok: room.accessible })
@@ -182,7 +182,9 @@ function useLivePlacements(quakeAt: string | null) {
     return { placementId: r.id, householdId: r.household_id, roomId: r.room_id, transport: r.transport, step,
       state: r.status === 'invalidated' ? 'needs_new' : r.status === 'superseded' ? 'replaced' : 'active', reasons: undefined as unknown as Reasons, version: 1, at: hhmm(r.at) } as Item
   })
-  plan.items.forEach(i => { i.reasons = reasonsFor(households.find(h => h.id === i.householdId)!, roomsFx.find(r => r.id === i.roomId)!, plan, plan.items) })
+  // Live mode shows a mobility need only once a call has actually logged it.
+  const logged = new Set(t.mobility.map(id => residents.find(r => r.id === id)!.householdId))
+  plan.items.forEach(i => { i.reasons = reasonsFor(households.find(h => h.id === i.householdId)!, roomsFx.find(r => r.id === i.roomId)!, plan, plan.items, logged) })
   rows.filter(r => r.status === 'proposed' || r.status === 'approved').forEach(r => {
     const b = briefingFor(r.id)
     if (b) plan.briefing[r.household_id] = { state: b.status === 'ready' ? 'ready' : b.status === 'failed' ? 'failed' : 'rendering', elapsed: Math.max(0, Math.round((Date.now() - new Date(b.at).getTime()) / 1000)) }

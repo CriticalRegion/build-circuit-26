@@ -11,3 +11,17 @@ Demo timing changes for `DEMO.md`, which you own.
 5. **Do not mention a pet** on the live call: wheelchair plus pet leaves no replacement room after the withdrawal.
 
 Before any `Reset demo`, save pre-rendered video URLs: reset deletes the briefing rows.
+
+## Fact check of PITCH.md and DEMO.md (14:30). Your files, not edited.
+
+**Say differently, or fix** (these don't match the app):
+1. Q&A "approving twice returns the same result": a second approve returns an error ("placement not found or not proposed"). Say: "the room is held atomically, and a placement can only be approved once."
+2. Q&A "missing or unclear needs ... are shown as unconfirmed": only the desk language shows "not confirmed". An unrecorded need is simply absent.
+3. DEMO step 5: the sentences are out of order. Press `Provider withdraws room` first, THEN `Approve placement` on the new proposal.
+4. Phone page header says "Hackney Council" (a real council we have no link to). Suggest just "Aftershock".
+
+**Now true, you can tick the checklist:** live call works, real VEED renders finish (about 50 s), the warden voice is Abhi's consented clone.
+
+**Worth adding:** 25 languages including Arabic; each passed a live call with synthesized speech; translations not reviewed by native speakers. A full Arabic rehearsal passed on the live app at 14:20.
+
+**Already fixed and pushed:** the "wheelchair access (logged on the call)" reason showed before any call (hard-coded for the judge); live mode now reads it from the needs table. The phone page no longer says "we will text you".

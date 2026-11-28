@@ -77,7 +77,7 @@ export function BriefingPage({ householdId }: { householdId: string }) {
                     : <button className="btn btn-primary w-full md:w-auto" onClick={() => set('onway')}>I'm on my way</button>}
               </div>
               {media && media.language !== 'en' && <p dir="auto" lang={media.language} className="text-body mt-6 pt-6 border-t border-rule max-w-prose">{media.script}</p>}
-              <p className="text-meta text-ink-muted mt-6 max-w-prose">Plan version {plan.version}, updated {plan.updatedAt}. If this changes we will text you and this page will update.</p>
+              <p className="text-meta text-ink-muted mt-6 max-w-prose">Plan version {plan.version}, updated {plan.updatedAt}. If this changes, this page will update.</p>
             </div>
             <figure className="max-w-[240px] md:max-w-none">
               {media?.video

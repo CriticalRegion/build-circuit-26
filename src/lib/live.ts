@@ -7,8 +7,8 @@ export interface StatusRow { id: string; resident_id: string; state: string; tra
 export interface PlacementRow { id: string; household_id: string; room_id: string; status: string; transport: string; at: string; acknowledged_at?: string | null }
 export interface RoomRow { id: string; status: string }
 export interface BriefingRow { id: string; household_id: string; placement_id: string; status: string; at: string; video_url: string | null; audio_url: string | null }
-export interface Tables { statuses: StatusRow[]; placements: PlacementRow[]; rooms: RoomRow[]; briefings: BriefingRow[]; damaged: string[] }
-const EMPTY: Tables = { statuses: [], placements: [], rooms: [], briefings: [], damaged: [] }
+export interface Tables { statuses: StatusRow[]; placements: PlacementRow[]; rooms: RoomRow[]; briefings: BriefingRow[]; damaged: string[]; mobility: string[] }
+const EMPTY: Tables = { statuses: [], placements: [], rooms: [], briefings: [], damaged: [], mobility: [] }
 
 // Calls an Edge Function (no JWT check on ours); throws with the function's own error text.
 export async function fn<T = unknown>(name: string, body: unknown): Promise<T> {
@@ -27,20 +27,21 @@ export function useTables(): Tables {
   const timer = useRef<number>(0)
   const load = useCallback(async () => {
     if (!supabase) return
-    const [s, p, r, b, bl] = await Promise.all([
+    const [s, p, r, b, bl, n] = await Promise.all([
       supabase.from('statuses').select('id,resident_id,state,trapped_count,source,at').order('at', { ascending: true }),
       supabase.from('placements').select('*').order('at', { ascending: true }),
       supabase.from('rooms').select('id,status'),
       supabase.from('briefings').select('id,household_id,placement_id,status,at,video_url,audio_url'),
       supabase.from('buildings').select('id').eq('damaged', true),
+      supabase.from('needs').select('resident_id').eq('kind', 'mobility'),
     ])
-    setT({ statuses: s.data ?? [], placements: p.data ?? [], rooms: r.data ?? [], briefings: b.data ?? [], damaged: (bl.data ?? []).map(x => x.id) })
+    setT({ statuses: s.data ?? [], placements: p.data ?? [], rooms: r.data ?? [], briefings: b.data ?? [], damaged: (bl.data ?? []).map(x => x.id), mobility: (n.data ?? []).map(x => x.resident_id) })
   }, [])
   useEffect(() => {
     if (!supabase) return
     load()
     const ch = supabase.channel(`aftershock-ui-${Math.random().toString(36).slice(2)}`)
-    for (const table of ['statuses', 'placements', 'rooms', 'briefings', 'buildings'])
+    for (const table of ['statuses', 'placements', 'rooms', 'briefings', 'buildings', 'needs'])
       ch.on('postgres_changes', { event: '*', schema: 'public', table }, () => { clearTimeout(timer.current); timer.current = window.setTimeout(load, 150) })
     ch.subscribe()
     return () => { clearTimeout(timer.current); supabase!.removeChannel(ch) }
