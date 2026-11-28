@@ -18,3 +18,4 @@
 | t11-demo-backup | @ntizzy | done | - | DEMO.md:1 |
 | t12-script-langs | @sanjiv | done | - | supabase/functions/_shared/script.ts:1 |
 | t13-sfx | @sanjiv | done | - | public/sfx/quake.mp3 |
+| t14-warden | - | todo | - | do: @abhit-7 is the warden. Record 30 s+ clean speech (agent/demo-call.md script) + 1 front-facing photo with consent; clone with node agent/setup.mjs --voice-sample <file>; upload photo to the briefings bucket (e.g. warden/abhi.jpg); set Supabase secrets WARDEN_VOICE_ID + WARDEN_PHOTO_URL (npm run secrets via supabase/.env); put the voice id + agent id in src/config.ts; done: a briefing renders with Abhi's face and voice (owner @abhit-7) |
