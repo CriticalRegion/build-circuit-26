@@ -17,17 +17,17 @@ Why now: voice agents now speak the languages of a block, and lip-synced video r
 ## Devpost description (under 250 words)
 **Aftershock** gets every resident of a quake-hit block accounted for, and every displaced family into a bed that fits them.
 
-**Roll call.** An ElevenLabs voice agent calls each resident in their own language in their building warden's voice. It records whether they are safe, injured or trapped, who is with them, and what they need. Each answer lands on a live register of all 340 residents and a map. Anyone trapped goes to a coordinator queue; a person approves any rescue dispatch.
+**Roll call.** An ElevenLabs voice agent calls residents in their own language, in their building warden's voice. It records safe, injured or trapped, who is with them and what they need. Each answer lands on a live register of all 340 residents and on a map. Anyone trapped goes to a coordinator queue; a person approves every rescue dispatch. Residents who cannot take a call can tap a check-in page in 25 languages instead.
 
-**Placement.** For displaced households, an allocation engine places everyone together: hard needs first (capacity, step-free access, pets, transport), scarce rooms protected, then nearest. Every proposal lists what it must have, what it prefers and why the alternatives lost. Approval books the room with an atomic hold, so two households cannot take the last one.
+**Placement.** An allocation engine places displaced households together: hard needs first (capacity, step-free access, pets, transport), scarce rooms protected, then nearest. Each proposal shows what it must have, what it prefers and why the alternatives lost. Approval books the room with an atomic hold, so two households cannot take the last one.
 
-**Re-plan.** When a provider withdraws a room, only the affected households are re-planned. Their old placement is invalidated, and the household's link opens the latest plan with its version and update time.
+**Re-plan.** When a provider withdraws a room, only the affected households are re-planned and the old instruction stops being valid.
 
-**Briefing.** After approval, the family gets a page with the address, check-in steps and transport as readable text beside a lip-synced video of their warden, rendered by VEED Fabric from ElevenLabs speech. An acknowledgement call asks whether they understood and can get there.
+**Briefing.** After approval the family gets a page with the address, check-in steps and transport as text beside a lip-synced video of their warden (ElevenLabs speech, VEED Fabric), plus an acknowledgement call. A preview audit screen shows who has and has not confirmed.
 
-**Built with** ElevenLabs Agents and text-to-speech, VEED Fabric, Supabase (Postgres, realtime, Edge Functions), React, Vite, Leaflet.
+**Built with** ElevenLabs Agents, speech and sound effects, VEED Fabric, Supabase (Postgres, realtime, Edge Functions), React, Vite, Leaflet.
 
-**Simulated for the demo:** the quake trigger, the 340 residents, three providers and their rooms, most background calls (labelled as simulated), and the provider withdrawal button. External booking and transport are not integrated.
+**Simulated for the demo:** the quake trigger, the 340 residents, three providers and their rooms, most background calls (labelled), the room withdrawal button, and the audit screen's arrivals. UI translations are machine-written and not yet checked by native speakers. External booking and transport are not integrated.
 
 ## Before you present, confirm these are true
 - [ ] Live call works (needs agent id, `record_status` deployed). If not, do not say "live call".
