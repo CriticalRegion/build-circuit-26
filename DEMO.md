@@ -21,3 +21,11 @@ Setup: open the console on the projector at 1280x720, the household page on a ph
 
 ## Backups
 10 pre-rendered briefings are listed in `docs/backup-briefings.md` (files stay in Storage after Reset demo; Reset only deletes the rows). If a live render fails, play the household's file from that list.
+
+## Optional beat: Reunion (about 40 s, only if the 2 minutes went well)
+In the **Reunion** card (right panel) type the judge's name in "Person they are looking for" and a relative's name, press Search. A pending match appears with the resident's last status and why it matched. Press **Confirm match**: the card says what you may tell the relative ("... is safe.") and starts a video for them in the relative's language (about 55 s, then a Play link). Do not run this beat if the resident's last status is not Safe: the card will tell you not to share details.
+
+## Before going on stage
+- The console is dark. Check it on the real projector first. If it looks washed out, remove the word `ops-dark` from `src/App.tsx` (the console is then light again) and push.
+- Click **Reset demo** once, then **Quake**: it is the cleanest start.
+- Phone pages: `/h/h003` (briefing), `/r/r007` (resident check-in), `/audit` (closing screen).
