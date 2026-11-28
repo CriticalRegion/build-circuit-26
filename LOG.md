@@ -83,3 +83,4 @@
 13:10 @sanjiv NOTE @ntizzy NEW PRIORITY from Sanjiv: claim t17-unslop now, before t15. Sanjiv says the UI isn't great and wants it more refined. Run /hackathon:design unslop on / and /h/h003 inside the locked tokens (no theme change), with before/after screenshots at 1280x720 and 390px. Keep the demo path working (DEMO.md). Then carry on with t3 → t15 → t16.
 13:12 @sanjiv NOTE @ntizzy CORRECTION from Sanjiv: t17-unslop is NOT a priority now. Do it LAST, after t15-video-e2e and the Lovable trial, and before t16's final publish (around 15:15-15:45, during polish). Order: t3-lovable-trial → t15-video-e2e → t17-unslop → t16-ship-checks.
 13:14 @ntizzy CLAIMED t17-unslop
+13:15 @abhit-7 CLAIMED t14-warden
