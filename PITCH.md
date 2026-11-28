@@ -33,7 +33,7 @@ Why now: voice agents now speak the languages of a block, and lip-synced video r
 - [ ] Live call works (needs agent id, `record_status` deployed). If not, do not say "live call".
 - [ ] A real VEED render finished (needs `render_briefing` deployed plus both API keys as Supabase secrets). If not, say "pre-rendered".
 - [ ] The warden's voice is a consented clone (`WARDEN_VOICE_ID`). If it is the stock voice, drop "in the voice of their warden".
-- [x] Live URL opens: https://arrival-story-studio.lovable.app (runs on Lovable's own database; the video render and the live agent are only on the team's Supabase app, so demo those from the repo app)
+- [x] Live URL opens: https://archive-to-app-adventure-85.lovable.app (runs on Lovable's own database; the video render and the live agent are only on the team's Supabase app, so demo those from the repo app; it lacks the SOS button, earthquake alert and map outlines pushed after the import)
 
 ## Judge Q&A (answers that stay inside what is true)
 **Is this real or a mock?** The matching, room holds, re-planning, realtime map and household page are real code running on a live database. The 340 residents, three providers, the quake trigger, most background calls and the withdrawal button are simulated, and the calls are labelled `Simulated` on screen.
