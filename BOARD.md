@@ -11,5 +11,5 @@
 | t5-briefings | - | todo | t0-contracts | files: supabase/functions/tts, supabase/functions/veed; do: template script -> ElevenLabs TTS in warden voice + household language -> VEED Fabric 480p async poll -> Storage -> Briefing row; pre-render backups, one live render on approval; done: video plays in UI (owner @sanjiv) |
 | t6-console | @ntizzy | done | t1-design | src/App.tsx:1 |
 | t7-placements | @ntizzy | done | t6-console | src/lib/placements.ts:1 |
-| t8-briefing-page | @ntizzy | doing | t6-console | files: src/pages/h; do: household page /h/:id: instructions beside video, plan version + updated time, I'm on my way; done: page reads latest plan (owner @ntizzy) |
+| t8-briefing-page | @ntizzy | done | t6-console | src/pages/h/BriefingPage.tsx:1 |
 | t2c-ack | @abhit-7 | doing | t2-agent | files: agent/, src/lib/agent, supabase/functions/record_ack, supabase/migrations (new file); do: acknowledgement call mode, record_ack tool + Edge Function, placements.acknowledged_at + ack_note, useRollCall().startAck; done: a call on an approved placement writes the acknowledgement |
