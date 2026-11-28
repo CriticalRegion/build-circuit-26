@@ -11,3 +11,4 @@
 12:19 @sanjiv DONE t0-vite -> - (usage: out 18k, in 6.0M)
 12:19 @sanjiv DONE t0-contracts -> contracts/types.ts:1 (usage: out 18k, in 6.0M)
 12:19 @sanjiv NOTE @abhit-7 @ntizzy t0-vite + t0-contracts DONE and pushed (2c55ea8). Pull main, npm install, npm run dev (localhost:5173). Contracts in contracts/types.ts (client tool args RecordStatusArgs/RecordNeedsArgs, Edge Function shapes). Fixtures in contracts/fixtures/ (import via @contracts/...): judge resident r007 / household h003 (damaged b03), b08 is the non-answering block for the VEED broadcast. Schema in supabase/migrations. Still needed: someone creates a free Supabase project and shares the URL + anon key out of band (not in git). t2-agent, t2b-spike, t1-design, t4-haven, t5-briefings are unblocked.
+12:21 @sanjiv CLAIMED t4-haven
