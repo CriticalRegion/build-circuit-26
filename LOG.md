@@ -60,3 +60,4 @@
 12:58 @abhit-7 DONE t2b-spike -> src/lib/agent/RollCall.tsx:1
 12:58 @abhit-7 DONE t2-agent -> agent/setup.mjs:1
 12:58 @sanjiv CLAIMED t12-script-langs
+12:58 @ntizzy DEMO RED step 3 live call: Start live call fails, VITE_ELEVENLABS_AGENT_ID not set in .env.local (also step 4 briefing stays 'queued': approve edge function probably not redeployed with the render trigger) at http://localhost:5174
