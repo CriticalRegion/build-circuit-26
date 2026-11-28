@@ -126,9 +126,11 @@ export interface RecordNeedsArgs {
 // ---- Edge Functions (POST JSON, return JSON) ----
 // record_status: RecordStatusArgs -> { ok: true, status: Status }
 // record_needs:  RecordNeedsArgs  -> { ok: true, needs: Need[] }
-// allocate:      { householdIds?: string[] } -> { placements: Placement[] }  (re-plans only these when given)
+// allocate:      { householdIds?: string[] } -> { placements: Placement[], unplaced: string[] }  (plans only these when given)
 // approve:       { placementId: string, approvedBy: string } -> { placement: Placement, briefing: Briefing }
-// withdraw_room: { roomId: string } -> { invalidated: Placement[], proposed: Placement[] }
+// withdraw_room: { roomId: string } -> { invalidated: Placement[], proposed: Placement[], unplaced: string[] }
+// quake:         { damagedBuildingIds: string[], displacedHouseholdIds: string[] } -> { ok: true }  (ids from fixtures/scenario.json)
+// reset_demo:    {} -> { ok: true }  (back to the pre-quake state)
 // The UI reads every table through Supabase realtime; there is no read endpoint.
 
 // ---- Simulated roll call (fixture: contracts/fixtures/sim.json) ----
