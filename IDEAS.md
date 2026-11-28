@@ -29,6 +29,21 @@ One nurse, 400 chronic patients, nobody checking on them. Missed doses kill.
 - Wall of 400 waveforms turning amber or red; the nurse's queue re-sorts live.
 - Limit: a triage prioritiser, not a validated diagnostic. Scripted patients, no real health data.
 
+### Babel FM: an autonomous emergency broadcaster (shortlisted)
+Warnings in the wrong language don't reach people. Hundreds of millions have no smartphone but have a radio or a basic phone.
+- A wall of live "channels", each a newsreader in a different language reading a bulletin generated from a real live feed (e.g. USGS earthquakes) minutes ago. World map in the centre.
+- ElevenLabs writes and speaks each bulletin in each language; the same agent takes callers' questions live (the Switchboard), e.g. a judge asks in Arabic "is my village safe?".
+- VEED: Fabric turns each language's anchor portrait into a lip-synced video (async, lands about 2 minutes after the event). Demo shows the pipeline running unattended.
+- Real: data feed, scripts, voices, videos. Scripted: fill-in callers.
+- Risk: biggest build, 3+ people in parallel from minute one. About 2-3 USD per 30 s video at 480p.
+
+### Hunger Before Headlines (shortlisted)
+Find famine weeks before it is officially declared.
+- Combine phone calls from villages with public rainfall or crop data. Where calls say "we ate once yesterday" and rainfall failed, the map turns red before any official report exists.
+- ElevenLabs realtime agents take calls in the caller's language and score each household.
+- VEED: each red zone gets a lip-synced briefing video in that region's language with the actual numbers, for local leaders and aid workers.
+- Risk: not sure a free rainfall feed is reachable in time. If not, that layer is simulated and we tell the judges.
+
 ## PENDING (newest, awaiting verdict)
 
 ### 1. Your Own Voice: a vaccine against AI voice scams (recommended by Claude)
