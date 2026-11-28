@@ -65,7 +65,7 @@ export function BriefingPage({ householdId }: { householdId: string }) {
   return (
     <main lang={lang} dir={RTL.includes(lang) ? 'rtl' : 'ltr'} className="client min-h-screen text-ink wrap-break-word">
       <header className="border-b border-rule bg-surface"><div className="max-w-5xl mx-auto min-h-14 py-2 flex flex-wrap items-center justify-between gap-2 px-6">
-          <span className="text-rail font-bold tracking-wide flex items-center gap-2 text-[#0F766E]" dir="ltr"><Activity size={24} strokeWidth={2.25} aria-hidden /><span className="text-ink">AFTERSHOCK</span></span>
+          <span className="text-rail font-bold tracking-wide flex items-center gap-2 text-[#0F766E]" dir="ltr"><Activity size={24} strokeWidth={2.25} aria-hidden /><span className="text-ink">AFTERSHOCK</span><span className="text-meta font-medium tracking-normal text-ink-muted border-s border-rule ps-2">Emergency relief</span></span>
           <label className="flex items-center gap-2 text-meta text-ink-muted">{t.language}
             <select value={lang} onChange={e => setPicked(e.target.value as Lang)} className="h-11 max-w-44 rounded-[4px] border border-ink bg-surface px-2 text-row text-ink">
               {(Object.keys(LANG_NAME) as Lang[]).map(l => <option key={l} value={l} lang={l}>{NATIVE_NAME[l]}</option>)}
