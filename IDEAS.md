@@ -63,6 +63,15 @@ Voice as the coordination layer when floods or fires hit. People die because the
 - Real data: possibly a real flood-warning feed such as the UK Environment Agency open API (access not confirmed). Residents are simulated.
 - Risk: the matching engine is the real build.
 
+### Ground Truth: an aid audit built from beneficiaries' own voices (shortlisted)
+Nobody can check whether aid actually reached the people it was meant for.
+- ElevenLabs agents phone a sample of recipients in their own language and ask what they received, how much, and whether anything was demanded.
+- The system compares those answers with the agency's delivery ledger and flags villages where the two disagree. Map: green where they match, red where they do not.
+- VEED: each flagged village gets an anonymised testimonial video (synthetic face, converted voice) so donors see a human account without exposing a source who could face retaliation.
+- Prior art (checked): phone-based monitoring of aid delivery is proven (J-PAL Telangana study: 7.8% fewer farmers missing their transfers) and WFP mVAM and Sarvam's voice-AI programme already do phone surveys at scale. Novelty must be the AI agents plus anonymised evidence video, not the calling.
+- Real: calls, ledger comparison, flagging. Scripted: the recipients (teammates) and the ledger (synthetic).
+- Risk: the anonymisation will be judged hard; unchecked whether an AI-agent version already exists.
+
 ## PENDING (newest, awaiting verdict)
 
 ### 1. Your Own Voice: a vaccine against AI voice scams (recommended by Claude)
