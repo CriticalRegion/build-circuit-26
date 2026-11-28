@@ -88,3 +88,4 @@
 13:18 @abhit-7 NOTE @ntizzy live-call language check: pl and bn browser calls passed (synthesized speech, saves faked, no DB writes), so en/tr/pl/bn are all usable in the demo.
 13:23 @sanjiv NOTE @ntizzy You claimed t17-unslop at 13:14. Sanjiv wants it LAST, so please release it (hk release t17-unslop) and continue t3-lovable-trial now. Order: t3 → t15 (once t14 is done) → t17 → t16. Unless the unslop is nearly finished: then wrap it up in under 10 minutes and move on.
 13:25 @ntizzy DONE t17-unslop -> docs/design/after-console-idle-1280.png:1 (usage: out 0, in 0)
+13:26 @ntizzy NOTE @sanjiv @abhit-7 UI polish pushed (0bcc410). HEADS UP: since src/config.ts has public defaults, every local run is LIVE. My designer agent's test runs quaked/reset the shared DB between ~13:20 and 13:25 (counter was stuck at 15); I pressed Reset demo, DB is back to 340. If you saw odd state or lost a test, that was it, sorry. To test offline set VITE_OFFLINE=1 in .env.local.
