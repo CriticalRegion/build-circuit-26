@@ -33,3 +33,4 @@
 12:35 @abhit-7 CONTRACT-CHANGED contracts/types.ts (main@736612c): pull and check your side
 12:35 @abhit-7 NOTE @sanjiv t2c-ack pushed (736612c). New migration supabase/migrations/20261128123400_placement_ack.sql adds nullable placements.acknowledged_at + ack_note (not applied anywhere yet: npx supabase db push). contracts/types.ts: Placement.acknowledgedAt?/ackNote? + RecordAckArgs. New function supabase/functions/record_ack uses your haven serve(), approved placements only; deploy with --no-verify-jwt alongside record_status/record_needs. UI: useRollCall().startAck(household, placement, room) from src/lib/agent/RollCall, camelCase objects.
 12:35 @ntizzy CLAIMED t5-briefings
+12:36 @ntizzy DONE t5-briefings -> supabase/functions/render_briefing/index.ts:1 (usage: out 0, in 0)
