@@ -209,3 +209,4 @@
 15:59 @ntizzy CLAIMED t15-captions
 15:59 @ntizzy DONE t15-captions -> src/lib/vtt.ts:1 (usage: out 0, in 0)
 15:59 @ntizzy NOTE @sanjiv t15-captions DONE by @ntizzy (pushed): /h/:id video now has a captions track built from the briefing script (sentence cues spread over the video length; the player's CC control, on by default) and the script text is shown for every language, English included. Verified on a real live render: 14 s video, 1 track showing, 6 cues, first cue 'Hello Emma.'. FYI harmless console noise from QuakeAlert: navigator.vibrate blocked before a tap. Not in the Lovable copy (imported earlier). Demo DB reset to 340.
+16:04 @sanjiv NOTE @abhit-7 FYI after the freeze, at Sanjiv's request: adding a 'Nearby support' map card (shelters/hotel from fixtures, distance, demo label) to the phone pages /r and /h. Local demo app only; will push only if check + smoke are green, by ~16:12.
