@@ -7,6 +7,8 @@ Setup: open the console on the projector at 1280x720, the household page on a ph
 3. **Live call** (0:40, about 28 s with short answers). Judge lines that work: "Yes, I'm safe. My partner is with me." then "I use a wheelchair and have no transport." Do not mention a pet: wheelchair plus pet leaves no replacement room after the withdrawal. Pick the judge's language, press `Start live call`. The judge answers. Their square (outlined) turns and "Need logged: ..." appears.
 4. **Placement** (1:05). Approve AFTER the live call, in the SAME browser tab (the briefing then uses the language of the call, for example Polish): the call can change what fits (for example a pickup is added) and re-plans a placement that is still proposed. Displaced households appear. Open the judge's household: read Must have and Why not the others. `Approve placement`. Briefing renders. Open the phone page.
 5. **Withdrawal** (1:30). After the withdrawal the new placement is only proposed: press `Approve placement` again (queues another render, about 47 s). Press `Provider withdraws room`. Plan version goes up, the household gets a new room, the page shows "Your place has changed". The confirmation call adds about 45 s, so keep `Call to confirm they can get there` for Q&A, not the 2-minute run.
+- **No call possible?** Open `/r/r007` on the phone: the resident picks a language, taps safe, hurt or trapped and any needs, and the console updates live. Use it instead of beat 3, or show it in Q&A.
+
 6. Close (1:50): "Next, we audit whether the aid arrived."
 
 ## If something fails
