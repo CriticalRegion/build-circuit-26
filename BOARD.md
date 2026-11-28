@@ -32,5 +32,5 @@
 | t16-demo-safety | - | todo | - | (owner @sanjiv, CRITICAL) record backup video of the full 2-minute demo by 15:35 and run /hackathon:demo-check; Lovable import/publish already started by @ntizzy (t16-ship-checks), finish it only if @ntizzy hands over |
 | t15-captions | - | todo | t12-reunion-video | (owner @sanjiv, only if ahead) captions on briefing video |
 | t19-dashboard | @sanjiv | done | - | src/components/Rail.tsx:1 |
-| t20-finish | @ntizzy | doing | - | (owner @ntizzy) finish before filming: (1) src/pages/h/BriefingPage.tsx header 'Aftershock, Hackney Council' -> 'Aftershock' by 15:45; (2) PITCH.md Q&A line 43: a second approval returns an error, not the same result; line 47: unrecorded needs just don't appear; (3) DEMO.md step 5: withdraw room FIRST, then approve; (4) voice relative call end to end (/?agent Relative call -> Confirm match -> reunion video), report pass/fail, reset after; (5) final Lovable import after @sanjiv's dashboard push or at 15:50; (6) submission text ready by 16:15 |
+| t20-finish | @ntizzy | done | - | PITCH.md:1 |
 | t21-all-crises | @sanjiv | done | - | src/pages/r/ResidentPage.tsx:1 |
