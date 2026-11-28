@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useConversationControls } from '@elevenlabs/react'
+import { startWithMic } from '@/lib/mic'
 import scenario from '@contracts/fixtures/scenario.json'
 import { LANG_NAME as LANG } from '@/lib/agent/languages'
 import { useRollCall as useCall, WARDEN_NAME } from '@/lib/agent/RollCall'
@@ -34,9 +35,8 @@ export function LiveCallCard() {
   const start = async () => {
     setErr(null)
     // Ask for the microphone first so a refusal shows a clear message instead of a stuck "Connecting".
-    try { (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach(t => t.stop()) }
-    catch { setErr('The call did not connect. Check the microphone, then Start live call again.'); return }
-    try { call.start({ ...judge, language: lang }) } catch (e) { setErr(e instanceof Error ? e.message : String(e)) }
+    try { await startWithMic(() => call.start({ ...judge, language: lang })) }
+    catch (e) { setErr(e instanceof Error && e.message === 'insecure' ? 'The microphone needs a secure (https) link.' : e instanceof DOMException ? 'The call did not connect. Check the microphone, then Start live call again.' : e instanceof Error ? e.message : String(e)) }
   }
   // Safety net: a call that never connects is ended and reported.
   useEffect(() => {

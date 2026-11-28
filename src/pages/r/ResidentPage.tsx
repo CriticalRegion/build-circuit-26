@@ -13,6 +13,7 @@ import { LANG_NAME } from '@/lib/agent/languages'
 import { STATE } from '@/lib/states'
 import { supabase } from '@/lib/supabase'
 import { useConversationControls } from '@elevenlabs/react'
+import { startWithMic } from '@/lib/mic'
 import { useRollCall as useCall, WARDEN_NAME } from '@/lib/agent/RollCall'
 import { CallCue, useCue } from '@/components/CallCue'
 import { COPY, NATIVE_NAME, type Copy } from './copy'
@@ -280,9 +281,8 @@ function TalkToWarden({ resident, lang, t }: { resident: Resident; lang: Lang; t
   const live = call.status === 'connected'
   const start = async () => {
     setErr(null)
-    try { (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach(t => t.stop()) }
-    catch { setErr(t.micBlocked); return }
-    try { call.start({ ...resident, language: lang }) } catch (e) { setErr(e instanceof Error ? e.message : String(e)) }
+    try { await startWithMic(() => call.start({ ...resident, language: lang })) }
+    catch (e) { setErr(e instanceof Error && e.message === 'insecure' ? 'The microphone needs a secure (https) link.' : e instanceof DOMException ? t.micBlocked : e instanceof Error ? e.message : String(e)) }
   }
   return (
     <section id="talk" className="card" aria-label={who(t.talkTitle)}>
