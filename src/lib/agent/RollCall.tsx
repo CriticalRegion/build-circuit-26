@@ -28,12 +28,12 @@ import {
 } from '@elevenlabs/react'
 import type { Household, Lang, Placement, RecordAckArgs, RecordNeedsArgs, RecordStatusArgs, Resident, Room } from '@contracts/types'
 import { supabase } from '@/lib/supabase'
+import { ELEVENLABS_AGENT_ID as AGENT_ID } from '@/config'
 import buildingsJson from '@contracts/fixtures/buildings.json'
 import residentsJson from '@contracts/fixtures/residents.json'
 import providersJson from '@contracts/fixtures/providers.json'
 import { ackFirstMessage, firstMessage } from './languages'
 
-const AGENT_ID = import.meta.env.VITE_ELEVENLABS_AGENT_ID as string | undefined
 // Optional: a cloned warden voice to use instead of the agent's default (needs the tts override on).
 const WARDEN_VOICE_ID = import.meta.env.VITE_ELEVENLABS_WARDEN_VOICE_ID as string | undefined
 export const WARDEN_NAME = (import.meta.env.VITE_WARDEN_NAME as string | undefined) ?? 'Sam'
