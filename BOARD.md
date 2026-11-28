@@ -24,5 +24,5 @@
 | t17-unslop | @ntizzy | done | - | docs/design/after-console-idle-1280.png:1 |
 | t18-resident-checkin | @abhit-7 | done | t2-agent | src/pages/r/ResidentPage.tsx:1 |
 | t10-map-polish | @ntizzy | done | - | src/components/RosterMap.tsx:1 |
-| t11-ui | @ntizzy | doing | t10-map-polish | files: supabase/migrations, contracts/types.ts, src/components; do: migration family_messages{id,resident_id,contact_name,relationship,message,language,at} + reunions{id,resident_id,relative_name,relative_language,candidates jsonb,status pending/confirmed/declined,at}, both in realtime + anon read, types; note @abhit-7 when pushed; coordinator Reunion card: relative search, top candidate with match reasons + latest status, Confirm/Decline calling confirm_reunion {reunionId,decision: confirm/decline} (owner @ntizzy) |
+| t11-ui | @ntizzy | done | t10-map-polish | src/components/ReunionCard.tsx:1 |
 | t11-agent | @abhit-7 | doing | - | files: agent/, src/lib/agent, supabase/functions/{record_family_message,find_person,confirm_reunion}; do: family message on roll call, relative call-in mode, matching, confirm (owner @abhit-7) |
