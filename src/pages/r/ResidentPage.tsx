@@ -204,14 +204,15 @@ function CheckIn({ resident, lang, t }: { resident: Resident; lang: Lang; t: Cop
           {needs?.phase === 'failed' && <Failed t={t} disabled={busy} retry={() => sendNeeds(needs.keys)} />}
         </div>
       </section>
-      <TalkToWarden resident={resident} lang={lang} />
+      <TalkToWarden resident={resident} lang={lang} t={t} />
     </>
   )
 }
 
 // A voice call with the warden's agent, for people who would rather talk than tap.
-// shortcut: English labels (the cue and buttons use icons plus short words); translate per language if time.
-function TalkToWarden({ resident, lang }: { resident: Resident; lang: Lang }) {
+// Labels come from copy.ts (25 languages, not yet checked by native speakers).
+function TalkToWarden({ resident, lang, t }: { resident: Resident; lang: Lang; t: Copy }) {
+  const who = (x: string) => x.replace('{who}', WARDEN_NAME)
   const call = useCall()
   const { sendUserMessage } = useConversationControls()
   const cue = useCue(call.status, call.isSpeaking)
@@ -221,25 +222,25 @@ function TalkToWarden({ resident, lang }: { resident: Resident; lang: Lang }) {
   const start = async () => {
     setErr(null)
     try { (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach(t => t.stop()) }
-    catch { setErr('The microphone is blocked. Allow it in your browser, then press Start call again.'); return }
+    catch { setErr(t.micBlocked); return }
     try { call.start({ ...resident, language: lang }) } catch (e) { setErr(e instanceof Error ? e.message : String(e)) }
   }
   return (
-    <section className="mt-8 border-t border-rule pt-6" aria-label="Talk to your warden">
-      <h2 className="text-rail font-semibold leading-tight">Talk to {WARDEN_NAME}</h2>
-      <p className="text-row text-ink-muted mt-1">An automated call in your language. You can speak or type.</p>
-      <CallCue cue={cue} who={WARDEN_NAME} />
+    <section className="mt-8 border-t border-rule pt-6" aria-label={who(t.talkTitle)}>
+      <h2 className="text-rail font-semibold leading-tight">{who(t.talkTitle)}</h2>
+      <p className="text-row text-ink-muted mt-1">{t.talkIntro}</p>
+      <CallCue cue={cue} who={WARDEN_NAME} labels={{ connecting: t.cueConnecting, speaking: who(t.cueSpeaking), listening: t.cueListening }} />
       {err && <p className="text-row text-trapped mt-3" role="alert">{err}</p>}
       {live && (
         <form className="flex gap-2 mt-3" onSubmit={e => { e.preventDefault(); if (typed.trim()) { sendUserMessage(typed.trim()); setTyped('') } }}>
-          <input value={typed} onChange={e => setTyped(e.target.value)} aria-label="Type your answer" placeholder="Type your answer"
+          <input value={typed} onChange={e => setTyped(e.target.value)} aria-label={t.typeAnswer} placeholder={t.typeAnswer}
             className="flex-1 min-w-0 h-14 border border-ink rounded-[4px] bg-white px-3 text-row" />
-          <button type="submit" className={`${BIG} btn-outline`}>Send</button>
+          <button type="submit" className={`${BIG} btn-outline`}>{t.send}</button>
         </form>
       )}
       {live
-        ? <button className={`${BIG} btn-outline mt-4 w-full`} onClick={call.end}>End call</button>
-        : <button className={`${BIG} btn-primary mt-4 w-full`} disabled={call.status === 'connecting'} onClick={start}>Start call</button>}
+        ? <button className={`${BIG} btn-outline mt-4 w-full`} onClick={call.end}>{t.endCall}</button>
+        : <button className={`${BIG} btn-primary mt-4 w-full`} disabled={call.status === 'connecting'} onClick={start}>{t.startCall}</button>}
     </section>
   )
 }
