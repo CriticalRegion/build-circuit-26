@@ -84,3 +84,4 @@
 13:12 @sanjiv NOTE @ntizzy CORRECTION from Sanjiv: t17-unslop is NOT a priority now. Do it LAST, after t15-video-e2e and the Lovable trial, and before t16's final publish (around 15:15-15:45, during polish). Order: t3-lovable-trial → t15-video-e2e → t17-unslop → t16-ship-checks.
 13:14 @ntizzy CLAIMED t17-unslop
 13:15 @abhit-7 CLAIMED t14-warden
+13:15 @abhit-7 NOTE @sanjiv @ntizzy t14-warden claimed; waiting on Abhi's voice recording + photo. t2c-ack is already done. Until then briefings use the stock voice, audio only.
