@@ -6,13 +6,13 @@ const judge = 'r007' // FAKE: judge's resident from scenario.json, outlined in I
 
 export function Register({ status, counts }: { status: Record<string, Shown>; counts: Record<StatusState, number> }) {
   return (
-    <div className="grid grid-cols-[260px_1fr] border-b border-rule bg-white">
-      <div className="p-6 border-r border-rule">
-        <div className="text-meta text-ink-muted">Unaccounted</div>
-        <div className="font-mono text-counter leading-none font-semibold tabular-nums" aria-live="polite">{counts.unknown}</div>
-        <div className="text-meta text-ink-muted mt-1">of {residents.length} residents</div>
+    <div className="grid grid-cols-[240px_1fr] border-b border-rule bg-white">
+      <div className="px-6 py-4 border-r border-rule flex flex-col justify-center">
+        <div className="text-row text-ink-muted">Unaccounted</div>
+        <div className="font-mono text-counter leading-none font-bold tabular-nums mt-1" aria-live="polite">{counts.unknown}</div>
+        <div className="text-meta text-ink-muted mt-2 tabular-nums">of {residents.length} residents</div>
       </div>
-      <div className="p-4 min-w-0">
+      <div className="px-6 py-4 min-w-0">
         <div className="flex flex-wrap gap-x-4 gap-y-3">
           {buildings.map(b => (
             <div key={b.id}>
@@ -25,13 +25,13 @@ export function Register({ status, counts }: { status: Record<string, Shown>; co
                   )
                 })}
               </div>
-              <div className="text-meta text-ink-muted mt-1">{b.name.replace(' House', '')}</div>
+              <div className="text-meta text-ink-muted mt-1 leading-tight">{b.name.replace(' House', '')}</div>
             </div>
           ))}
         </div>
-        <div className="flex flex-wrap gap-x-5 gap-y-1 mt-3 text-meta">
+        <div className="flex flex-wrap gap-x-6 gap-y-1 mt-4 pt-3 border-t border-rule text-meta">
           {(['safe', 'injured', 'trapped', 'unreachable', 'unknown'] as StatusState[]).map(k => (
-            <span key={k}>{STATE[k].shape} {STATE[k].word} <b>{counts[k]}</b></span>
+            <span key={k} className="flex items-center gap-1"><span style={{ color: STATE[k].hex }} aria-hidden>{STATE[k].shape}</span>{STATE[k].word} <span className="font-semibold tabular-nums">{counts[k]}</span></span>
           ))}
         </div>
       </div>

@@ -3,6 +3,7 @@ import scenario from '@contracts/fixtures/scenario.json'
 import { useRollCall as useCall, WARDEN_NAME } from '@/lib/agent/RollCall'
 import { residents } from '@/lib/rollcall'
 import type { StatusState } from '@contracts/types'
+import { Heading } from '@/components/Heading'
 
 const judge = residents.find(r => r.id === scenario.judgeResidentId)!
 const LANG: Record<string, string> = { en: 'English', bn: 'Bengali', tr: 'Turkish', pl: 'Polish', so: 'Somali', es: 'Spanish' }
@@ -41,17 +42,17 @@ export function LiveCallCard() {
 
   return (
     <section className="p-6 border-b border-rule">
-      <h2 className="text-rail font-semibold">Live call <span className="text-meta text-ink-muted border border-rule rounded-[2px] px-1 align-middle">Live</span></h2>
-      {call.status === 'disconnected' && <p className="text-row text-ink-muted mt-2">Call {judge.name}, {judge.flat}, in {LANG[lang]} in {WARDEN_NAME}'s voice. This call says it is automated.</p>}
-      {call.status === 'disconnected' && <div className="flex gap-3 mt-2 text-row">{LANGS.map(l => <button key={l} onClick={() => setLang(l)} className={l === lang ? 'font-semibold underline' : 'text-ink-muted'}>{LANG[l]}</button>)}</div>}
-      {call.status === 'connecting' && <p className="text-row mt-2">Connecting the call</p>}
-      {live && <p className="text-row mt-2">Live call with {judge.name}. Speaking {LANG[lang]} in {WARDEN_NAME}'s voice. This call says it is automated.</p>}
-      {need && <p className="text-row font-semibold mt-2">Need logged: {need.detail}, {clock()}</p>}
-      {err && <p className="text-row text-trapped mt-2" role="alert">{err}</p>}
+      <Heading title="Live call"><span className="tag">Live</span></Heading>
+      {call.status === 'disconnected' && <p className="text-row text-ink-muted mt-3">Call {judge.name}, {judge.flat}, in {LANG[lang]} in {WARDEN_NAME}'s voice. This call says it is automated.</p>}
+      {call.status === 'disconnected' && <div className="flex gap-4 mt-3 text-row" role="group" aria-label="Call language">{LANGS.map(l => <button key={l} onClick={() => setLang(l)} aria-pressed={l === lang} className={l === lang ? 'font-semibold underline underline-offset-4' : 'text-ink-muted hover:text-ink'}>{LANG[l]}</button>)}</div>}
+      {call.status === 'connecting' && <p className="text-row mt-3">Connecting the call</p>}
+      {live && <p className="text-row mt-3">Live call with {judge.name}. Speaking {LANG[lang]} in {WARDEN_NAME}'s voice. This call says it is automated.</p>}
+      {need && <p className="text-row font-semibold mt-3">Need logged: {need.detail}, {clock()}</p>}
+      {err && <p className="text-row text-trapped mt-3" role="alert">{err}</p>}
       {call.transcript.length > 0 && <p className="text-meta text-ink-muted mt-2 line-clamp-2">{call.transcript.at(-1)!.text}</p>}
       {live
-        ? <button className="mt-3 border border-ink rounded-[4px] px-4 py-2 text-row font-semibold" onClick={call.end}>End call</button>
-        : <button disabled={call.status === 'connecting'} className="mt-3 border border-ink rounded-[4px] px-4 py-2 text-row font-semibold disabled:opacity-50" onClick={start}>Start live call</button>}
+        ? <button className="btn btn-outline mt-4" onClick={call.end}>End call</button>
+        : <button disabled={call.status === 'connecting'} className="btn btn-outline mt-4" onClick={start}>Start live call</button>}
     </section>
   )
 }

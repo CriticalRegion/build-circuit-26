@@ -2,11 +2,11 @@ import type { ReactNode } from 'react'
 import { buildings, residents, type FeedRow, type QueueItem } from '@/lib/rollcall'
 import { LiveCallCard } from '@/components/LiveCallCard'
 import { STATE } from '@/lib/states'
+import { Heading } from '@/components/Heading'
 
 const who = (id: string) => residents.find(r => r.id === id)!
 const place = (id: string) => { const r = who(id); return `${r.flat}, ${buildings.find(b => b.id === r.buildingId)!.name}` }
-const Tag = ({ children }: { children: string }) => <span className="text-meta text-ink-muted border border-rule rounded-[2px] px-1">{children}</span>
-
+const Tag = ({ children }: { children: string }) => <span className="tag">{children}</span>
 export function Rail({ quakeAt, queue, feed, act, placements }: {
   placements: ReactNode; quakeAt: string | null; queue: QueueItem[]; feed: FeedRow[]; act: (id: string, p: Partial<QueueItem>) => void
 }) {
@@ -14,41 +14,43 @@ export function Rail({ quakeAt, queue, feed, act, placements }: {
   return (
     <aside className="bg-white border-l border-rule overflow-y-auto">
       <section className="p-6 border-b border-rule">
-        <h2 className="text-rail font-semibold">Needs you <span className="text-ink-muted">{open.filter(q => !q.sent).length}</span></h2>
+        <Heading title="Needs you" count={open.filter(q => !q.sent).length} />
         {open.length === 0 && (
           <p className="text-row text-ink-muted mt-3">
             {quakeAt ? 'Nothing needs you. 0 people waiting for a decision.' : 'Nothing needs you yet. Start the roll call with Quake: M6.8.'}
           </p>
         )}
-        <ul className="mt-3 divide-y divide-rule">
+        {open.length > 0 && <ul className="mt-3 flex flex-col gap-2">
           {open.map(q => (
-            <li key={q.id} className="py-3">
-              <div className="text-row font-semibold text-trapped">{STATE.trapped.shape} Trapped: {q.people} {q.people === 1 ? 'person' : 'people'}</div>
-              <div className="text-row">{place(q.residentId)}</div>
-              <div className="text-meta text-ink-muted">Simulated call, {q.at}</div>
-              {q.sent ? <div className="text-row mt-2">Rescue team sent {q.at}, approved by you</div> : (
-                <div className="flex gap-3 mt-2">
-                  <button className="bg-ink text-white rounded-[4px] px-4 py-2 text-row font-semibold" onClick={() => act(q.id, { sent: true })}>Send rescue team</button>
-                  <button className="text-row underline" onClick={() => act(q.id, { dismissed: true })}>Not now</button>
+            <li key={q.id} className={`rounded-[6px] p-4 ${q.sent ? 'border border-rule' : 'bg-trapped-tint'}`}>
+              <div className="text-row font-semibold text-trapped"><span aria-hidden>{STATE.trapped.shape}</span> Trapped: {q.people} {q.people === 1 ? 'person' : 'people'}</div>
+              <div className="text-row mt-1">{place(q.residentId)}</div>
+              <div className="text-meta text-ink-muted tabular-nums">Simulated call, {q.at}</div>
+              {q.sent ? <div className="text-row font-semibold mt-3">Rescue team sent {q.at}, approved by you</div> : (
+                <div className="flex items-center gap-4 mt-3">
+                  <button className="btn btn-primary" onClick={() => act(q.id, { sent: true })}>Send rescue team</button>
+                  <button className="text-row underline underline-offset-4" onClick={() => act(q.id, { dismissed: true })}>Not now</button>
                 </div>
               )}
             </li>
           ))}
-        </ul>
+        </ul>}
       </section>
       {placements}
       <LiveCallCard />
       <section className="p-6">
-        <h2 className="text-rail font-semibold">Calls</h2>
-        {feed.length === 0 && <p className="text-row text-ink-muted mt-2">No calls yet.</p>}
-        <ul className="mt-2 divide-y divide-rule">
+        <Heading title="Calls" />
+        {feed.length === 0 && <p className="text-row text-ink-muted mt-3">No calls yet. Each answered call appears here, newest first.</p>}
+        {feed.length > 0 && <ul className="mt-3 divide-y divide-rule">
           {feed.map(f => (
-            <li key={f.id} className="py-2 text-row flex flex-wrap gap-x-2 items-baseline">
-              <span className="text-ink-muted">{f.at}</span><span>{place(f.residentId)}</span>
-              <b>{STATE[f.state].word}</b><Tag>{f.source}</Tag>
+            <li key={f.id} className="min-h-10 py-2 text-row grid grid-cols-[3rem_1fr_auto_auto] gap-x-3 items-center">
+              <span className="text-meta text-ink-muted tabular-nums">{f.at}</span>
+              <span className="truncate">{place(f.residentId)}</span>
+              <span className="font-semibold flex items-center gap-1"><span style={{ color: STATE[f.state].hex }} aria-hidden>{STATE[f.state].shape}</span>{STATE[f.state].word}</span>
+              <Tag>{f.source}</Tag>
             </li>
           ))}
-        </ul>
+        </ul>}
       </section>
     </aside>
   )

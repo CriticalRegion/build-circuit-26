@@ -21,35 +21,35 @@ function Console() {
   useEffect(() => { if (r.quakeAt && r.counts.unknown < 340) play('tick') }, [r.counts.unknown, r.quakeAt]) // throttled in sfx.ts
   return (
     <div className="h-screen grid grid-rows-[auto_auto_1fr] bg-paper text-ink">
-      <header className="flex items-center justify-between px-6 py-3 border-b border-rule">
-        <div className="flex items-baseline gap-4">
-          <span className="text-title font-semibold">Aftershock</span>
-          <span className="text-body text-ink-muted">Arnold Circus block, Shoreditch</span>
-          {p.plan.version > 0 && <span className="text-body">Plan version {p.plan.version}, updated {p.plan.updatedAt}</span>}
+      <header className="h-16 flex items-center justify-between gap-6 px-6 border-b border-rule">
+        <div className="flex items-baseline gap-4 min-w-0">
+          <span className="text-rail font-semibold">Aftershock</span>
+          <span className="text-row text-ink-muted truncate">Arnold Circus block, Shoreditch</span>
+          {p.plan.version > 0 && <span className="text-row text-ink-muted tabular-nums truncate">Plan version {p.plan.version}, updated {p.plan.updatedAt}</span>}
         </div>
-        <div className="flex items-center gap-4">
-        <span className="flex items-center gap-2">
-          <button className="text-meta underline" onClick={async () => { await p.reset(); location.reload() }}>Reset demo</button>
-          <span className="text-meta text-ink-muted border border-rule rounded-[2px] px-1">Demo</span>
-        </span>
-        {r.quakeAt
-          ? <span className="text-body">M6.8 at {r.quakeAt}, {r.damaged.size} buildings damaged</span>
-          : <button className="bg-ink text-white rounded-[4px] px-5 py-2 text-body font-semibold" onClick={() => { play('quake'); r.quake() }}>Quake: M6.8</button>}
+        <div className="flex items-center gap-6 shrink-0">
+          <span className="flex items-center gap-2">
+            <button className="text-meta text-ink-muted underline underline-offset-4 hover:text-ink" onClick={async () => { await p.reset(); location.reload() }}>Reset demo</button>
+            <span className="tag">Demo</span>
+          </span>
+          {r.quakeAt
+            ? <span className="text-row font-semibold tabular-nums">M6.8 at {r.quakeAt}, {r.damaged.size} buildings damaged</span>
+            : <button className="btn btn-primary" onClick={() => { play('quake'); r.quake() }}>Quake: M6.8</button>}
         </div>
       </header>
       <Register status={r.status} counts={r.counts} />
       <div className="grid grid-cols-[1fr_440px] min-h-0">
         <div className="relative min-h-0">
           <RosterMap status={r.status} damaged={r.damaged} />
-          <div className="absolute bottom-3 left-3 z-[500] bg-white border border-rule rounded-[6px] px-3 py-2 text-meta flex gap-3">
-            {(['safe', 'injured', 'trapped', 'unreachable', 'unknown'] as const).map(k => <span key={k}>{STATE[k].shape} {STATE[k].word}</span>)}
-          </div>
-          {p.plan.version > 0 && (
-            <div className="absolute bottom-3 right-3 z-[500] flex items-center gap-2">
-              <button className="bg-white border border-ink rounded-[4px] px-3 py-2 text-row font-semibold" onClick={p.withdraw}>Provider withdraws room</button>
-              <span className="text-meta text-ink-muted border border-rule rounded-[2px] px-1 bg-white">Demo</span>
+          <div className="absolute bottom-4 left-4 z-[500] flex items-center gap-2">
+            <div className="h-11 flex items-center gap-4 bg-white border border-rule rounded-[6px] px-4 text-meta">
+              {(['safe', 'injured', 'trapped', 'unreachable', 'unknown'] as const).map(k => <span key={k} className="flex items-center gap-1"><span style={{ color: STATE[k].hex }} aria-hidden>{STATE[k].shape}</span>{STATE[k].word}</span>)}
             </div>
-          )}
+            {p.plan.version > 0 && <>
+              <button className="btn btn-outline" onClick={p.withdraw}>Provider withdraws room</button>
+              <span className="tag">Demo</span>
+            </>}
+          </div>
         </div>
         <Rail placements={<PlacementPanel plan={p.plan} approve={(id: string) => { play('chime'); p.approve(id) }} />} quakeAt={r.quakeAt} queue={r.queue} feed={r.feed} act={r.act} />
       </div>
