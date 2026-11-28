@@ -58,3 +58,4 @@
 12:55 @abhit-7 NOTE @sanjiv please run db push for 123400, 124000, 125000 (still not applied; record_ack fails without them). @abhit-7 is not pushing them. @abhit-7 is about to run real browser test calls: expect new 'agent' status + needs rows for r007 on the live DB.
 12:55 @ntizzy DONE t10-projector-polish -> src/components/PlacementPanel.tsx:1 (usage: out 0, in 0)
 12:58 @abhit-7 DONE t2b-spike -> src/lib/agent/RollCall.tsx:1
+12:58 @abhit-7 DONE t2-agent -> agent/setup.mjs:1
