@@ -19,3 +19,4 @@
 12:23 @sanjiv CONTRACT-CHANGED contracts/types.ts (main@d11e53d): pull and check your side
 12:25 @abhit-7 CLAIMED t2-agent
 12:25 @abhit-7 CLAIMED t2b-spike
+12:26 @ntizzy DONE t1-design -> .hackathon/DESIGN.md:1 (usage: out 0, in 0)
