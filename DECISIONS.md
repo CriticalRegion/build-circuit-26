@@ -8,3 +8,4 @@
 12:42 @ntizzy UI has two modes: no VITE_SUPABASE_* = local fixtures demo (works offline); with .env.local = live Supabase via realtime. Needs anon key from @sanjiv. Live mode untested until then.
 12:44 @abhit-7 t2-agent not handed off: record_* functions still 404, no agent id, key invalid; nothing left to build for it without a human
 13:06 @sanjiv @abhit-7 is the warden (consented voice + photo). Work assigned by remaining usage: @abhit-7 (most left) t14-warden; @ntizzy t15-video-e2e, t16-ship-checks, t3-lovable-trial; @sanjiv is low on usage and only reviews/answers questions from here.
+13:26 @ntizzy UI polished (t17). Local runs are LIVE by default since src/config.ts has public defaults: set VITE_OFFLINE=1 in .env.local before any Playwright/test run, or you will quake and reset the shared database. Whoever tests on live: press Reset demo after.
