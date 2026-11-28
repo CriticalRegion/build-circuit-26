@@ -20,7 +20,7 @@ function summary(id: string, status: Record<string, Shown>) {
   const c = { safe: 0, injured: 0, trapped: 0, unreachable: 0, unknown: 0 }
   rs.forEach(r => { c[status[r.id] ?? 'unknown']++ })
   const fill = c.trapped ? '#FF6B6B' : c.injured ? '#F2A33A' : c.unknown ? '#5C6B7A' : '#4CC38A'
-  return { fill, unaccounted: c.unknown, opacity: c.unknown && !c.trapped && !c.injured ? 0.12 : 0.28 }
+  return { fill, unaccounted: c.unknown, opacity: c.unknown && !c.trapped && !c.injured ? 0.3 : 0.45 }
 }
 
 // Count chip at the building's north-west corner: unaccounted residents, or a tick when everyone is accounted for.
@@ -67,7 +67,7 @@ function dotIn(poly: [number, number][], i: number): [number, number] {
 
 export function RosterMap({ status, damaged }: { status: Record<string, Shown>; damaged: Set<string> }) {
   return (
-    <MapContainer center={[51.5262, -0.0735]} zoom={17} scrollWheelZoom={false} className="h-full w-full">
+    <MapContainer center={[51.5264, -0.0753]} zoom={17} scrollWheelZoom={false} className="h-full w-full">
       <NoTabStops />
       <TileLayer attribution="&copy; OpenStreetMap" url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
       {buildings.map(b => {
@@ -76,7 +76,7 @@ export function RosterMap({ status, damaged }: { status: Record<string, Shown>; 
         return (
           <Polygon key={b.id + (hit ? 'd' : '')} positions={b.polygon}
             className={hit ? 'as-quake-flash' : ''}
-            pathOptions={{ color: hit ? '#FF6B6B' : '#A3B2C1', weight: hit ? 2 : 1, dashArray: hit ? '4 3' : undefined, fillColor: sm.fill, fillOpacity: sm.opacity }}>
+            pathOptions={{ color: hit ? '#FF6B6B' : '#14968B', weight: hit ? 3 : 2, dashArray: hit ? '4 3' : undefined, fillColor: sm.fill, fillOpacity: sm.opacity }}>
             <Tooltip sticky>{b.name}{hit ? ', damaged' : ''}: {sm.unaccounted} unaccounted</Tooltip>
           </Polygon>
         )
