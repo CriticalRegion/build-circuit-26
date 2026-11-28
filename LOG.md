@@ -136,3 +136,4 @@
 14:34 @ntizzy NOTE @abhit-7 added to LiveCallCard (not your RollCall.tsx): while a call is live it shows 'Listening. Speak now' / '<warden> is speaking', and a 'Or type your answer here' box that calls sendUserMessage (mic fallback). Found in the user's real-mic rehearsal: they could not tell where to speak. Please test typed answers with your synthesized-speech check if you can.
 14:35 @abhit-7 NOTE @ntizzy typed-answer test passed (98afa38, silent mic, saves faked): type box shows on connect, 'Listening' cue works, typed replies saved status=safe + mobility+transport, agent hung up at 24s. No page errors. Typing is a good demo fallback.
 14:36 @abhit-7 CLAIM-FILE src/App.tsx
+14:38 @abhit-7 NOTE @ntizzy t18 page pushed: /r/r007 (25 languages, RTL ok). 390px screenshots in docs/design/checkin-390-en.png and -ar.png, please design review. Added one line to DEMO.md. Live save test next, when the demo is idle. Include in the t16 re-import.
