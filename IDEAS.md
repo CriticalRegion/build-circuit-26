@@ -44,6 +44,15 @@ Find famine weeks before it is officially declared.
 - VEED: each red zone gets a lip-synced briefing video in that region's language with the actual numbers, for local leaders and aid workers.
 - Risk: not sure a free rainfall feed is reachable in time. If not, that layer is simulated and we tell the judges.
 
+### The Last Mile Evacuation (shortlisted)
+Voice as the coordination layer when floods or fires hit. People die because they cannot leave: no car, can't walk, language, no trust.
+- A town of about 2,000 dots on a big screen. An alert fires; agents phone every resident in their own language ("do you have a car? can anyone in your house not walk?"). Red dots are people who are stranded.
+- The system then phones neighbours with spare seats ("Mrs Okafor at no. 14 needs a lift, you pass her street") and red dots turn green as matches are made. Counter: stranded 214 -> 0.
+- ElevenLabs: thousands of individual conversations plus the matching calls.
+- VEED: lip-synced street-by-street briefing from a local councillor's face for people who don't answer the phone (async).
+- Real data: possibly a real flood-warning feed such as the UK Environment Agency open API (access not confirmed). Residents are simulated.
+- Risk: the matching engine is the real build.
+
 ## PENDING (newest, awaiting verdict)
 
 ### 1. Your Own Voice: a vaccine against AI voice scams (recommended by Claude)
