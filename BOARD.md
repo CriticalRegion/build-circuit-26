@@ -20,7 +20,7 @@
 | t13-sfx | @sanjiv | done | - | public/sfx/quake.mp3 |
 | t14-warden | @abhit-7 | done | - | supabase/functions/render_briefing/index.ts:1 |
 | t15-video-e2e | @ntizzy | done | t14-warden | docs/backup-briefings.md:1 |
-| t16-ship-checks | - | todo | - | do: /hackathon:security-scan after the last push (~15:45), then final npm run lovable-zip + Lovable import + Publish by 16:15; done: scan clean, lovable.app URL live (owner @ntizzy) |
+| t16-ship-checks | @ntizzy | done | - | https://arrival-story-studio.lovable.app |
 | t17-unslop | @ntizzy | done | - | docs/design/after-console-idle-1280.png:1 |
 | t18-resident-checkin | @abhit-7 | done | t2-agent | src/pages/r/ResidentPage.tsx:1 |
 | t10-map-polish | @ntizzy | done | - | src/components/RosterMap.tsx:1 |
