@@ -101,5 +101,5 @@ const agentId = update
   : (await call('POST', '/v1/convai/agents/create', body)).agent_id
 
 console.log('\nagent id:', agentId)
-if (voiceId) console.log('voice id:', voiceId)
+if (voiceId) console.log('voice id:', voiceId, '\nbriefing videos use it too: npx supabase secrets set WARDEN_VOICE_ID=' + voiceId)
 console.log('\nNext: put VITE_ELEVENLABS_AGENT_ID=' + agentId + ' in .env.local')

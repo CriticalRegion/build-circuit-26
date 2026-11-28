@@ -7,6 +7,8 @@ Files
 - Browser: `src/lib/agent/RollCall.tsx` (`RollCallProvider`, `useRollCall`), `languages.ts` (opening line per language), `AgentDevPanel.tsx` (spike/test panel).
 - Backend: `supabase/functions/record_status`, `supabase/functions/record_needs` (insert rows; record_needs also sets `households.pets` when a pet is mentioned and `has_transport=false` on a transport need, so the live call changes the placement).
 
+Warden recording script and rehearsal lines: `demo-call.md`.
+
 ## Spike in 6 steps
 1. `ELEVENLABS_API_KEY=sk_... node agent/setup.mjs --warden "<teammate's first name>"`
    - Warden voice (consented teammate, 30 s+ clean speech): add `--voice-sample warden.m4a`.
