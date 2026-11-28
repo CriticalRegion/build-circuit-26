@@ -80,6 +80,7 @@ const body = {
       },
     },
     tts: {
+      expressive_mode: false, // plain delivery: no [happy]-style tags on a disaster call
       ...(voiceId ? { voice_id: voiceId } : {}),
       ...(opt('--tts-model') ? { model_id: opt('--tts-model') } : {}),
     },
