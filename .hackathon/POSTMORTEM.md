@@ -6,6 +6,7 @@ Sources: the team's own notes after the event, `.hackathon/PLAN.md`, `IDEAS.md`,
 ## Result
 
 - **1st place, Voice + video agents track (ElevenLabs + VEED), £1,000.**
+- No overall or other prizes.
 - Track judge: Sarwech Shar (VEED).
 - Format: a 3-minute slot, made up of a 2-minute live demo and 1 minute of Q&A. Building stopped at 16:30, finalist demos were at 18:30 and winners were announced at 19:30.
 
@@ -18,11 +19,11 @@ Sources: the team's own notes after the event, `.hackathon/PLAN.md`, `IDEAS.md`,
 - **Languages:** 25 languages for calls and briefings, all call-tested by 14:19. The briefing follows the language of the live call.
 - **Stack:** Vite, React 19, TypeScript, Tailwind 4 and shadcn/ui. Supabase handled Postgres, realtime and Edge Functions. The map is Leaflet on OSM. Calls go through ElevenLabs Agents (`@elevenlabs/react`, client tools). ElevenLabs also supplied TTS and the sound effects for the quake rumble, tick and chime. Videos are rendered with VEED Fabric through an Edge Function. Deployment was a ZIP import into Lovable.
 - **Real:** the roll-call agent in the warden's cloned voice, status and needs writes, realtime map, allocation engine, atomic holds, re-plan, coordinator approval, live VEED renders (about 50–90 s each), reunion matching and confirm (`find_person`, `confirm_reunion`) and the reunion video.
-- **Simulated (marked FAKE: in the code and labelled in the demo):** the quake trigger, the 340 residents and 3 providers with their rooms (fixtures), the background calls (replayed transcripts), the room withdrawal (a button, not a provider call), booking and transport, and the arrivals on `/audit`. We also had 10 pre-rendered backup briefings ready.
+- **Simulated (marked FAKE: in the code and labelled in the demo):** the quake trigger, the 340 residents and 3 providers with their rooms (fixtures), the background calls (replayed transcripts), the room withdrawal (a button, not a provider call), booking and transport, and the arrivals on `/audit`. We also had 10 pre-rendered backup briefings ready. Nothing else in the demo was simulated.
 
 ## Why we won
 
-This is the team's own reading. We have no recorded feedback from the judges.
+This is the team's own reading. The judges gave no feedback we can quote.
 
 1. **The problem was real and emotionally strong.** The app helps people in a crisis, and showing impact on a viable problem mattered more than showing off technically.
 2. **It was original.** It combined useful features the judges hadn't seen together: roll call, needs, shelter matching, reunions and personal videos. It was not a demo of a single API.
@@ -59,6 +60,7 @@ All times are on the day. Log and commit times come from the repo.
 | 16:00 | Freeze planned. Pushes continued at 16:05, 16:09 and 16:21 (a fixtures contract change) |
 | 16:13 | Last DEMO GREEN (localhost, DB reset to 340) |
 | 16:30 | Building stopped |
+| unknown | Submitted (time not recorded) |
 | 18:30 / 19:30 | Finalist demos / winners |
 
 ## What worked
