@@ -125,7 +125,8 @@ export function useRollCall() {
         ...vars,
       },
       overrides: {
-        agent: { language, firstMessage: opening },
+        // The SDK's type lags the API: every Lang is accepted as an agent language preset.
+        agent: { language: language as 'en', firstMessage: opening },
         ...(WARDEN_VOICE_ID ? { tts: { voiceId: WARDEN_VOICE_ID } } : {}),
       },
       clientTools: {

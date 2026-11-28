@@ -5,7 +5,10 @@
 // buildings, households, residents, statuses, needs, providers, rooms,
 // placements, briefings. Columns are the snake_case form of each field.
 
-export type Lang = 'en' | 'bn' | 'tr' | 'pl' | 'so' | 'es'
+export type Lang =
+  | 'en' | 'bn' | 'tr' | 'pl' | 'so' | 'es'
+  | 'ar' | 'pt' | 'fr' | 'zh' | 'ja' | 'hi' | 'ur' | 'ne' | 'id' | 'fil'
+  | 'vi' | 'th' | 'my' | 'ms' | 'ta' | 'fa' | 'ps' | 'sw' | 'am'
 
 export interface Building {
   id: string // "b01".."b12"

@@ -16,13 +16,17 @@ async function store(sb: SupabaseClient, path: string, bytes: Uint8Array, type: 
   return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl
 }
 
-async function tts(text: string): Promise<Uint8Array> {
+// Voice model per language, checked by transcribing the output: multilingual v2 where it speaks the
+// language, v4 for Burmese and Amharic (wrong on v3), v3 for the rest.
+const V4 = ['my', 'am']
+const MULTILINGUAL_V2 = ['en', 'ar', 'es', 'pt', 'fr', 'zh', 'ja', 'hi', 'id', 'fil', 'ms', 'ta', 'tr', 'pl']
+
+async function tts(text: string, language: string): Promise<Uint8Array> {
   const voice = Deno.env.get('WARDEN_VOICE_ID') ?? STOCK_VOICE
   const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=mp3_44100_128`, {
     method: 'POST',
     headers: { 'xi-api-key': Deno.env.get('ELEVENLABS_API_KEY')!, 'Content-Type': 'application/json' },
-    // Multilingual model so Bengali, Turkish and Polish households hear their own language.
-    body: JSON.stringify({ text, model_id: 'eleven_multilingual_v2' }),
+    body: JSON.stringify({ text, model_id: V4.includes(language) ? 'eleven_v4' : MULTILINGUAL_V2.includes(language) ? 'eleven_multilingual_v2' : 'eleven_v3' }),
   })
   if (!res.ok) throw new Error(`elevenlabs ${res.status}: ${await res.text()}`)
   return new Uint8Array(await res.arrayBuffer())
@@ -42,7 +46,7 @@ serve(async (sb, body) => {
   try {
     await set({ status: 'rendering' })
     let audioUrl: string | null = b.audio_url
-    if (!audioUrl) audioUrl = await store(sb, `${b.id}.mp3`, await tts(b.script), 'audio/mpeg')
+    if (!audioUrl) audioUrl = await store(sb, `${b.id}.mp3`, await tts(b.script, b.language), 'audio/mpeg')
     await set({ audio_url: audioUrl })
 
     const photo = Deno.env.get('WARDEN_PHOTO_URL')

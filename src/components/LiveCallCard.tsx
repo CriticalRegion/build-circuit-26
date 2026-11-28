@@ -1,20 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
 import scenario from '@contracts/fixtures/scenario.json'
+import { LANG_NAME as LANG } from '@/lib/agent/languages'
 import { useRollCall as useCall, WARDEN_NAME } from '@/lib/agent/RollCall'
 import { residents } from '@/lib/rollcall'
-import type { StatusState } from '@contracts/types'
+import type { Lang, StatusState } from '@contracts/types'
 import { Heading } from '@/components/Heading'
 
 const judge = residents.find(r => r.id === scenario.judgeResidentId)!
-const LANG: Record<string, string> = { en: 'English', bn: 'Bengali', tr: 'Turkish', pl: 'Polish', so: 'Somali', es: 'Spanish' }
-const LANGS = ['en', 'tr', 'pl', 'bn'] as const
+const LANGS = (Object.keys(LANG) as Lang[]).sort((a, b) => LANG[a].localeCompare(LANG[b]))
 const clock = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
 
 export function LiveCallCard() {
   const call = useCall()
   const [err, setErr] = useState<string | null>(null)
-  const q = new URLSearchParams(location.search).get('lang') as (typeof LANGS)[number] | null
-  const [lang, setLang] = useState<(typeof LANGS)[number]>(q && LANGS.includes(q) ? q : 'en')
+  const q = new URLSearchParams(location.search).get('lang') as Lang | null
+  const [lang, setLang] = useState<Lang>(q && LANGS.includes(q) ? q : 'en')
   const seen = useRef(0)
   const live = call.status === 'connected'
   // Without Supabase the agent only answers "saved"; mirror its tool results onto the local map.
@@ -44,12 +44,14 @@ export function LiveCallCard() {
     <section className="p-6 border-b border-rule">
       <Heading title="Live call"><span className="tag">Live</span></Heading>
       {call.status === 'disconnected' && <p className="text-row text-ink-muted mt-3">Call {judge.name}, {judge.flat}, in {LANG[lang]} in {WARDEN_NAME}'s voice. This call says it is automated.</p>}
-      {call.status === 'disconnected' && <div className="flex gap-4 mt-3 text-row" role="group" aria-label="Call language">{LANGS.map(l => <button key={l} onClick={() => setLang(l)} aria-pressed={l === lang} className={l === lang ? 'font-semibold underline underline-offset-4' : 'text-ink-muted hover:text-ink'}>{LANG[l]}</button>)}</div>}
+      {call.status === 'disconnected' && <label className="flex items-center gap-3 mt-3 text-row">Call language
+        <select value={lang} onChange={e => setLang(e.target.value as Lang)} className="border border-ink rounded-[4px] bg-white px-3 py-2">{LANGS.map(l => <option key={l} value={l}>{LANG[l]}</option>)}</select>
+      </label>}
       {call.status === 'connecting' && <p className="text-row mt-3">Connecting the call</p>}
       {live && <p className="text-row mt-3">Live call with {judge.name}. Speaking {LANG[lang]} in {WARDEN_NAME}'s voice. This call says it is automated.</p>}
       {need && <p className="text-row font-semibold mt-3">Need logged: {need.detail}, {clock()}</p>}
       {err && <p className="text-row text-trapped mt-3" role="alert">{err}</p>}
-      {call.transcript.length > 0 && <p className="text-meta text-ink-muted mt-2 line-clamp-2">{call.transcript.at(-1)!.text}</p>}
+      {call.transcript.length > 0 && <p dir="auto" className="text-meta text-ink-muted mt-2 line-clamp-2">{call.transcript.at(-1)!.text}</p>}
       {live
         ? <button className="btn btn-outline mt-4" onClick={call.end}>End call</button>
         : <button disabled={call.status === 'connecting'} className="btn btn-outline mt-4" onClick={start}>Start live call</button>}

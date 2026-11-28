@@ -62,7 +62,7 @@ const body = {
   name: 'Aftershock roll call',
   conversation_config: {
     // The extra languages a call can be switched to (keys match Lang in contracts/types.ts).
-    language_presets: Object.fromEntries(['bn', 'tr', 'pl', 'so', 'es'].map((l) => [l, { overrides: { agent: {} } }])),
+    language_presets: Object.fromEntries(['bn', 'tr', 'pl', 'so', 'es', 'ar', 'pt', 'fr', 'zh', 'ja', 'hi', 'ur', 'ne', 'id', 'fil', 'vi', 'th', 'my', 'ms', 'ta', 'fa', 'ps', 'sw', 'am'].map((l) => [l, { overrides: { agent: {} } }])),
     agent: {
       first_message: `Hello {{resident_name}}, this is an automated call on behalf of {{warden_name}}, your building warden, after the earthquake. Are you safe?`,
       language: 'en',

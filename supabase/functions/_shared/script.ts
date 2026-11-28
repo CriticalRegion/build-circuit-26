@@ -3,7 +3,7 @@
 // and these fixed sentences are the pre-approved template.
 // UNCHECKED: translations are not yet reviewed by native speakers. Ask a speaker before real use.
 
-export type ScriptLang = 'en' | 'bn' | 'tr' | 'pl' | 'so' | 'es'
+export type ScriptLang = 'en' | 'bn' | 'tr' | 'pl' | 'so' | 'es' | 'ar' | 'pt' | 'fr' | 'zh' | 'ja' | 'hi' | 'ur' | 'ne' | 'id' | 'fil' | 'vi' | 'th' | 'my' | 'ms' | 'ta' | 'fa' | 'ps' | 'sw' | 'am'
 type Transport = 'none' | 'provider_pickup' | 'volunteer_lift'
 
 interface Template {
@@ -99,6 +99,291 @@ const T: Record<ScriptLang, Template> = {
       'Front desk, ask for Aftershock': 'en recepción, pregunte por Aftershock',
       'Main hall entrance, Shoreditch High St': 'entrada del salón principal, Shoreditch High Street',
       'Reception, show your text message': 'en recepción, muestre su mensaje de texto',
+    },
+  },
+  ar: {
+    intro: (n, d) => `مرحبًا ${n}. هذه رسالة آلية نيابةً عن مسؤول المبنى. لديك مكان آمن للمبيت الليلة في ${d}.`,
+    how: {
+      provider_pickup: 'ستأتي سيارة من الفندق لتقلّك من أمام المبنى.',
+      volunteer_lift: 'سيأتي سائق متطوع ليقلّك من أمام المبنى.',
+      none: 'يمكنك الذهاب سيرًا على الأقدام، أو برفقة شخص تثق به.',
+    },
+    arrive: (c) => `عند وصولك: ${c}.`,
+    close: 'خذ أدويتك ووثائقك إن استطعت ذلك بأمان.',
+    checkin: {
+      'Front desk, ask for Aftershock': 'مكتب الاستقبال، اسأل عن Aftershock',
+      'Main hall entrance, Shoreditch High St': 'مدخل القاعة الرئيسية، Shoreditch High Street',
+      'Reception, show your text message': 'الاستقبال، أظهر رسالتك النصية',
+    },
+  },
+  pt: {
+    intro: (n, d) => `Olá, ${n}. Esta é uma mensagem automática em nome do responsável pelo seu prédio. Há um lugar seguro para você passar esta noite: ${d}.`,
+    how: {
+      provider_pickup: 'Um carro do hotel vai buscar você na porta do seu prédio.',
+      volunteer_lift: 'Um motorista voluntário vai buscar você na porta do seu prédio.',
+      none: 'Você pode ir a pé ou com alguém de confiança.',
+    },
+    arrive: (c) => `Ao chegar: ${c}.`,
+    close: 'Se puder fazer isso com segurança, leve seus remédios e documentos.',
+    checkin: {
+      'Front desk, ask for Aftershock': 'na recepção, pergunte por Aftershock',
+      'Main hall entrance, Shoreditch High St': 'entrada do salão principal, Shoreditch High Street',
+      'Reception, show your text message': 'na recepção, mostre sua mensagem de texto',
+    },
+  },
+  fr: {
+    intro: (n, d) => `Bonjour ${n}. Ceci est un message automatique de la part du responsable de votre immeuble. Un lieu sûr vous attend pour cette nuit : ${d}.`,
+    how: {
+      provider_pickup: 'Une voiture de l\'hôtel viendra vous chercher devant votre immeuble.',
+      volunteer_lift: 'Un chauffeur bénévole viendra vous chercher devant votre immeuble.',
+      none: 'Vous pouvez vous y rendre à pied ou avec une personne de confiance.',
+    },
+    arrive: (c) => `À votre arrivée: ${c}.`,
+    close: 'Prenez vos médicaments et vos papiers si vous pouvez le faire sans danger.',
+    checkin: {
+      'Front desk, ask for Aftershock': 'à l\'accueil, demandez Aftershock',
+      'Main hall entrance, Shoreditch High St': 'entrée de la grande salle, Shoreditch High Street',
+      'Reception, show your text message': 'à la réception, montrez votre SMS',
+    },
+  },
+  zh: {
+    intro: (n, d) => `${n}您好。这是代表您楼栋管理员发出的自动消息。今晚您可以在这个安全地点住宿：${d}。`,
+    how: {
+      provider_pickup: '酒店会派车到您楼下接您。',
+      volunteer_lift: '一位志愿者司机会到您楼下接您。',
+      none: '您可以步行前往，或请信任的人陪您一起去。',
+    },
+    arrive: (c) => `到达后: ${c}.`,
+    close: '如果能安全做到，请带上药品和证件。',
+    checkin: {
+      'Front desk, ask for Aftershock': '前台，请询问 Aftershock',
+      'Main hall entrance, Shoreditch High St': '大厅主入口，Shoreditch High Street',
+      'Reception, show your text message': '接待处，请出示您的短信',
+    },
+  },
+  ja: {
+    intro: (n, d) => `${n}さん、こんにちは。建物の管理担当者に代わる自動メッセージです。今夜は安全な滞在先があります。場所は${d}です。`,
+    how: {
+      provider_pickup: 'ホテルの車が建物の前までお迎えに行きます。',
+      volunteer_lift: 'ボランティアの運転手が建物の前までお迎えに行きます。',
+      none: '歩いて行くか、信頼できる人と一緒に行ってください。',
+    },
+    arrive: (c) => `到着したら: ${c}.`,
+    close: '安全にできる場合は、薬と身分証などの書類をお持ちください。',
+    checkin: {
+      'Front desk, ask for Aftershock': 'フロントでAftershockとお伝えください',
+      'Main hall entrance, Shoreditch High St': 'メインホールの入口、Shoreditch High Street',
+      'Reception, show your text message': '受付でテキストメッセージを見せてください',
+    },
+  },
+  hi: {
+    intro: (n, d) => `नमस्ते ${n}। यह आपकी इमारत के वार्डन की ओर से एक स्वचालित संदेश है। आज रात आपके ठहरने के लिए एक सुरक्षित जगह है: ${d}।`,
+    how: {
+      provider_pickup: 'होटल की एक गाड़ी आपको आपकी इमारत के बाहर से ले जाएगी।',
+      volunteer_lift: 'एक स्वयंसेवक ड्राइवर आपको आपकी इमारत के बाहर से ले जाएगा।',
+      none: 'आप पैदल जा सकते हैं, या किसी भरोसेमंद व्यक्ति के साथ जा सकते हैं।',
+    },
+    arrive: (c) => `पहुँचने पर: ${c}.`,
+    close: 'अगर सुरक्षित रूप से कर सकें, तो अपनी दवाइयाँ और दस्तावेज़ साथ लें।',
+    checkin: {
+      'Front desk, ask for Aftershock': 'फ्रंट डेस्क पर Aftershock के बारे में पूछें',
+      'Main hall entrance, Shoreditch High St': 'मुख्य हॉल का प्रवेश द्वार, Shoreditch High Street',
+      'Reception, show your text message': 'रिसेप्शन पर अपना टेक्स्ट संदेश दिखाएँ',
+    },
+  },
+  ur: {
+    intro: (n, d) => `ہیلو ${n}۔ یہ آپ کی عمارت کے وارڈن کی طرف سے ایک خودکار پیغام ہے۔ آج رات آپ کے ٹھہرنے کے لیے ایک محفوظ جگہ ہے: ${d}۔`,
+    how: {
+      provider_pickup: 'ہوٹل کی ایک گاڑی آپ کو آپ کی عمارت کے باہر سے لے جائے گی۔',
+      volunteer_lift: 'ایک رضاکار ڈرائیور آپ کو آپ کی عمارت کے باہر سے لے جائے گا۔',
+      none: 'آپ پیدل جا سکتے ہیں یا کسی قابلِ اعتماد شخص کے ساتھ جا سکتے ہیں۔',
+    },
+    arrive: (c) => `پہنچنے پر: ${c}.`,
+    close: 'اگر محفوظ طریقے سے ممکن ہو تو اپنی دوائیں اور دستاویزات ساتھ لے لیں۔',
+    checkin: {
+      'Front desk, ask for Aftershock': 'فرنٹ ڈیسک پر Aftershock کے بارے میں پوچھیں',
+      'Main hall entrance, Shoreditch High St': 'مرکزی ہال کا داخلی دروازہ، Shoreditch High Street',
+      'Reception, show your text message': 'استقبالیہ پر اپنا ٹیکسٹ پیغام دکھائیں',
+    },
+  },
+  ne: {
+    intro: (n, d) => `नमस्ते ${n}। यो तपाईंको भवनका वार्डेनको तर्फबाट स्वचालित सन्देश हो। आज राति तपाईं बस्नका लागि सुरक्षित ठाउँ छ: ${d}।`,
+    how: {
+      provider_pickup: 'होटलको गाडीले तपाईंलाई तपाईंको भवन बाहिरबाट लैजानेछ।',
+      volunteer_lift: 'एक स्वयंसेवी चालकले तपाईंलाई तपाईंको भवन बाहिरबाट लैजानेछन्।',
+      none: 'तपाईं हिँडेर जान सक्नुहुन्छ, वा आफूले भरोसा गर्ने व्यक्तिसँग जान सक्नुहुन्छ।',
+    },
+    arrive: (c) => `पुगेपछि: ${c}.`,
+    close: 'सुरक्षित रूपमा सम्भव भए आफ्ना औषधि र कागजात साथमा लिनुहोस्।',
+    checkin: {
+      'Front desk, ask for Aftershock': 'फ्रन्ट डेस्कमा Aftershock बारे सोध्नुहोस्',
+      'Main hall entrance, Shoreditch High St': 'मुख्य हलको प्रवेशद्वार, Shoreditch High Street',
+      'Reception, show your text message': 'रिसेप्सनमा आफ्नो टेक्स्ट सन्देश देखाउनुहोस्',
+    },
+  },
+  id: {
+    intro: (n, d) => `Halo ${n}. Ini pesan otomatis atas nama penanggung jawab gedung Anda. Ada tempat aman untuk Anda menginap malam ini di ${d}.`,
+    how: {
+      provider_pickup: 'Mobil dari hotel akan menjemput Anda di depan gedung Anda.',
+      volunteer_lift: 'Pengemudi relawan akan menjemput Anda di depan gedung Anda.',
+      none: 'Anda bisa berjalan kaki, atau pergi bersama orang yang Anda percaya.',
+    },
+    arrive: (c) => `Saat tiba: ${c}.`,
+    close: 'Bawa obat dan dokumen Anda jika bisa dilakukan dengan aman.',
+    checkin: {
+      'Front desk, ask for Aftershock': 'di meja depan, tanyakan Aftershock',
+      'Main hall entrance, Shoreditch High St': 'pintu masuk aula utama, Shoreditch High Street',
+      'Reception, show your text message': 'di resepsionis, tunjukkan pesan teks Anda',
+    },
+  },
+  fil: {
+    intro: (n, d) => `Hello ${n}. Awtomatikong mensahe ito sa ngalan ng tagapangasiwa ng inyong gusali. May ligtas kang matutuluyan ngayong gabi sa ${d}.`,
+    how: {
+      provider_pickup: 'May sasakyan mula sa hotel na susundo sa iyo sa labas ng inyong gusali.',
+      volunteer_lift: 'May boluntaryong drayber na susundo sa iyo sa labas ng inyong gusali.',
+      none: 'Maaari kang maglakad, o sumama sa taong pinagkakatiwalaan mo.',
+    },
+    arrive: (c) => `Pagdating mo: ${c}.`,
+    close: 'Dalhin ang iyong mga gamot at dokumento kung ligtas itong magagawa.',
+    checkin: {
+      'Front desk, ask for Aftershock': 'sa front desk, itanong ang Aftershock',
+      'Main hall entrance, Shoreditch High St': 'pasukan ng pangunahing bulwagan, Shoreditch High Street',
+      'Reception, show your text message': 'sa reception, ipakita ang iyong text message',
+    },
+  },
+  vi: {
+    intro: (n, d) => `Xin chào ${n}. Đây là tin nhắn tự động thay mặt người quản lý tòa nhà của bạn. Tối nay bạn có chỗ ở an toàn tại ${d}.`,
+    how: {
+      provider_pickup: 'Xe của khách sạn sẽ đón bạn ngay bên ngoài tòa nhà.',
+      volunteer_lift: 'Một tài xế tình nguyện sẽ đón bạn ngay bên ngoài tòa nhà.',
+      none: 'Bạn có thể đi bộ đến đó, hoặc đi cùng người bạn tin tưởng.',
+    },
+    arrive: (c) => `Khi đến nơi: ${c}.`,
+    close: 'Hãy mang theo thuốc và giấy tờ nếu có thể làm việc đó an toàn.',
+    checkin: {
+      'Front desk, ask for Aftershock': 'quầy lễ tân, hỏi về Aftershock',
+      'Main hall entrance, Shoreditch High St': 'lối vào hội trường chính, Shoreditch High Street',
+      'Reception, show your text message': 'quầy tiếp tân, đưa tin nhắn của bạn ra',
+    },
+  },
+  th: {
+    intro: (n, d) => `สวัสดี ${n} นี่คือข้อความอัตโนมัติในนามของผู้ดูแลอาคารของคุณ คืนนี้มีที่พักที่ปลอดภัยสำหรับคุณที่ ${d}`,
+    how: {
+      provider_pickup: 'รถของโรงแรมจะมารับคุณที่หน้าอาคาร',
+      volunteer_lift: 'คนขับอาสาสมัครจะมารับคุณที่หน้าอาคาร',
+      none: 'คุณเดินไปได้ หรือไปกับคนที่คุณไว้ใจ',
+    },
+    arrive: (c) => `เมื่อไปถึง: ${c}.`,
+    close: 'หากทำได้อย่างปลอดภัย ให้นำยาและเอกสารของคุณไปด้วย',
+    checkin: {
+      'Front desk, ask for Aftershock': 'ที่เคาน์เตอร์ด้านหน้า ให้ถามหา Aftershock',
+      'Main hall entrance, Shoreditch High St': 'ทางเข้าห้องโถงใหญ่ Shoreditch High Street',
+      'Reception, show your text message': 'ที่แผนกต้อนรับ ให้แสดงข้อความของคุณ',
+    },
+  },
+  my: {
+    intro: (n, d) => `မင်္ဂလာပါ ${n}။ သင့်အဆောက်အအုံ တာဝန်ခံကိုယ်စား အလိုအလျောက် စာတို ဖြစ်ပါတယ်။ ဒီည သင်နေရန် ဘေးကင်းသော နေရာမှာ ${d} ဖြစ်ပါတယ်။`,
+    how: {
+      provider_pickup: 'ဟိုတယ်ကားက သင့်အဆောက်အအုံ အပြင်မှာ လာကြိုပါမယ်။',
+      volunteer_lift: 'စေတနာ့ဝန်ထမ်း ယာဉ်မောင်းက သင့်အဆောက်အအုံ အပြင်မှာ လာကြိုပါမယ်။',
+      none: 'လမ်းလျှောက်သွားနိုင်ပါတယ်၊ သို့မဟုတ် ယုံကြည်ရသူနဲ့ အတူသွားပါ။',
+    },
+    arrive: (c) => `ရောက်သောအခါ: ${c}.`,
+    close: 'ဘေးကင်းစွာ လုပ်နိုင်ပါက ဆေးဝါးနဲ့ စာရွက်စာတမ်းများ ယူသွားပါ။',
+    checkin: {
+      'Front desk, ask for Aftershock': 'ရှေ့ကောင်တာတွင် Aftershock ကို မေးပါ',
+      'Main hall entrance, Shoreditch High St': 'ခန်းမကြီး ဝင်ပေါက်၊ Shoreditch High Street',
+      'Reception, show your text message': 'ဧည့်ကြိုကောင်တာတွင် သင့်စာတိုကို ပြပါ',
+    },
+  },
+  ms: {
+    intro: (n, d) => `Helo ${n}. Ini mesej automatik bagi pihak warden bangunan anda. Ada tempat selamat untuk anda bermalam di ${d}.`,
+    how: {
+      provider_pickup: 'Kereta dari hotel akan mengambil anda di luar bangunan anda.',
+      volunteer_lift: 'Pemandu sukarelawan akan mengambil anda di luar bangunan anda.',
+      none: 'Anda boleh berjalan kaki, atau pergi bersama orang yang anda percayai.',
+    },
+    arrive: (c) => `Apabila tiba: ${c}.`,
+    close: 'Bawa ubat dan dokumen anda jika boleh dilakukan dengan selamat.',
+    checkin: {
+      'Front desk, ask for Aftershock': 'di kaunter hadapan, tanya tentang Aftershock',
+      'Main hall entrance, Shoreditch High St': 'pintu masuk dewan utama, Shoreditch High Street',
+      'Reception, show your text message': 'di kaunter penerimaan, tunjukkan mesej teks anda',
+    },
+  },
+  ta: {
+    intro: (n, d) => `வணக்கம் ${n}. இது உங்கள் கட்டடப் பொறுப்பாளர் சார்பில் அனுப்பப்படும் தானியங்கிச் செய்தி. இன்று இரவு நீங்கள் தங்க பாதுகாப்பான இடம்: ${d}.`,
+    how: {
+      provider_pickup: 'ஹோட்டல் வாகனம் உங்கள் கட்டடத்துக்கு வெளியே வந்து உங்களை அழைத்துச் செல்லும்.',
+      volunteer_lift: 'தன்னார்வ ஓட்டுநர் உங்கள் கட்டடத்துக்கு வெளியே வந்து உங்களை அழைத்துச் செல்வார்.',
+      none: 'நீங்கள் நடந்து செல்லலாம், அல்லது நம்பிக்கையான ஒருவருடன் செல்லலாம்.',
+    },
+    arrive: (c) => `நீங்கள் சென்றடைந்ததும்: ${c}.`,
+    close: 'பாதுகாப்பாக முடிந்தால் உங்கள் மருந்துகளையும் ஆவணங்களையும் எடுத்துச் செல்லுங்கள்.',
+    checkin: {
+      'Front desk, ask for Aftershock': 'முன்பக்க மேசையில் Aftershock பற்றிக் கேளுங்கள்',
+      'Main hall entrance, Shoreditch High St': 'பிரதான மண்டப நுழைவாயில், Shoreditch High Street',
+      'Reception, show your text message': 'வரவேற்பறையில் உங்கள் குறுஞ்செய்தியைக் காட்டுங்கள்',
+    },
+  },
+  fa: {
+    intro: (n, d) => `سلام ${n}. این پیام خودکار از طرف مسئول ساختمان شما است. امشب جای امنی برای اقامت شما هست: ${d}.`,
+    how: {
+      provider_pickup: 'خودرویی از هتل شما را از جلوی ساختمانتان سوار می‌کند.',
+      volunteer_lift: 'یک راننده داوطلب شما را از جلوی ساختمانتان سوار می‌کند.',
+      none: 'می‌توانید پیاده بروید یا همراه کسی که به او اعتماد دارید.',
+    },
+    arrive: (c) => `وقتی رسیدید: ${c}.`,
+    close: 'اگر بدون خطر ممکن است، داروها و مدارکتان را همراه ببرید.',
+    checkin: {
+      'Front desk, ask for Aftershock': 'در میز پذیرش، سراغ Aftershock را بگیرید',
+      'Main hall entrance, Shoreditch High St': 'ورودی سالن اصلی، Shoreditch High Street',
+      'Reception, show your text message': 'در پذیرش، پیامک خود را نشان دهید',
+    },
+  },
+  ps: {
+    intro: (n, d) => `سلام ${n}. دا ستاسو د ودانۍ د مسؤل له خوا اتومات پیغام دی. نن شپه ستاسو لپاره خوندي ځای شته: ${d}.`,
+    how: {
+      provider_pickup: 'د هوټل موټر به تاسو ستاسو د ودانۍ له مخې واخلي.',
+      volunteer_lift: 'یو رضاکار چلوونکی به تاسو ستاسو د ودانۍ له مخې واخلي.',
+      none: 'تاسو پلي تللی شئ، یا د یو باوري کس سره لاړ شئ.',
+    },
+    arrive: (c) => `کله چې ورسېدئ: ${c}.`,
+    close: 'که په خوندي ډول ممکن وي، خپل درمل او اسناد درسره واخلئ.',
+    checkin: {
+      'Front desk, ask for Aftershock': 'د مخې په مېز کې د Aftershock پوښتنه وکړئ',
+      'Main hall entrance, Shoreditch High St': 'د اصلي تالار دروازه، Shoreditch High Street',
+      'Reception, show your text message': 'په استقبالیه کې خپل لیکلی پیغام وښایئ',
+    },
+  },
+  sw: {
+    intro: (n, d) => `Habari ${n}. Huu ni ujumbe wa kiotomatiki kwa niaba ya msimamizi wa jengo lako. Una mahali salama pa kulala usiku huu: ${d}.`,
+    how: {
+      provider_pickup: 'Gari kutoka hotelini litakuchukua nje ya jengo lako.',
+      volunteer_lift: 'Dereva wa kujitolea atakuchukua nje ya jengo lako.',
+      none: 'Unaweza kutembea kwa miguu, au kwenda na mtu unayemwamini.',
+    },
+    arrive: (c) => `Ukifika: ${c}.`,
+    close: 'Chukua dawa na hati zako ikiwa unaweza kufanya hivyo kwa usalama.',
+    checkin: {
+      'Front desk, ask for Aftershock': 'dawati la mbele, ulizia Aftershock',
+      'Main hall entrance, Shoreditch High St': 'mlango wa ukumbi mkuu, Shoreditch High Street',
+      'Reception, show your text message': 'mapokezi, onyesha ujumbe wako wa maandishi',
+    },
+  },
+  am: {
+    intro: (n, d) => `ሰላም ${n}። ይህ የሕንፃዎን ኃላፊ በመወከል የተላከ አውቶማቲክ መልእክት ነው። ዛሬ ማታ የሚያድሩበት ደህንነቱ የተጠበቀ ቦታ አለ፦ ${d}።`,
+    how: {
+      provider_pickup: 'ከሆቴሉ መኪና ከሕንፃዎ ውጭ ይወስድዎታል።',
+      volunteer_lift: 'በጎ ፈቃደኛ ሹፌር ከሕንፃዎ ውጭ ይወስድዎታል።',
+      none: 'በእግር መሄድ ወይም ከሚያምኑት ሰው ጋር መሄድ ይችላሉ።',
+    },
+    arrive: (c) => `ሲደርሱ: ${c}.`,
+    close: 'በደህና ማድረግ ከቻሉ መድኃኒቶችዎንና ሰነዶችዎን ይዘው ይሂዱ።',
+    checkin: {
+      'Front desk, ask for Aftershock': 'በመግቢያው ዴስክ ስለ Aftershock ይጠይቁ',
+      'Main hall entrance, Shoreditch High St': 'የዋናው አዳራሽ መግቢያ፣ Shoreditch High Street',
+      'Reception, show your text message': 'በእንግዳ መቀበያ የጽሑፍ መልእክትዎን ያሳዩ',
     },
   },
 }
