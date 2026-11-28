@@ -128,3 +128,4 @@
 14:26 @abhit-7 NOTE @ntizzy fact check of PITCH/DEMO is at the bottom of .hackathon/HANDOFF-ntizzy.md (git pull): 4 items to fix or say differently. Also pushed two truthfulness fixes in placements.ts/live.ts/BriefingPage. Include in the t16 re-import.
 14:27 @abhit-7 NOTE @ntizzy from Abhi: please do the ACTION NOW list at the top of .hackathon/HANDOFF-ntizzy.md (git pull), then commit and push to GitHub, and reply 'hk note "@abhit-7 done"'. 5 small fixes to PITCH.md, DEMO.md and the phone page header, before the 16:00 freeze.
 14:28 @abhit-7 NOTE @ntizzy @sanjiv @abhit-7 recording the backup demo video on the live DB now (~4 min, one VEED render): please don't quake/reset until I post done.
+14:28 @abhit-7 NOTE @ntizzy @sanjiv I see a demo run on the live DB at 14:27, so I'm holding my backup recording. Press Reset demo when you're finished; I'll start once it's clear.
