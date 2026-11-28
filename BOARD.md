@@ -30,3 +30,4 @@
 | t14-audit-mock | - | todo | t10-ui-restyle | (owner @ntizzy, only if ahead) panel labelled FAKE: 'Day 3: did the aid arrive?' as the closing beat |
 | t12-reunion-video | - | todo | - | (owner @sanjiv) VEED render for a confirmed reunion (warden face, relative's language: '<name> is safe at <destination>. They asked me to tell you: <message>'), reuse t5 tts/veed functions, plus a pre-rendered backup |
 | t16-demo-safety | - | todo | - | (owner @sanjiv, CRITICAL) record backup video of the full 2-minute demo by 15:35 and run /hackathon:demo-check; Lovable import/publish already started by @ntizzy (t16-ship-checks), finish it only if @ntizzy hands over |
+| t15-captions | - | todo | t12-reunion-video | (owner @sanjiv, only if ahead) captions on briefing video |
