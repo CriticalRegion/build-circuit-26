@@ -145,8 +145,9 @@ function CheckIn({ resident, lang, t }: { resident: Resident; lang: Lang; t: Cop
   }
   const choice = status && CHOICES.find(c => c.state === status.state)!
 
-  const [tab, setTab] = useState<'home' | 'talk' | 'map' | 'place' | 'family'>('home')
+  const [tab, setTab] = useState<'home' | 'talk' | 'map' | 'family'>('home')
   const media = useBriefingMedia(resident.householdId)
+  const hasVideo = !!(media?.video || media?.audio)
   const navBtn = (id: typeof tab, label: string, Icon: LucideIcon) => (
     <button type="button" onClick={() => setTab(id)} aria-current={tab === id ? 'page' : undefined}
       className={`flex-1 min-w-0 h-full flex flex-col items-center justify-center gap-0.5 text-[11px] leading-tight font-semibold whitespace-nowrap ${tab === id ? 'text-[#0F766E]' : 'text-ink-muted'}`}>
@@ -160,36 +161,44 @@ function CheckIn({ resident, lang, t }: { resident: Resident; lang: Lang; t: Cop
         <div className="h-full flex w-[calc(50%-38px)]">
           {navBtn('home', 'Check in', ClipboardCheck)}
           {navBtn('talk', 'Talk', Headset)}
-          {navBtn('place', 'My place', House)}
         </div>
         <div className="w-[76px] flex justify-center"><SOS lang={lang} variant="nav" /></div>
         <div className="h-full flex w-[calc(50%-38px)]">
           {navBtn('map', 'Map', MapIcon)}
-          {navBtn('family', 'Family', Users)}
+          <div className="relative flex-1 h-full flex">
+            {navBtn('family', 'Family', Users)}
+            {hasVideo && tab !== 'family' && <span className="absolute top-2 right-[calc(50%-18px)] w-3 h-3 rounded-full bg-[#C62828] ring-2 ring-white" aria-label="New message" />}
+          </div>
         </div>
       </div>
     </nav>
     {tab === 'talk' && <TalkToWarden resident={resident} lang={lang} t={t} />}
     {tab === 'map' && <NearbySupport buildingId={resident.buildingId} />}
-    {tab === 'place' && (approved || media?.video || media?.audio
-      ? <div className="grid gap-3">
-          <div className="card card-accent py-3!" role="status"><p className="text-body font-semibold">{t.placeReady}</p>
+    {tab === 'family' && <div className="grid gap-3">
+      {approved
+        ? <div className="card card-accent py-3!" role="status"><p className="text-body font-semibold flex items-center gap-2"><House size={20} aria-hidden />{t.placeReady}</p>
             <a href={`/h/${resident.householdId}`} className={`${BIG} btn-primary mt-2 w-full`}>{t.seePlace}</a></div>
-          <section className="card p-3!" aria-label="Message from your building warden">
-            <p className="text-row font-semibold px-1 pb-2 flex items-center gap-2"><Play size={16} aria-hidden />Message from your building warden</p>
-            {media?.video
-              ? <CaptionedVideo src={media.video} script={media.script} lang={media.language} className="w-full max-h-[52vh] aspect-[9/16] object-cover bg-wash rounded-[12px]" />
-              : media?.audio ? <audio src={media.audio} controls className="w-full" />
-              : <p className="text-row text-ink-muted px-1">Your warden is recording your message. It appears here in about a minute.</p>}
-          </section>
-        </div>
-      : <div className="card card-accent" role="status"><p className="text-rail font-semibold">Your place tonight</p>
-          <p className="text-body mt-1">We are finding you a room. Stay where you are safe. This updates by itself.</p></div>)}
-    {tab === 'family' && <FamilyMessage resident={resident} lang={lang} />}
+        : <div className="card card-accent py-3!" role="status"><p className="text-rail font-semibold flex items-center gap-2"><House size={20} aria-hidden />Your place tonight</p>
+            <p className="text-body mt-1">We are finding you a room. Stay where you are safe. This updates by itself.</p></div>}
+      <section className="card p-3!" aria-label="Message from your building warden">
+        <p className="text-row font-semibold px-1 pb-2 flex items-center gap-2"><Play size={16} aria-hidden />Message from your building warden</p>
+        {media?.video
+          ? <CaptionedVideo src={media.video} script={media.script} lang={media.language} className="w-full max-h-[52vh] aspect-[9/16] object-cover bg-wash rounded-[12px]" />
+          : media?.audio ? <audio src={media.audio} controls className="w-full" />
+          : <p className="text-row text-ink-muted px-1">{approved ? 'Your warden is recording your message. It appears here in about a minute.' : 'When your place is ready, your warden sends you a video here with where to go and how to get there.'}</p>}
+      </section>
+      <FamilyMessage resident={resident} lang={lang} />
+    </div>}
     {tab === 'home' && <div className="grid gap-3">
-      {approved && <div className="card card-accent py-3!" role="status">
-        <button type="button" onClick={() => setTab('place')} className="text-body font-semibold underline underline-offset-4">{t.placeReady}</button>
-      </div>}
+      {hasVideo
+        ? <button type="button" onClick={() => setTab('family')} role="status"
+            className="card py-3! flex items-center gap-3 text-start bg-[#0F766E]! text-white border-[#0F766E]!">
+            <span className="w-10 h-10 rounded-full bg-white/20 grid place-items-center shrink-0"><Play size={20} aria-hidden /></span>
+            <span><span className="block text-body font-semibold">New video message from your warden</span><span className="block text-meta opacity-90">Where to go and how to get there. Tap to watch.</span></span>
+          </button>
+        : approved && <div className="card card-accent py-3!" role="status">
+            <button type="button" onClick={() => setTab('family')} className="text-body font-semibold underline underline-offset-4">{t.placeReady}</button>
+          </div>}
 
       <section className="card py-4!">
       <p className="text-row text-ink-muted"><bdi>{resident.name}</bdi>, <bdi>{t.flat.replace('{n}', resident.flat.replace(/^Flat\s+/, ''))}</bdi></p>
