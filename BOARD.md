@@ -26,7 +26,7 @@
 | t10-map-polish | @ntizzy | done | - | src/components/RosterMap.tsx:1 |
 | t11-ui | @ntizzy | done | t10-map-polish | src/components/ReunionCard.tsx:1 |
 | t11-agent | @abhit-7 | doing | - | files: agent/, src/lib/agent, supabase/functions/{record_family_message,find_person,confirm_reunion}; do: family message on roll call, relative call-in mode, matching, confirm (owner @abhit-7) |
-| t10-ui-restyle | - | todo | - | (owner @ntizzy) whole-UI upgrade: dark calm operations console, one accent, safe/injured/trapped colours readable on a projector, large counter type, Unaccounted counter is the hero, no default grey shadcn cards, no emoji; follow .hackathon/rules/restyle.md + 'hk skill unslop'; update DESIGN.md first, then apply; pushed by 15:40 or cut |
+| t10-ui-restyle | @ntizzy | done | - | src/index.css:1 |
 | t14-audit-mock | - | todo | t10-ui-restyle | (owner @ntizzy, only if ahead) panel labelled FAKE: 'Day 3: did the aid arrive?' as the closing beat |
 | t12-reunion-video | @sanjiv | done | - | supabase/functions/confirm_reunion/index.ts:1 |
 | t16-demo-safety | - | todo | - | (owner @sanjiv, CRITICAL) record backup video of the full 2-minute demo by 15:35 and run /hackathon:demo-check; Lovable import/publish already started by @ntizzy (t16-ship-checks), finish it only if @ntizzy hands over |
