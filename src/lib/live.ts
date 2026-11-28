@@ -1,3 +1,4 @@
+import { SUPABASE_URL } from '@/config'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 
@@ -11,7 +12,7 @@ const EMPTY: Tables = { statuses: [], placements: [], rooms: [], briefings: [], 
 
 // Calls an Edge Function (no JWT check on ours); throws with the function's own error text.
 export async function fn<T = unknown>(name: string, body: unknown): Promise<T> {
-  const r = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/${name}`, {
+  const r = await fetch(`${SUPABASE_URL}/functions/v1/${name}`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
   })
   const j = await r.json().catch(() => ({}))

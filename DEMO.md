@@ -14,5 +14,5 @@ Setup: open the console on the projector at 1280x720, the household page on a ph
 |---|---|
 | Live call does not connect | Say so, skip beat 3. The simulated roll call still fills the map. Do not claim a live call. |
 | Briefing video does not render | The page still shows the written instructions beside the video. Say "the render failed; the text briefing is already sent." |
-| Supabase unreachable | Remove the Supabase vars from `.env.local`, restart `npm run dev`: the offline mode runs the whole path from fixtures. |
+| Supabase unreachable | Add `VITE_OFFLINE=1` to `.env.local` and restart `npm run dev`: the offline mode runs the whole path from fixtures. (The live URL and key now have defaults in `src/config.ts`, so removing env vars no longer switches it off.) |
 | Page stuck mid-demo | Press `Reset demo` and start over from beat 1. |
