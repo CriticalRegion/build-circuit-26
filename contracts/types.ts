@@ -1,0 +1,139 @@
+// Shared contracts for Aftershock. Everyone codes against these; change them only
+// with a note to the team (hk note), because the UI, agent tools, sim and
+// allocation engine all read and write the same rows.
+// Table names (Postgres, snake_case columns) match the type names in plural:
+// buildings, households, residents, statuses, needs, providers, rooms,
+// placements, briefings. Columns are the snake_case form of each field.
+
+export type Lang = 'en' | 'bn' | 'tr' | 'pl' | 'so' | 'es'
+
+export interface Building {
+  id: string // "b01".."b12"
+  name: string
+  lat: number
+  lng: number
+  polygon: [number, number][] // [lat, lng] corners for Leaflet
+  languages: Lang[] // main languages spoken in the building, most common first
+  damaged: boolean // set when the quake fires
+}
+
+export interface Household {
+  id: string // "h001"
+  buildingId: string
+  flat: string // "Flat 4B"
+  residentIds: string[]
+  size: number
+  language: Lang
+  accessibility: 'none' | 'wheelchair' | 'limited_mobility'
+  pets: number
+  hasTransport: boolean
+  displaced: boolean // true when the building is damaged and they cannot stay
+}
+
+export interface Resident {
+  id: string // "r001"
+  buildingId: string
+  householdId: string
+  flat: string
+  name: string
+  language: Lang
+  phone: string // fake, never dialled
+}
+
+export type StatusState = 'unknown' | 'safe' | 'injured' | 'trapped' | 'unreachable'
+
+// One row per report. The latest row per resident wins.
+export interface Status {
+  id?: string
+  residentId: string
+  state: StatusState
+  withPeople: string[] // names or resident ids said to be with them
+  trappedCount: number // people trapped with or near them
+  note: string
+  source: 'agent' | 'sim' | 'relative'
+  at: string // ISO timestamp
+}
+
+export interface Need {
+  id?: string
+  residentId: string
+  kind: 'water' | 'food' | 'medicine' | 'shelter' | 'mobility' | 'transport' | 'other'
+  detail: string
+  urgency: 1 | 2 | 3 // 3 = most urgent
+  at: string
+}
+
+export interface Provider {
+  id: string // "p1"
+  name: string
+  kind: 'hotel' | 'shelter' | 'temp_housing'
+  lat: number
+  lng: number
+}
+
+export type RoomStatus = 'free' | 'held' | 'booked' | 'withdrawn'
+
+export interface Room {
+  id: string // "p1-r1"
+  providerId: string
+  capacity: number
+  accessible: boolean
+  petsOk: boolean
+  checkin: string // human text, e.g. "Front desk, ask for Aftershock"
+  status: RoomStatus
+  heldBy: string | null // householdId
+  holdExpiresAt: string | null
+}
+
+export interface Placement {
+  id?: string
+  householdId: string
+  roomId: string
+  status: 'proposed' | 'approved' | 'invalidated' | 'superseded'
+  transport: 'none' | 'provider_pickup' | 'volunteer_lift'
+  approvedBy: string | null
+  at: string
+}
+
+export interface Briefing {
+  id?: string
+  placementId: string
+  householdId: string
+  language: Lang
+  script: string
+  audioUrl: string | null
+  videoUrl: string | null
+  status: 'queued' | 'rendering' | 'ready' | 'failed'
+  veedJobId: string | null
+  at: string
+}
+
+// ---- Agent client tools (ElevenLabs @elevenlabs/react clientTools) ----
+// The roll-call agent calls these in the browser; the handler POSTs to the
+// Edge Function of the same name. Parameters match what the agent collects.
+export interface RecordStatusArgs {
+  residentId: string
+  state: Exclude<StatusState, 'unknown'>
+  withPeople?: string[]
+  trappedCount?: number
+  note?: string
+}
+export interface RecordNeedsArgs {
+  residentId: string
+  needs: { kind: Need['kind']; detail: string; urgency: Need['urgency'] }[]
+}
+
+// ---- Edge Functions (POST JSON, return JSON) ----
+// record_status: RecordStatusArgs -> { ok: true, status: Status }
+// record_needs:  RecordNeedsArgs  -> { ok: true, needs: Need[] }
+// allocate:      { householdIds?: string[] } -> { placements: Placement[] }  (re-plans only these when given)
+// approve:       { placementId: string, approvedBy: string } -> { placement: Placement, briefing: Briefing }
+// withdraw_room: { roomId: string } -> { invalidated: Placement[], proposed: Placement[] }
+// The UI reads every table through Supabase realtime; there is no read endpoint.
+
+// ---- Simulated roll call (fixture: contracts/fixtures/sim.json) ----
+// Replayed by the UI after the quake; each event is written as a Status with source 'sim'.
+export interface SimEvent {
+  t: number // seconds after the quake
+  status: Omit<Status, 'at' | 'source'>
+}

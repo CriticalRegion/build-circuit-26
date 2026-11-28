@@ -42,3 +42,9 @@ dist/
 .hackathon/rev/
 # reference code (blueprints, example repos): clone it here, never commit it into the project
 .hackathon/ref/
+node_modules
+dist
+dist-ssr
+*.local
+*.log
+.DS_Store
