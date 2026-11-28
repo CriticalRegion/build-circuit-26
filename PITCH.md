@@ -34,3 +34,20 @@ Why now: voice agents now speak the languages of a block, and lip-synced video r
 - [ ] A real VEED render finished (needs `render_briefing` deployed plus both API keys as Supabase secrets). If not, say "pre-rendered".
 - [ ] The warden's voice is a consented clone (`WARDEN_VOICE_ID`). If it is the stock voice, drop "in the voice of their warden".
 - [ ] Live URL opens on a phone.
+
+## Judge Q&A (answers that stay inside what is true)
+**Is this real or a mock?** The matching, room holds, re-planning, realtime map and household page are real code running on a live database. The 340 residents, three providers, the quake trigger, most background calls and the withdrawal button are simulated, and the calls are labelled `Simulated` on screen.
+
+**Does the voice agent really call people?** It runs in the coordinator's browser and talks to one resident, the judge, in their language. It does not dial phone numbers: there is no telephony in this build. Phone calls are the next step.
+
+**What stops two families getting the same room?** The room is held with a single atomic database update, and approving twice returns the same result. That covers rooms inside Aftershock. A real provider would also have to confirm against its own booking system, which is not integrated.
+
+**Who decides?** A person. The agent proposes and records; the coordinator approves every rescue dispatch and every placement.
+
+**What if the AI gets a need wrong?** Missing or unclear needs (for example access) are shown as unconfirmed rather than guessed, and the written briefing is always available beside the video. Scripts come from approved templates with slots filled in; the model does not write new safety advice.
+
+**Why would someone pay?** First customer to test: housing associations or estate operators who run temporary relocations. Pilot measures: coordinator time per placement, unresolved needs, failed placements, time to tell a household about a change. These are hypotheses for a pilot, not results.
+
+**What would you build next?** Real outbound calls, provider confirmations, and an audit of whether the aid arrived.
+
+**Is the warden's voice cloned without consent?** The warden recorded a sample and agreed to the clone for this demo, and every call states that it is automated. (Confirm this is true before saying it; see the checklist above.)
