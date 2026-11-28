@@ -280,3 +280,5 @@
 .client .btn-outline[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
 .client select { border-color: var(--rule); border-radius: 10px; }
 .client video { border-radius: 16px; }
+/* Resident map: full colour so streets, parks and water are easy to follow. */
+.client .leaflet-tile-pane { filter: none; }

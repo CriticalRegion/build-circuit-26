@@ -1,4 +1,4 @@
-import { MapContainer, TileLayer, Marker, Tooltip } from 'react-leaflet'
+import { MapContainer, TileLayer, Marker, Tooltip, Polyline } from 'react-leaflet'
 import L from 'leaflet'
 import { AlertTriangle, Home, Navigation } from 'lucide-react'
 import buildingsJson from '@contracts/fixtures/buildings.json'
@@ -40,7 +40,8 @@ export function NearbySupport({ buildingId }: { buildingId: string }) {
       <div className="h-52 relative z-0">
         <MapContainer bounds={L.latLngBounds([[b.lat, b.lng], ...places.map(p => [p.lat, p.lng] as [number, number])]).pad(0.15)} scrollWheelZoom={false} zoomControl={false} attributionControl={false} className="h-full w-full">
           <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
-          <Marker position={[b.lat, b.lng]} icon={YOU}><Tooltip>Your building</Tooltip></Marker>
+          <Polyline positions={[[b.lat, b.lng], [nearest.lat, nearest.lng]]} pathOptions={{ color: '#0F766E', weight: 5, dashArray: '8 8', lineCap: 'round' }} />
+          <Marker position={[b.lat, b.lng]} icon={YOU}><Tooltip permanent direction="top" offset={[0, -28]}>You</Tooltip></Marker>
           {places.map(p => (
             <Marker key={p.name} position={[p.lat, p.lng]} icon={p.kind === 'first_aid' || p.kind === 'water' ? AID : HOME}>
               <Tooltip>{p.name}</Tooltip>
@@ -48,7 +49,13 @@ export function NearbySupport({ buildingId }: { buildingId: string }) {
           ))}
         </MapContainer>
       </div>
-      <div className="p-5 grid gap-3 min-w-0">
+      <div className="px-5 pt-3 flex flex-wrap gap-x-4 gap-y-1 text-meta text-ink-muted" aria-hidden>
+        <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-[#EA580C]" />You</span>
+        <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-[#0F766E]" />Shelter</span>
+        <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-[#2563EB]" />First aid, water</span>
+        <span className="flex items-center gap-1"><span className="w-4 border-t-2 border-dashed border-[#0F766E]" />Route to nearest</span>
+      </div>
+      <div className="p-5 pt-3 grid gap-3 min-w-0">
         <div className="flex items-start gap-3">
           <span className="w-12 h-12 shrink-0 rounded-[12px] bg-[#0F766E] text-white grid place-items-center"><Home size={24} aria-hidden /></span>
           <div className="min-w-0">
