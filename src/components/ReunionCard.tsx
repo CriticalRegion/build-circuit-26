@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { ReunionCandidate } from '@contracts/types'
+import type { ConfirmReunionResult, ReunionCandidate } from '@contracts/types'
 import { Heading } from '@/components/Heading'
 import { fn, useReunions, type ReunionRow } from '@/lib/live'
 import { residents, buildings } from '@/lib/rollcall'
@@ -23,15 +23,32 @@ export function ReunionCard() {
   const { reunions, messages } = useReunions()
   const [busy, setBusy] = useState<string | null>(null)
   const [err, setErr] = useState<string | null>(null)
+  const [who, setWho] = useState('')
+  const [relName, setRelName] = useState('')
+  const [searching, setSearching] = useState(false)
+  const [found, setFound] = useState<string | null>(null)
+  const [told, setTold] = useState<Record<string, ConfirmReunionResult>>({})
   if (!supabase) return null // needs the live backend: the reunion tables live in Supabase
 
   const decide = async (row: ReunionRow, decision: 'confirm' | 'decline') => {
     setBusy(row.id); setErr(null)
-    try { await fn('confirm_reunion', { reunionId: row.id, decision }) }
+    try { const r = await fn<ConfirmReunionResult>('confirm_reunion', { reunionId: row.id, decision }); setTold(t => ({ ...t, [row.id]: r })) }
     catch (e) { setErr(`Could not save: ${e instanceof Error ? e.message : e}. Try again.`) }
     setBusy(null)
   }
   const pending = reunions.filter(r => r.status === 'pending')
+  // Manual search: a relative reaches the coordinator by phone instead of the agent. Writes the same pending row.
+  const search = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!who.trim()) return
+    setSearching(true); setErr(null); setFound(null)
+    try {
+      const r = await fn<{ found: boolean }>('find_person', { name: who.trim(), relativeName: relName.trim() || undefined, relativeLanguage: 'en' })
+      setFound(r.found ? 'Possible match added below for you to confirm.' : 'No match for that name. Try another spelling.')
+      if (r.found) { setWho(''); setRelName('') }
+    } catch (x) { setErr(`Search failed: ${x instanceof Error ? x.message : x}. Try again.`) }
+    setSearching(false)
+  }
 
   return (
     <section className="p-6 border-b border-rule">
@@ -41,6 +58,16 @@ export function ReunionCard() {
           No relatives searching yet.{messages.length > 0 ? ` ${messages.length} family ${messages.length === 1 ? 'message' : 'messages'} waiting for a match.` : ' Messages that residents leave for family are held here until someone calls.'}
         </p>
       )}
+      <form onSubmit={search} className="mt-3 grid gap-2">
+        <input value={who} onChange={e => setWho(e.target.value)} aria-label="Person they are looking for" placeholder="Person they are looking for"
+          className="h-11 border border-ink rounded-[4px] bg-white px-3 text-row" />
+        <div className="flex gap-2">
+          <input value={relName} onChange={e => setRelName(e.target.value)} aria-label="Relative's name (optional)" placeholder="Relative's name (optional)"
+            className="flex-1 min-w-0 h-11 border border-ink rounded-[4px] bg-white px-3 text-row" />
+          <button type="submit" className="btn btn-outline" disabled={searching || !who.trim()}>{searching ? 'Searching' : 'Search'}</button>
+        </div>
+      </form>
+      {found && <p className="text-row mt-2" role="status">{found}</p>}
       {err && <p className="text-row text-trapped mt-3" role="alert">{err}</p>}
       <ul className="mt-3 divide-y divide-rule">
         {reunions.map(row => {
@@ -72,7 +99,11 @@ export function ReunionCard() {
                   <button className="btn btn-outline" disabled={busy === row.id} onClick={() => decide(row, 'decline')}>Not them</button>
                 </div>
               ) : (
-                <p className="text-row font-semibold mt-3">{row.status === 'confirmed' ? 'Confirmed' : 'Declined'}, {hhmm(row.at)}</p>
+                <div className="mt-3">
+                  <p className="text-row font-semibold">{row.status === 'confirmed' ? 'Confirmed' : 'Declined'}, {hhmm(row.at)}</p>
+                  {told[row.id]?.sentence && <p className="text-row mt-1">Tell them: {told[row.id].sentence}</p>}
+                  {row.status === 'confirmed' && told[row.id] && !told[row.id].sentence && <p className="text-row text-ink-muted mt-1">Do not share details yet: their last status is not "safe".</p>}
+                </div>
               )}
             </li>
           )
