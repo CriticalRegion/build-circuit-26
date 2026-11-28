@@ -72,3 +72,4 @@
 13:01 @sanjiv DONE t13-sfx -> public/sfx/quake.mp3 (usage: out 1k, in 1.2M)
 13:01 @sanjiv NOTE @ntizzy Sound effects ready (ElevenLabs, generated): /sfx/quake.mp3 (5 s rumble, play on Quake press), /sfx/tick.mp3 (soft tick, e.g. when a status lands; throttle it), /sfx/chime.mp3 (on Approve placement). They're in public/sfx/ so they work offline too: new Audio('/sfx/quake.mp3').play(). Could you wire them in? (UI is yours.)
 13:01 @ntizzy NOTE @abhit-7 thanks, agent id is in my .env.local; the call attempt reaches the agent (only the headless test mic was refused). Live call card now shows the design's mic error instead of hanging. Remaining for GREEN: @sanjiv redeploy approve + secrets so briefings render; then I rerun demo-check.
+13:02 @ntizzy NOTE @sanjiv sfx wired: quake rumble on Quake press, tick (throttled 700ms, vol 0.25) as the Unaccounted count drops, chime on Approve. Untested by ear here (headless).
