@@ -4,11 +4,13 @@ import { Heading } from '@/components/Heading'
 import householdsJson from '@contracts/fixtures/households.json'
 import type { Household } from '@contracts/types'
 import { useRollCall as useCall } from '@/lib/agent/RollCall'
+import { supabase } from '@/lib/supabase'
 import scenario from '@contracts/fixtures/scenario.json'
 import { flat, hhName, hhSize, roomById, roomLabel, type Item, type Plan, type Step } from '@/lib/placements'
 
 const STEPS: [Step, string][] = [['proposed', 'Proposed'], ['approved', 'Approved'], ['sent', 'Briefing sent'], ['onway', 'On their way'], ['arrived', 'Arrived']]
 const word = (i: Item) => i.state === 'needs_new' ? 'Needs a new place' : i.state === 'replaced' ? 'Replaced' : STEPS.find(s => s[0] === i.step)![1]
+const transport = (value: string) => value === 'none' ? 'No pickup arranged' : value === 'provider_pickup' ? 'Hotel pickup' : value === 'volunteer_lift' ? 'Volunteer lift' : value
 const Mark = ({ ok }: { ok: boolean }) => ok
   ? <Check size={20} strokeWidth={1.75} className="text-safe shrink-0" aria-label="Met" />
   : <Minus size={20} strokeWidth={1.75} className="text-ink-muted shrink-0" aria-label="Not met" />
@@ -35,6 +37,7 @@ export function PlacementPanel({ plan, approve }: { plan: Plan; approve: (hid: s
   const mine = plan.items.filter(i => i.householdId === cur)
   const live = mine.find(i => i.state === 'active')
   const old = mine.filter(i => i.state !== 'active')
+  const changed = supabase && live ? old.find(i => i.state === 'replaced' && (i.roomId !== live.roomId || i.transport !== live.transport)) : undefined
   const b = plan.briefing[cur]
   const stepIx = live ? STEPS.findIndex(s => s[0] === live.step) : -1
   return (
@@ -53,6 +56,12 @@ export function PlacementPanel({ plan, approve }: { plan: Plan; approve: (hid: s
       <div className="mt-6 pt-6 border-t border-rule">
         <div className="text-body font-semibold leading-tight">{hhName(cur)}</div>
         <div className="text-row text-ink-muted mt-1">{hhSize(cur)} {hhSize(cur) === 1 ? 'person' : 'people'}, {flat(cur)}</div>
+        {changed && <div className="mt-4 border border-rule p-3">
+          <div className="text-row font-semibold">What the call changed</div>
+          <p className="text-meta mt-2">Before: {roomLabel(roomById(changed.roomId))} — {transport(changed.transport)}</p>
+          <p className="text-meta">After: {roomLabel(roomById(live!.roomId))} — {transport(live!.transport)}</p>
+          <div className="text-meta mt-2">Reason: {live!.reasons.mustHave.map(r => r.label).join(', ')}</div>
+        </div>}
         {old.map(o => <div key={o.at + o.roomId} className="text-row text-ink-muted line-through mt-3">{word(o)}: {roomLabel(roomById(o.roomId))}</div>)}
         {live ? <>
           <div className="text-row font-semibold mt-3">{live.step === 'proposed' ? 'Proposed' : 'Placed'}: {roomLabel(roomById(live.roomId))}</div>
