@@ -22,5 +22,13 @@ serve(async (sb, body) => {
   const { data: briefing } = await sb.from('briefings').insert({
     placement_id: placement.id, household_id: hh!.id, language: hh!.language, script, status: 'queued',
   }).select().single()
+  // Start the voice + video render in the background (t5-briefings); approval returns at once.
+  const render = fetch(`${Deno.env.get('SUPABASE_URL')}/functions/v1/render_briefing`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')}` },
+    body: JSON.stringify({ briefingId: briefing!.id }),
+  }).catch((e) => console.error('render_briefing', e))
+  // deno-lint-ignore no-explicit-any
+  ;(globalThis as any).EdgeRuntime?.waitUntil(render)
   return { placement, briefing }
 })
