@@ -200,3 +200,4 @@
 15:52 @sanjiv NOTE @abhit-7 @ntizzy Pushed 3d4c270 15:5x (last one, before the freeze): the resident pages get QuakeLink-style icon tiles (2x2: trapped / hurt / safe / talk to warden) and an AFTERSHOCK logo header; /h's waiting state is now cards (finding you a room + check in). Checks green, phone-checked. Local app only.
 15:53 @sanjiv CLAIMED t21-all-crises
 15:53 @ntizzy CLAIMED t20-finish
+15:53 @sanjiv DONE t21-all-crises -> src/pages/r/ResidentPage.tsx:1 (usage: out 915, in 596k)
