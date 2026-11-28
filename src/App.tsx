@@ -1,17 +1,32 @@
-// Placeholder shell from t0-vite. @ntizzy owns this screen after /hackathon:design.
-import type { Resident } from '@contracts/types'
-import residentsJson from '@contracts/fixtures/residents.json'
-import { supabase } from '@/lib/supabase'
+import { useRollCall } from '@/lib/rollcall'
+import { Register } from '@/components/Register'
+import { RosterMap } from '@/components/RosterMap'
+import { Rail } from '@/components/Rail'
+import { STATE } from '@/lib/states'
 
-const residents = residentsJson as Resident[]
 export default function App() {
+  const r = useRollCall()
   return (
-    <main className="min-h-screen grid place-items-center p-8">
-      <div className="text-center space-y-2">
-        <h1 className="text-3xl font-semibold">Aftershock</h1>
-        <p className="text-muted-foreground">Roll call, needs and safe placement after a quake.</p>
-        <p className="text-sm">{residents.length} residents in fixtures · Supabase {supabase ? 'connected' : 'not configured'}</p>
+    <div className="h-screen grid grid-rows-[auto_auto_1fr] bg-paper text-ink">
+      <header className="flex items-center justify-between px-6 py-3 border-b border-rule">
+        <div className="flex items-baseline gap-4">
+          <span className="text-title font-semibold">Aftershock</span>
+          <span className="text-body text-ink-muted">Arnold Circus block, Shoreditch</span>
+        </div>
+        {r.quakeAt
+          ? <span className="text-body">M6.8 at {r.quakeAt}, {r.damaged.size} buildings damaged</span>
+          : <button className="bg-ink text-white rounded-[4px] px-5 py-2 text-body font-semibold" onClick={r.quake}>Quake: M6.8</button>}
+      </header>
+      <Register status={r.status} counts={r.counts} />
+      <div className="grid grid-cols-[1fr_440px] min-h-0">
+        <div className="relative min-h-0">
+          <RosterMap status={r.status} damaged={r.damaged} />
+          <div className="absolute bottom-3 left-3 z-[500] bg-white border border-rule rounded-[6px] px-3 py-2 text-meta flex gap-3">
+            {(['safe', 'injured', 'trapped', 'unreachable', 'unknown'] as const).map(k => <span key={k}>{STATE[k].shape} {STATE[k].word}</span>)}
+          </div>
+        </div>
+        <Rail quakeAt={r.quakeAt} queue={r.queue} feed={r.feed} act={r.act} />
       </div>
-    </main>
+    </div>
   )
 }
