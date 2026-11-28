@@ -25,7 +25,19 @@ export function LiveCallCard() {
     seen.current = call.events.length
   }, [call.events, call.resident])
   const need = call.events.filter(e => e.tool === 'record_needs' && e.ok).at(-1)
-  const start = () => { setErr(null); try { call.start({ ...judge, language: lang }) } catch (e) { setErr(e instanceof Error ? e.message : String(e)) } }
+  const start = async () => {
+    setErr(null)
+    // Ask for the microphone first so a refusal shows a clear message instead of a stuck "Connecting".
+    try { (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach(t => t.stop()) }
+    catch { setErr('The call did not connect. Check the microphone, then Start live call again.'); return }
+    try { call.start({ ...judge, language: lang }) } catch (e) { setErr(e instanceof Error ? e.message : String(e)) }
+  }
+  // Safety net: a call that never connects is ended and reported.
+  useEffect(() => {
+    if (call.status !== 'connecting') return
+    const t = window.setTimeout(() => { call.end(); setErr('The call did not connect. Check the microphone, then Start live call again.') }, 15000)
+    return () => clearTimeout(t)
+  }, [call.status]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <section className="p-6 border-b border-rule">
