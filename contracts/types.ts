@@ -151,3 +151,36 @@ export interface SimEvent {
   t: number // seconds after the quake
   status: Omit<Status, 'at' | 'source'>
 }
+
+// ---- Reunion (t11) ----
+// A resident leaves a message for family on the roll call; a relative calls in, find_person matches them
+// to candidates, and the coordinator confirms or declines through confirm_reunion.
+export interface FamilyMessage {
+  id?: string
+  residentId: string
+  contactName: string
+  relationship: string
+  message: string
+  language: Lang
+  at: string
+}
+// One possible match for a relative's search. Shape is what the UI reads; @abhit-7's find_person fills it.
+export interface ReunionCandidate {
+  residentId: string
+  name: string
+  flat?: string
+  buildingName?: string
+  score?: number // 0..1, higher is a better match
+  reasons?: string[] // e.g. "same surname", "building matches", "message names them"
+  latestStatus?: StatusState // from statuses, so the coordinator sees if they are known safe
+}
+export interface Reunion {
+  id?: string
+  residentId: string // the resident who left the message (or the best candidate when no message exists)
+  relativeName: string
+  relativeLanguage: Lang
+  candidates: ReunionCandidate[]
+  status: 'pending' | 'confirmed' | 'declined'
+  at: string
+}
+// confirm_reunion: { reunionId: string, decision: 'confirm' | 'decline' } -> { ok: true, reunion: Reunion }
