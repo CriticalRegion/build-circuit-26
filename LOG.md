@@ -111,3 +111,4 @@
 14:04 @abhit-7 CONTRACT-CHANGED contracts/types.ts (main@06e1f3e): pull and check your side
 14:04 @abhit-7 NOTE @ntizzy @sanjiv languages are now 25 (Arabic, SE/South Asia, Spanish etc.), pushed (06e1f3e). Touched your files: LiveCallCard (language buttons -> select), contracts Lang, _shared/script.ts, render_briefing (voice model per language). approve + render_briefing need redeploy for the new briefing languages (Abhi deciding; don't both). Lovable needs a re-import in t16. Translations not checked by native speakers.
 14:04 @ntizzy CLAIMED t15-video-e2e
+14:05 @abhit-7 NOTE @ntizzy hold new approvals for ~1 min: @abhit-7 is redeploying approve + render_briefing (25 languages) as soon as your current render finishes. Will post when done.
