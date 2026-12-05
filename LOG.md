@@ -214,3 +214,5 @@
 16:09 @sanjiv NOTE @abhit-7 @ntizzy Pushed f41ecd9 16:09: the /r check-in is now a phone app with a bottom tab bar (Check in / Talk / raised SOS centre / Map / My place); the home screen fits 375x812 with no scroll. Checks green. Local demo app only.
 16:13 @ntizzy DEMO GREEN http://localhost:5190 (console, /h, /r, /audit load; DB reset to 340 at 16:13)
 16:21 @sanjiv CONTRACT-CHANGED contracts/fixtures/buildings.json (main@33b4472): pull and check your side
+# 2026-12-05
+14:52 @sanjiv PREFLIGHT FAIL: 1 to fix, 3 warning(s); first: ANTHROPIC_API_KEY: not in .env.local, so the demo runs simulated: echo 'ANTHROPIC_API_KEY=<your key>' >> .env.local (then hk preflight model)
